@@ -25,49 +25,102 @@ they disagree, with plain-language readings written for people who know nothing 
 
 ---
 
-## Behavioral Psychology: Why NurtuRealm Keeps It Positive
-None of the five systems has been shown to predict personality or the future. The *words* of a reading can still
-affect the person who reads them, so NurtuRealm chooses them with care.
+## Behavioral Psychology: Why NurtuRealm Leaves Out the Negative
+**In short:** a bad prediction from a birth chart has no evidence behind it, may worry the reader, and gives them nothing
+useful to do. There may be a cost and we see no benefit, so NurtuRealm leaves it out.
 
-**What research suggests**
+This is an ethical choice informed by science, not something science has proved. We found no study showing that
+frightening predictions cause lasting harm. The full explanation, in Vietnamese and English, is on the app's
+**Về độ tin cậy** (On reliability) page.
 
-- **The wording matters.** In three experiments, people who read a positive horoscope saw unclear events in a better
-  light and did better on thinking and creativity tasks than people who read a negative one [1].
-- **Bad news weighs more.** A widely cited review concluded that bad events and feedback tend to affect people more
-  strongly than good ones, although how general this is remains debated [2].
-- **Expecting harm can hurt.** In pain experiments, telling people to expect more pain can make them feel more of it
-  (the *nocebo* effect) [3]. That is pain, not fortune-telling, but it is a reason to be careful.
-- **Feeling able helps people act.** Bandura proposed that believing you can do something influences whether you start,
-  how hard you try and how long you keep going [4].
+### Three sciences that fit together
 
-**What NurtuRealm does with it**
+| Field | What it studies | What it adds here |
+|---|---|---|
+| **Psychology** | How people think, feel and act | The main support: words shape expectations, mood and choices |
+| **Psychiatry** | When worry or sadness becomes suffering that needs care | Caution: an app cannot see who is reading |
+| **Neuroscience** | What happens in the brain and body | Shows that such an effect is possible, not that horoscopes cause harm |
 
-| Choice | Reason |
+Together they suggest a chain. Each link has its own research, but nobody has tested the whole chain with a horoscope.
+
+> a prediction → what we expect → what we notice and feel → what we do → the feeling that "it came true"
+
+### What can happen when someone reads a bad prediction
+
+1. **Words alone can cause fear.** People who were only *told* that a signal might bring an electric shock showed a
+   measurable fear response to it, without ever feeling a shock [1]. In three horoscope experiments, readers of a
+   positive horoscope saw unclear events in a better light, and did better on thinking tasks, than readers of a negative one [2].
+2. **A vague worry feels worse than a clear one.** Waiting for something unpleasant was more stressful without a
+   countdown than with one [3], perhaps because we cannot prepare for what is unclear [4]. "A bad year" is that kind of message.
+3. **Expecting something can affect the body.** Told that a pill would increase their pain, people felt more pain and had more
+   stress hormones, although the pill had no active ingredient [5]. Pooled studies of this *nocebo* effect agree,
+   but its size varies a lot [6]. This is about short-term pain; it does not mean a prediction can make someone ill.
+4. **Beliefs can change mood and choices.** In China, people in their "unlucky" zodiac year felt less happy although their
+   finances had not changed [7], were more pessimistic [8] and avoided risk slightly more [9]. This is a link, not proof of cause.
+5. **Then we remember the hits.** When a prediction gives no date, people remember what fits it better than what does
+   not [10], so it easily seems true.
+
+Some readers may also be going through a hard time. People who struggle with not knowing tend to have more symptoms of anxiety and
+depression [11], and people with low mood tend to read unclear information about themselves more negatively [12].
+Doctors do give bad news, but it rests on medical tests and comes with support and a plan [13]. A line on a birth
+chart has none of these.
+
+### From research to each rule
+
+| Rule in NurtuRealm | Reason |
 |---|---|
-| No predictions of death, illness, accidents, divorce or money loss | Nothing supports such a prediction, so the fear would have no benefit |
-| Challenges are named as something to practise | The reader is left with something they can do |
-| Many readings end with one small suggestion | A next step is more useful than a verdict |
-| No "accuracy" percentages, no paid remedies | Fear and false certainty should never sell anything |
+| No predictions of death, illness, accidents, divorce or lost money | Charts have never been shown to foresee these; only the fear would remain |
+| No "bad years" | The belief itself may weigh on people |
+| The Health palace in Tử Vi is not read | A chart cannot examine anyone: a false alarm scares, false comfort may delay a doctor's visit |
+| Difficulties are named as something to practise | They are questions to think about, not facts about the reader |
+| Many readings give one small suggestion | Nobody can act on "something bad is coming"; planning when and how to act helps people follow through [14] |
+| No "accuracy" figures | There is no measurement behind such a number |
+| No remedies for sale | Announcing a danger and selling the cure is making money from fear |
 
 An automated test checks every reading, in both languages, against a list of banned words and fails if one appears.
 
-**Positive does not mean flattering**
+### This is not "ignore your problems"
 
-Positive text has risks too. People readily accept a general, pleasant description as "very true of me" [5], so a
-reading that feels right is not proof that it is right. Positive fortunes have also been found to increase financial
-risk-taking among men [6]. That is why NurtuRealm still names difficulties, promises no luck or money, and says openly
-that these systems are for reflection and fun. NurtuRealm itself has not been tested in a study. For a real worry about
-health, money or a relationship, please talk to someone qualified.
+NurtuRealm leaves out **threats without evidence**, not real difficulties. People who accept unpleasant feelings without judging
+themselves tend to have better mental health [15]. In experiments, pushing feelings down did not help, while looking at a
+situation from another angle helped somewhat [16]. Bad news is worth hearing when it has evidence, is about you and tells you
+what to do. A smoke alarm does all three; a bad prediction from a birth date does not.
+
+Good promises must meet the same standard. A pleasant description that feels "very true of me" proves nothing [17], and good
+fortunes made men take more risks with money [18].
+
+### What points the other way, and what is unknown
+
+- Bad news does not always harm: in 18 trials, learning a genetic risk of disease did not make people more depressed or anxious [19].
+- One study found better mental health when a family member was in their "unlucky" year [20].
+- The brain is not simply "wired for the negative": a stronger response to unpleasant pictures appears only in some conditions [21].
+- NurtuRealm itself has not been tested in a study. It does not diagnose or treat anything. If worry or sadness lasts, or someone cannot stop
+  checking their fortune, a doctor or mental health professional can help.
 
 <details>
 <summary>References</summary>
 
-1. Clobert, M., Van Cappellen, P., Bourdon, M. & Cohen, A. B. (2016). Good day for Leos: Horoscope's influence on perception, cognitive performances, and creativity. *Personality and Individual Differences*, 101, 348–355. [doi](https://doi.org/10.1016/j.paid.2016.06.032)
-2. Baumeister, R. F., Bratslavsky, E., Finkenauer, C. & Vohs, K. D. (2001). Bad is stronger than good. *Review of General Psychology*, 5(4), 323–370. [doi](https://doi.org/10.1037/1089-2680.5.4.323). For the criticism: Corns, J. (2018). Rethinking the negativity bias. *Review of Philosophy and Psychology*, 9(3), 607–625. [doi](https://doi.org/10.1007/s13164-018-0382-7)
-3. Petersen, G. L. et al. (2014). The magnitude of nocebo effects in pain: A meta-analysis. *Pain*, 155(8), 1426–1434. [doi](https://doi.org/10.1016/j.pain.2014.04.016)
-4. Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. *Psychological Review*, 84(2), 191–215. [doi](https://doi.org/10.1037/0033-295X.84.2.191)
-5. Forer, B. R. (1949). The fallacy of personal validation: A classroom demonstration of gullibility. *Journal of Abnormal and Social Psychology*, 44(1), 118–123. [doi](https://doi.org/10.1037/h0059240)
-6. Tan, X., van Prooijen, J.-W. & van Lange, P. A. M. (2022). Positive fortune telling enhances men's financial risk taking. *PLOS ONE*, 17(9), e0273233. [doi](https://doi.org/10.1371/journal.pone.0273233)
+1. Phelps, E. A. et al. (2001). Activation of the left amygdala to a cognitive representation of fear. *Nature Neuroscience*, 4(4), 437–441. [doi](https://doi.org/10.1038/86110)
+2. Clobert, M., Van Cappellen, P., Bourdon, M. & Cohen, A. B. (2016). Good day for Leos: Horoscope’s influence on perception, cognitive performances, and creativity. *Personality and Individual Differences*, 101, 348–355. [doi](https://doi.org/10.1016/j.paid.2016.06.032)
+3. Hur, J. et al. (2020). Anxiety and the neurobiology of temporally uncertain threat anticipation. *Journal of Neuroscience*, 40(41), 7949–7964. [doi](https://doi.org/10.1523/JNEUROSCI.0704-20.2020)
+4. Grupe, D. W. & Nitschke, J. B. (2013). Uncertainty and anticipation in anxiety. *Nature Reviews Neuroscience*, 14(7), 488–501. [doi](https://doi.org/10.1038/nrn3524)
+5. Benedetti, F. et al. (2006). The biochemical and neuroendocrine bases of the hyperalgesic nocebo effect. *Journal of Neuroscience*, 26(46), 12014–12022. [doi](https://doi.org/10.1523/JNEUROSCI.2947-06.2006)
+6. Petersen, G. L. et al. (2014). The magnitude of nocebo effects in pain: A meta-analysis. *Pain*, 155(8), 1426–1434. [doi](https://doi.org/10.1016/j.pain.2014.04.016)
+7. Hu, Y., Cui, W. & Zhang, Y. (2026). Effects of superstition on household consumption: Evidence from “zodiac-year” beliefs in China. *Emerging Markets Review*, 71, 101429. [doi](https://doi.org/10.1016/j.ememar.2025.101429)
+8. Wu, N., Zhang, X. & Zhou, W. (2023). The impacts of superstition on risk preferences and beliefs: Evidence from the Chinese zodiac year. *China Economic Review*, 81, 102043. [doi](https://doi.org/10.1016/j.chieco.2023.102043)
+9. Fisman, R. et al. (2023). Superstition and risk taking: Evidence from “zodiac year” beliefs in China. *Management Science*, 69(9), 5174–5188. [doi](https://doi.org/10.1287/mnsc.2022.4594)
+10. Madey, S. F. & Gilovich, T. (1993). Effect of temporal focus on the recall of expectancy-consistent and expectancy-inconsistent information. *Journal of Personality and Social Psychology*, 65(3), 458–468. [doi](https://doi.org/10.1037/0022-3514.65.3.458)
+11. McEvoy, P. M. et al. (2019). The impact of methodological and measurement factors on transdiagnostic associations with intolerance of uncertainty: A meta-analysis. *Clinical Psychology Review*, 73, 101778. [doi](https://doi.org/10.1016/j.cpr.2019.101778)
+12. Everaert, J., Podina, I. R. & Koster, E. H. W. (2017). A comprehensive meta-analysis of interpretation biases in depression. *Clinical Psychology Review*, 58, 33–48. [doi](https://doi.org/10.1016/j.cpr.2017.09.005)
+13. Baile, W. F. et al. (2000). SPIKES – A six-step protocol for delivering bad news. *The Oncologist*, 5(4), 302–311. [doi](https://doi.org/10.1634/theoncologist.5-4-302)
+14. Sheeran, P., Listrom, O. & Gollwitzer, P. M. (2024). The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests. *European Review of Social Psychology*, 36(1). [doi](https://doi.org/10.1080/10463283.2024.2334563)
+15. Ford, B. Q., Lam, P., John, O. P. & Mauss, I. B. (2018). The psychological health benefits of accepting negative emotions and thoughts. *Journal of Personality and Social Psychology*, 115(6), 1075–1092. [doi](https://doi.org/10.1037/pspp0000157)
+16. Webb, T. L., Miles, E. & Sheeran, P. (2012). Dealing with feeling: A meta-analysis of the effectiveness of strategies derived from the process model of emotion regulation. *Psychological Bulletin*, 138(4), 775–808. [doi](https://doi.org/10.1037/a0027600)
+17. Forer, B. R. (1949). The fallacy of personal validation. *Journal of Abnormal and Social Psychology*, 44, 118–123. [doi](https://doi.org/10.1037/h0059240)
+18. Tan, X., van Prooijen, J.-W. & van Lange, P. A. M. (2022). Positive fortune telling enhances men’s financial risk taking. *PLOS ONE*, 17(9), e0273233. [doi](https://doi.org/10.1371/journal.pone.0273233)
+19. Hollands, G. J. et al. (2016). The impact of communicating genetic risks of disease on risk-reducing health behaviour. *BMJ*, 352, i1102. [doi](https://doi.org/10.1136/bmj.i1102)
+20. Dai & Wu (2025). Family companionship: How does superstition improve mental health? *Managerial and Decision Economics*, 46(6), 3269–3282. [doi](https://doi.org/10.1002/mde.4530)
+21. Hilgard, J. et al. (2014). The negativity bias in affective picture processing depends on top-down and bottom-up motivational significance. *Emotion*, 14(5), 940–949. [doi](https://doi.org/10.1037/a0036791)
 
 </details>
 

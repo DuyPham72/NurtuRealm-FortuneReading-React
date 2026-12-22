@@ -245,6 +245,7 @@ details.advanced[open] { padding-bottom: 6px; }
 .prose { max-width: 70ch; margin: 0 auto; padding: 8px 0 48px; }
 .prose h1 { font-size: 34px; margin-bottom: 12px; }
 .prose h2 { font-size: 22px; margin: 32px 0 10px; }
+.prose h3 { font-size: 17px; margin: 22px 0 6px; }
 .prose p, .prose li { margin-bottom: 10px; }
 .prose ul { padding-left: 20px; }
 .prose .src { font-size: 14px; color: var(--muted); }

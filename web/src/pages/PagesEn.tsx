@@ -1,4 +1,6 @@
 // The English "Method" and "On reliability" pages (the Vietnamese ones in Pages.tsx are also prerendered).
+import { Sources } from './Sources';
+
 export function MethodPageEn() {
   return (
     <main className="page">
@@ -58,20 +60,69 @@ export function ReliabilityPageEn() {
           <li>The Barnum or Forer effect (Forer, 1949): people tend to find a general description “very true of me”. So the feeling that something fits is not evidence.</li>
         </ul>
 
-        <h2>Why NurtuRealm makes no frightening predictions</h2>
-        <p>A prediction can affect the reader even when nothing supports it. In three experiments by Clobert and colleagues (2016), people who read a positive horoscope saw unclear events in a better light and did better on thinking tasks than people who read a negative one. This is a short-term effect of the words, not evidence that astrology works. So NurtuRealm does not speak of illness, accidents or “bad years”, gives no advice on money, health, legal matters, marriage or separation, and shows no “accuracy” figures.</p>
+        <h2>Why we leave out negative predictions</h2>
+        <p>The short answer: a bad prediction from a birth chart <b>has no evidence behind it</b>, <b>may worry the reader</b>, and <b>gives them nothing useful to do</b>. There may be a cost and we see no benefit, so leaving it out is fairer to the reader.</p>
+        <p>This is an ethical choice informed by science, not something science has proved. We found no study showing that frightening predictions cause lasting harm. Below we say what is direct evidence and what is only reasoning from another field.</p>
+
+        <h2>Three sciences that fit together</h2>
+        <ul>
+          <li><b>Psychology</b> studies how people think, feel and act. It is our main support.</li>
+          <li><b>Psychiatry</b> deals with worry or sadness that becomes suffering and needs care. It reminds us to be careful.</li>
+          <li><b>Neuroscience</b> studies what happens in the brain and body. It only shows that such an effect is possible, not that horoscopes cause harm.</li>
+        </ul>
+        <p>Together they suggest a chain: <b>a prediction → what we expect → what we notice and feel → what we do → the feeling that “it came true”</b>. Each link has its own research, but nobody has tested the whole chain with a horoscope.</p>
+
+        <h2>What can happen when you read a bad prediction</h2>
+        <h3>1. Words alone can cause fear</h3>
+        <p>In a laboratory, people who were only <i>told</i> that a signal might come with an electric shock showed a measurable fear response to that signal, without ever feeling a shock (Phelps et al., 2001). With horoscopes, three experiments found that people who read a positive one saw unclear events in a better light and did better on thinking tasks than people who read a negative one (Clobert et al., 2016). This is a short-term effect of the words, not evidence that astrology works.</p>
+        <h3>2. A vague worry feels worse than a clear one</h3>
+        <p>In an experiment with 99 young adults, waiting for something unpleasant was more stressful when they did not know when it would come than when they saw a countdown (Hur et al., 2020). One review explains why: when things are unclear, we cannot prepare (Grupe and Nitschke, 2013). “This will be a bad year” is exactly that kind of message: vague, far away, and with nothing to do about it.</p>
+        <h3>3. Expecting something can affect the body</h3>
+        <p>In a small experiment, people were told that a pill would make their pain worse. They felt more pain and had more stress hormones, although the pill had no active ingredient (Benedetti et al., 2006). This is called the nocebo effect. The study is only about short-term pain; it does not mean that a bad prediction can make you ill.</p>
+        <h3>4. Beliefs can change mood and choices</h3>
+        <p>The closest evidence comes from China, where the year of your own zodiac animal is thought to be unlucky. In that year, people spent less and felt less happy although their finances had not changed (Hu et al., 2026), were more pessimistic (Wu et al., 2023) and avoided risk slightly more (Fisman et al., 2023). This is a link, not proof of cause.</p>
+        <h3>5. Then we remember the “hits”</h3>
+        <p>When a prediction does not say when it will happen, people remember the events that fit it better than the events that do not (Madey and Gilovich, 1993). So a vague prediction easily seems true, and the worry has one more reason to stay.</p>
+
+        <h2>We cannot see who is reading</h2>
+        <p>Most people read a chart for fun and are fine. But an app cannot see its reader, and some readers are going through a hard time:</p>
+        <ul>
+          <li>People who find it hard to live with not knowing tend to have more symptoms of anxiety and depression (181 studies pooled, McEvoy et al., 2019).</li>
+          <li>People with depression or low mood tend to read unclear information more negatively, especially about themselves (87 studies pooled, Everaert et al., 2017). A gloomy line may weigh more on them than we expect; that last step is our own reasoning.</li>
+          <li>Doctors described one person who could not stop calling fortune tellers: each call brought short relief, then doubt, then another call, until they were in debt (Grall-Bronnec et al., 2015). This is a single case, not something common.</li>
+        </ul>
+        <p>Doctors do have to give bad news. But it rests on medical tests, and they are taught to support the patient and make a plan together (Baile et al., 2000). Even when a warning is true, experts advise honesty and careful wording to avoid needless harm (Evers et al., 2018). A line on a birth chart has no test, no support and no plan.</p>
+
+        <h2>From research to each rule</h2>
+        <ul>
+          <li><b>No predictions of death, illness, accidents, divorce or lost money.</b> Charts have never been shown to foresee these things, so the prediction would leave only fear.</li>
+          <li><b>No “bad years”.</b> The belief in a bad year may itself weigh on people, so we do not hand you one without evidence.</li>
+          <li><b>The Health palace in Tử Vi is not read.</b> A chart cannot examine you. A false alarm could scare you; false comfort could make you see a doctor too late.</li>
+          <li><b>Difficulties are named, but as something to practise.</b> They are questions to think about, not facts about you. If one does not fit, leave it.</li>
+          <li><b>Many readings give one small suggestion.</b> Nobody can act on “something bad is coming”, but anyone can try one small thing. Planning when and how to act helps people follow through (Sheeran et al., 2024); our own suggestions have not been tested.</li>
+          <li><b>No “accuracy” figures.</b> There is no measurement behind such a number, so any figure would be made up.</li>
+          <li><b>No remedies for sale.</b> Announcing a danger and then selling the cure is making money from fear.</li>
+        </ul>
+
+        <h2>Leaving out bad predictions is not avoiding problems</h2>
+        <p>We only leave out <b>threats that have no evidence</b>. Your sadness, conflicts, debts or symptoms are real and deserve attention. People who accept unpleasant feelings without judging themselves tend to have better mental health (Ford et al., 2018). In experiments, pushing feelings down did not help, while looking at the situation from another angle helped somewhat (Webb et al., 2012).</p>
+        <p>Bad news is worth hearing when it <b>has evidence</b>, <b>is about you</b> and <b>tells you what to do</b>. A smoke alarm and a medical test do all three. A bad prediction from a birth date does not.</p>
+        <p>Good promises must meet the same standard. A chart cannot prove that good things will come, and good fortunes have a downside too: across three experiments taken together, they made men take more risks with money (Tan et al., 2022).</p>
+
+        <h2>What points the other way, and what is unknown</h2>
+        <ul>
+          <li>Bad news does not always harm. In 18 trials, telling people their genetic risk of a disease did not make them more depressed or anxious (Hollands et al., 2016).</li>
+          <li>One study found better mental health when a family member was in their “unlucky” zodiac year, perhaps because the family spent more time together (Dai and Wu, 2025).</li>
+          <li>The brain is not simply “wired for the negative”. Pleasant pictures also draw its attention, and a stronger response to unpleasant ones appears only in some conditions (Hilgard et al., 2014). Brain scans have not shown a separate “negative centre” (Lindquist et al., 2016), and an active brain area is not enough to know what someone feels (Poldrack, 2006).</li>
+          <li>No study has tested NurtuRealm, and we found no similar data from Vietnam.</li>
+        </ul>
 
         <h2>How to use NurtuRealm</h2>
         <p>Take the results as a mirror for reflection, a way into a culture, or simply for fun. When several systems “agree”, it is a prompt to think further, not a confirmation.</p>
+        <p>NurtuRealm does not diagnose or treat anything. If worry or sadness lasts, gets in the way of daily life, or you feel unable to stop checking your fortune, please talk to a doctor or a mental health professional. If you are in danger, call your local emergency number (115 in Vietnam).</p>
 
         <h2>References</h2>
-        <ul className="src">
-          <li>Carlson, S. (1985). A double-blind test of astrology. <i>Nature</i>, 318, 419–425.</li>
-          <li>Clobert, M., Van Cappellen, P., Bourdon, M. &amp; Cohen, A. B. (2016). Good day for Leos: Horoscope’s influence on perception, cognitive performances, and creativity. <i>Personality and Individual Differences</i>, 101, 348–355.</li>
-          <li>Dean, G., Mather, A., Nias, D. &amp; Smit, R. (2022). <i>Understanding Astrology: A critical review of a thousand empirical studies 1900–2020</i>.</li>
-          <li>Forer, B. R. (1949). The fallacy of personal validation. <i>Journal of Abnormal and Social Psychology</i>, 44, 118–123.</li>
-          <li>Hartmann, P., Reuter, M. &amp; Nyborg, H. (2006). The relationship between date of birth and individual differences in personality and general intelligence. <i>Personality and Individual Differences</i>, 40, 1349–1362.</li>
-        </ul>
+        <Sources />
       </article>
     </main>
   );

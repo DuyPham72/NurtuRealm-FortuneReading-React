@@ -1,5 +1,6 @@
 import { LANG } from '../services/i18n';
 import { MethodPageEn, ReliabilityPageEn } from './PagesEn';
+import { Sources } from './Sources';
 
 export const MethodPage = () => (LANG === 'en' ? <MethodPageEn /> : <MethodPageVi />);
 export const ReliabilityPage = () => (LANG === 'en' ? <ReliabilityPageEn /> : <ReliabilityPageVi />);
@@ -63,20 +64,69 @@ function ReliabilityPageVi() {
           <li>Hiệu ứng Barnum/Forer (Forer, 1949): mọi người thường thấy một mô tả chung chung là “rất đúng với mình”. Vì vậy cảm giác “trúng” không phải là bằng chứng.</li>
         </ul>
 
-        <h2>Vì sao NurtuRealm không đưa ra lời đoán đáng sợ</h2>
-        <p>Lời đoán có thể ảnh hưởng đến người đọc, dù nó không có căn cứ. Trong ba thí nghiệm của Clobert và cộng sự (2016), người đọc lá số tích cực nhìn các tình huống mơ hồ lạc quan hơn và làm bài tốt hơn người đọc lá số tiêu cực. Đây là tác động ngắn hạn của lời văn, không phải bằng chứng rằng chiêm tinh đúng. Vì vậy NurtuRealm không nói về bệnh tật, tai nạn hay “năm hạn”, không khuyên quyết định về tiền bạc, sức khoẻ, pháp lý hay chuyện kết hôn, chia tay, và không có con số “độ chính xác”.</p>
+        <h2>Vì sao bỏ qua những lời đoán tiêu cực</h2>
+        <p>Trả lời ngắn: một lời đoán xấu từ lá số <b>không có căn cứ</b>, <b>có thể làm người đọc lo lắng</b>, và <b>không cho họ điều gì hữu ích để làm</b>. Có thể có cái giá mà không thấy lợi ích, nên bỏ nó đi là lựa chọn công bằng hơn với người đọc.</p>
+        <p>Đây là lựa chọn về đạo đức, có tham khảo khoa học, không phải điều khoa học đã chứng minh. Chúng tôi chưa tìm thấy nghiên cứu nào cho thấy lời đoán đáng sợ gây hại lâu dài. Phần dưới đây nói rõ đâu là bằng chứng trực tiếp và đâu chỉ là suy luận từ lĩnh vực khác.</p>
+
+        <h2>Ba ngành khoa học bổ sung cho nhau</h2>
+        <ul>
+          <li><b>Tâm lý học</b> tìm hiểu con người nghĩ, cảm nhận và hành động ra sao. Đây là căn cứ chính.</li>
+          <li><b>Tâm thần học</b> quan tâm đến lúc lo âu hay buồn bã trở thành nỗi khổ cần được chăm sóc. Ngành này nhắc chúng tôi phải thận trọng.</li>
+          <li><b>Thần kinh học</b> tìm hiểu những gì diễn ra trong não và cơ thể. Ngành này chỉ cho thấy cơ chế ấy có thể xảy ra, không chứng minh rằng lá số gây hại.</li>
+        </ul>
+        <p>Ghép lại, ba ngành gợi ra một chuỗi: <b>lời đoán → điều ta chờ đợi → điều ta chú ý và cảm thấy → việc ta làm → cảm giác “đúng thật”</b>. Từng mắt xích có nghiên cứu riêng, nhưng chưa ai kiểm tra cả chuỗi với lá số.</p>
+
+        <h2>Điều gì có thể xảy ra khi đọc một lời đoán xấu</h2>
+        <h3>1. Chỉ lời nói cũng có thể gây sợ</h3>
+        <p>Trong phòng thí nghiệm, người chỉ được <i>nghe nói</i> rằng một tín hiệu có thể đi kèm điện giật đã có phản ứng sợ đo được khi thấy tín hiệu đó, dù chưa từng bị giật (Phelps và cộng sự, 2001). Với lá số, ba thí nghiệm cho thấy người đọc lời tích cực nhìn tình huống mơ hồ lạc quan hơn và làm bài tốt hơn người đọc lời tiêu cực (Clobert và cộng sự, 2016). Đó là tác động ngắn hạn của lời văn, không phải bằng chứng rằng chiêm tinh đúng.</p>
+        <h3>2. Mối lo mơ hồ khó chịu hơn mối lo rõ ràng</h3>
+        <p>Trong một thí nghiệm với 99 người trẻ, chờ một điều khó chịu mà không biết khi nào nó đến gây căng thẳng hơn là chờ có đồng hồ đếm ngược (Hur và cộng sự, 2020). Một bài tổng quan giải thích: khi không biết rõ, ta không thể chuẩn bị (Grupe và Nitschke, 2013). “Năm nay có hạn” đúng là kiểu lời như vậy: mơ hồ, xa, và không có gì để làm.</p>
+        <h3>3. Sự chờ đợi có thể tác động đến cơ thể</h3>
+        <p>Trong một thí nghiệm nhỏ, khi được báo rằng một viên thuốc sẽ làm đau hơn, người tham gia đau hơn và có nhiều hormone căng thẳng hơn, dù viên thuốc không có hoạt chất (Benedetti và cộng sự, 2006). Đây gọi là hiệu ứng nocebo. Nghiên cứu này chỉ nói về cơn đau ngắn hạn; nó không có nghĩa là lời đoán xấu làm bạn mắc bệnh.</p>
+        <h3>4. Niềm tin có thể đổi tâm trạng và quyết định</h3>
+        <p>Bằng chứng gần nhất với tử vi là niềm tin về “năm tuổi” ở Trung Quốc. Trong năm bị coi là xui của mình, người ta chi tiêu ít hơn và thấy kém hạnh phúc hơn dù tình hình tài chính không đổi (Hu và cộng sự, 2026), bi quan hơn (Wu và cộng sự, 2023) và ngại rủi ro hơn một chút (Fisman và cộng sự, 2023). Đây là mối liên hệ, chưa chắc là nguyên nhân.</p>
+        <h3>5. Rồi ta nhớ những lần “đúng”</h3>
+        <p>Khi một lời đoán không nói rõ thời điểm, người ta nhớ những việc khớp với nó nhiều hơn những việc không khớp (Madey và Gilovich, 1993). Vì vậy một lời đoán mơ hồ rất dễ có vẻ “linh”, và nỗi lo có thêm lý do để ở lại.</p>
+
+        <h2>Chúng tôi không biết ai đang đọc</h2>
+        <p>Hầu hết mọi người xem lá số cho vui và không sao cả. Nhưng một ứng dụng không thấy được người đang đọc, và có người đang ở giai đoạn khó khăn:</p>
+        <ul>
+          <li>Người khó chịu đựng sự không chắc chắn thường có nhiều triệu chứng lo âu và trầm cảm hơn (tổng hợp 181 nghiên cứu, McEvoy và cộng sự, 2019).</li>
+          <li>Người trầm cảm hay buồn bã kéo dài thường hiểu thông tin mơ hồ theo hướng xấu hơn, nhất là thông tin về bản thân (tổng hợp 87 nghiên cứu, Everaert và cộng sự, 2017). Một câu u ám có thể nặng với họ hơn ta tưởng; đây là suy luận của chúng tôi.</li>
+          <li>Bác sĩ từng mô tả một người không thể ngừng gọi cho thầy bói: mỗi lần chỉ nhẹ lòng một lúc rồi lại nghi ngờ và gọi tiếp, đến mức mắc nợ (Grall-Bronnec và cộng sự, 2015). Đây là một trường hợp riêng, không phải điều thường gặp.</li>
+        </ul>
+        <p>Bác sĩ vẫn phải báo tin xấu, nhưng tin đó dựa trên kết quả khám, và họ được hướng dẫn hỗ trợ người bệnh và cùng lập kế hoạch (Baile và cộng sự, 2000). Ngay cả với cảnh báo đúng, các chuyên gia cũng khuyên nên trung thực và chọn lời để tránh gây hại không cần thiết (Evers và cộng sự, 2018). Một dòng chữ trên lá số không có kết quả khám, không có người ở bên và không có kế hoạch.</p>
+
+        <h2>Từ nghiên cứu đến từng quy tắc</h2>
+        <ul>
+          <li><b>Không đoán cái chết, bệnh tật, tai nạn, ly hôn hay mất tiền.</b> Lá số chưa từng được chứng minh là biết trước những điều này, nên lời đoán chỉ để lại nỗi sợ.</li>
+          <li><b>Không có “năm hạn”.</b> Chính niềm tin về một năm xấu có thể đè nặng lên người ta, nên chúng tôi không trao cho bạn một niềm tin không có căn cứ.</li>
+          <li><b>Không luận cung Tật Ách.</b> Lá số không khám được cho bạn. Báo động sai làm bạn sợ; yên tâm sai có thể khiến bạn đi khám muộn.</li>
+          <li><b>Vẫn nói về khó khăn, nhưng như điều để tập.</b> Đây là câu hỏi để bạn tự xem lại, không phải kết luận về bạn. Nếu không đúng, hãy bỏ qua.</li>
+          <li><b>Nhiều bài có một gợi ý nhỏ.</b> Không ai làm được gì với “sắp có chuyện xấu”, nhưng ai cũng có thể thử một việc nhỏ. Lập kế hoạch rõ khi nào và làm thế nào giúp người ta thực hiện tốt hơn (Sheeran và cộng sự, 2024); còn gợi ý của NurtuRealm thì chưa được kiểm chứng.</li>
+          <li><b>Không có con số “độ chính xác”.</b> Không có phép đo nào để tính ra nó, nên con số nào cũng là bịa.</li>
+          <li><b>Không bán cách hoá giải.</b> Tự báo một mối nguy rồi bán cách tránh nó là kiếm lời từ nỗi sợ.</li>
+        </ul>
+
+        <h2>Bỏ lời đoán xấu không phải là né tránh vấn đề</h2>
+        <p>Chúng tôi chỉ bỏ những <b>lời đe doạ không có căn cứ</b>. Nỗi buồn, mâu thuẫn, khoản nợ hay triệu chứng của bạn là thật và đáng được quan tâm. Người chấp nhận cảm xúc khó chịu mà không tự trách thường có sức khoẻ tinh thần tốt hơn (Ford và cộng sự, 2018). Trong các thí nghiệm, cố đè nén cảm xúc không giúp ích, còn nhìn sự việc từ góc khác giúp được phần nào (Webb và cộng sự, 2012).</p>
+        <p>Tin xấu đáng nghe khi nó <b>có bằng chứng</b>, <b>liên quan đến bạn</b> và <b>cho bạn biết cần làm gì</b>. Chuông báo cháy và kết quả xét nghiệm có đủ ba điều đó. Lời đoán xấu từ ngày sinh thì không.</p>
+        <p>Lời hứa tốt đẹp cũng phải theo cùng tiêu chuẩn. Lá số không chứng minh được rằng điều tốt sẽ đến, và lời bói tốt cũng có mặt trái: trong ba thí nghiệm gộp lại, nó khiến nam giới liều hơn về tiền bạc (Tan và cộng sự, 2022).</p>
+
+        <h2>Những điều ngược lại và chưa biết</h2>
+        <ul>
+          <li>Tin xấu không phải lúc nào cũng gây hại. Trong 18 thử nghiệm, báo cho người ta nguy cơ bệnh theo gen không làm họ trầm cảm hay lo âu hơn (Hollands và cộng sự, 2016).</li>
+          <li>Một nghiên cứu lại thấy tinh thần tốt hơn khi trong nhà có người gặp năm tuổi, có thể nhờ gia đình ở bên nhau nhiều hơn (Dai và Wu, 2025).</li>
+          <li>Não không “được lập trình để tiêu cực”. Hình ảnh dễ chịu cũng thu hút não, và phản ứng mạnh hơn với hình ảnh xấu chỉ xuất hiện trong một số điều kiện (Hilgard và cộng sự, 2014). Ảnh chụp não cũng chưa cho thấy một “trung tâm tiêu cực” riêng (Lindquist và cộng sự, 2016), và một vùng não sáng lên không đủ để biết ai đó đang cảm thấy gì (Poldrack, 2006).</li>
+          <li>Chưa có nghiên cứu nào kiểm tra NurtuRealm, và chúng tôi chưa tìm thấy số liệu tương tự ở Việt Nam.</li>
+        </ul>
 
         <h2>Nên dùng NurtuRealm thế nào</h2>
         <p>Hãy xem kết quả như một tấm gương để tự chiêm nghiệm, một cách tìm hiểu văn hoá, hoặc đơn giản là để giải trí. Khi nhiều hệ thống “cùng hướng”, đó là gợi ý để suy nghĩ thêm, không phải sự xác nhận.</p>
+        <p>NurtuRealm không chẩn đoán hay điều trị. Nếu lo lắng hoặc buồn bã kéo dài, ảnh hưởng đến cuộc sống, hoặc bạn thấy mình không thể ngừng xem bói, hãy nói chuyện với bác sĩ hoặc chuyên gia tâm lý. Nếu bạn đang gặp nguy hiểm, hãy gọi cấp cứu 115.</p>
 
         <h2>Tài liệu</h2>
-        <ul className="src">
-          <li>Carlson, S. (1985). A double-blind test of astrology. <i>Nature</i>, 318, 419–425.</li>
-          <li>Clobert, M., Van Cappellen, P., Bourdon, M. &amp; Cohen, A. B. (2016). Good day for Leos: Horoscope’s influence on perception, cognitive performances, and creativity. <i>Personality and Individual Differences</i>, 101, 348–355.</li>
-          <li>Dean, G., Mather, A., Nias, D. &amp; Smit, R. (2022). <i>Understanding Astrology: A critical review of a thousand empirical studies 1900–2020</i>.</li>
-          <li>Forer, B. R. (1949). The fallacy of personal validation. <i>Journal of Abnormal and Social Psychology</i>, 44, 118–123.</li>
-          <li>Hartmann, P., Reuter, M. &amp; Nyborg, H. (2006). The relationship between date of birth and individual differences in personality and general intelligence. <i>Personality and Individual Differences</i>, 40, 1349–1362.</li>
-        </ul>
+        <Sources />
       </article>
     </main>
   );
