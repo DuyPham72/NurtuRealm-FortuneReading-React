@@ -68,6 +68,8 @@ export function Readings({ items, showSystem = false, lead = true }: { items: Re
         const full = lead && i === 0;
         const mk = readingMark(r.requestedKey);
         const heading = <h3><span className="reading-badge" aria-hidden="true">{markSmall(mk)}</span><span>{r.summary}</span></h3>;
+        // the reading's symbol, large and faint at the right of an open reading (the badge repeats it, small, by the heading)
+        const mark = <span className="reading-mark" aria-hidden="true" style={{ '--n': 'mark' in mk ? mk.mark.replace(/\uFE0E/g, '').length : 1 } as CSSProperties}>{markBig(mk)}</span>;
         const rest = (
           <>
             <div className="ctx"><span className="ctx-term">{termLine(r.title, LANG === 'en' ? (r.contextEn ?? '') : r.context)}</span></div>
@@ -89,13 +91,8 @@ export function Readings({ items, showSystem = false, lead = true }: { items: Re
         );
         return (
           <li className={`reading mk-${mk.kind} ${full ? 'first' : 'reading-row'}`} key={`${r.requestedKey}-${i}`} style={{ '--sys': SYSTEM_META[r.system].color } as CSSProperties}>
-            {full ? (
-              <>
-                {/* the reading's symbol: a large faint mark behind the card, a small badge beside the heading */}
-                <span className="reading-mark" aria-hidden="true">{markBig(mk)}</span>
-                {heading}{rest}
-              </>
-            ) : <details><summary>{heading}</summary><div className="row-body">{rest}</div></details>}
+            {full ? <>{heading}{mark}{rest}</>
+              : <details><summary>{heading}</summary><div className="row-body">{mark}{rest}</div></details>}
           </li>
         );
       })}

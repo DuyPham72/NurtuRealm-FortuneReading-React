@@ -811,7 +811,7 @@ html[lang="en"] .tv-minor .bad { text-align: left; }
 .theme-list button[aria-pressed='true'] .glyph { color: inherit; }
 @media (max-width: 640px) {
   .reading-row .row-explain { margin-left: 0; }
-  .reading.mk-tarot .reading-mark { display: none; }
+  .reading.mk-tarot .reading-mark { position: static; float: right; width: 62px; margin: 4px 0 6px 12px; }
 }
 @media (min-width: 641px) { .reading.first :is(.ctx, .takeaway, .reading-more, .reading-labels, .pending) { margin-left: 56px; } }
 .prose .study-pair p { text-wrap: balance; }
@@ -837,3 +837,11 @@ html[lang="en"] .tv-minor .bad { text-align: left; }
   table.pillars tbody th { width: 20%; font-size: 11px; padding-left: 0; }
 }
 @media (max-width: 400px) { table.data.pos .glyph { display: none; } table.data.pos:not(.age-cycle) :is(th, td) { font-size: 12px; } table.pillars { font-size: 12px; } }
+/* an opened row shows the same symbol at its right: beside the text, which flows around it, never under it */
+.reading-row .row-body { display: flow-root; }
+.reading.reading-row .reading-mark { position: static; float: right; width: 72px; height: auto; margin: 0 0 8px 14px; opacity: 0.22; text-align: right; font-size: calc(78px / max(var(--n), 1.4)); line-height: 1.1; }
+.reading.reading-row.mk-tarot .reading-mark { width: 90px; opacity: 0.3; }
+@media (max-width: 640px) {
+  .reading.reading-row .reading-mark { width: 60px; margin-left: 12px; font-size: calc(66px / max(var(--n), 1.4)); }
+  .reading.mk-tarot .reading-mark, .reading.reading-row.mk-tarot .reading-mark { width: 62px; opacity: 0.3; }
+}
