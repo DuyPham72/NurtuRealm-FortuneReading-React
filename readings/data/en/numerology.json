@@ -192,17 +192,17 @@
  "numerology.number.11.life_path": {
   "title": "{label} 11 (master number): the messenger",
   "summary": "Your path is tied to intuition and the power to inspire.",
-  "detail": "Master numbers (11, 22, 33) are not reduced further; numerology sees them as a stronger form of 2. You are sensitive and visionary, sometimes putting pressure on yourself. Try this: keep a balanced pace of life so intuition becomes a strength."
+  "detail": "Master numbers (11, 22, 33) are not reduced further; numerology sees 11 as a stronger form of 2. You are sensitive and visionary, sometimes putting pressure on yourself. Try this: keep a balanced pace of life so intuition becomes a strength."
  },
  "numerology.number.22.life_path": {
   "title": "{label} 22 (master number): the master builder",
   "summary": "Your path is turning a big vision into concrete work.",
-  "detail": "Master numbers (11, 22, 33) are not reduced further; numerology sees them as a stronger form of 4. You have big ideas and the ability to make them real. Try this: split goals into steps and do not demand too much of yourself."
+  "detail": "Master numbers (11, 22, 33) are not reduced further; numerology sees 22 as a stronger form of 4. You have big ideas and the ability to make them real. Try this: split goals into steps and do not demand too much of yourself."
  },
  "numerology.number.33.life_path": {
   "title": "{label} 33 (master number): the uplifter",
   "summary": "Your path is tied to service, teaching and lifting others up.",
-  "detail": "Master numbers (11, 22, 33) are not reduced further; numerology sees them as a stronger form of 6. You have a very strong urge to care for and guide others. Try this: save your strength so your help can last."
+  "detail": "Master numbers (11, 22, 33) are not reduced further; numerology sees 33 as a stronger form of 6. You have a very strong urge to care for and guide others. Try this: save your strength so your help can last."
  },
  "numerology.number.1.expression": {
   "title": "{label} 1: the initiator",
@@ -303,6 +303,16 @@
   "title": "{label} 8: the organiser",
   "summary": "Others often see you as capable and self-assured.",
   "detail": "Personality 8 gives the impression of someone in control of the situation. Care and listening help people find you approachable, not only strong."
+ },
+ "numerology.number.0.personality": {
+  "title": "{label} 0",
+  "summary": "The name has no consonants, so this number is not read.",
+  "detail": "This number comes from the consonants of your full name. Your name has only vowels, so this number is not read. The other numbers are not affected."
+ },
+ "numerology.number.0.soul_urge": {
+  "title": "{label} 0",
+  "summary": "The name has no vowels, so this number is not read.",
+  "detail": "This number comes from the vowels of your full name. Your name has no vowels under the rule chosen for the letter Y, so this number is not read. The other numbers are not affected."
  },
  "numerology.number.9.personality": {
   "title": "{label} 9: the compassionate one",

@@ -21,7 +21,7 @@ function MethodPageVi() {
         <ul>
           <li>Âm lịch tính theo quy tắc của Hồ Ngọc Đức: tháng bắt đầu vào ngày có trăng mới; tháng 11 là tháng chứa Đông chí; năm có 13 tháng thì tháng đầu tiên không có trung khí là tháng nhuận. Thời điểm trăng mới và tiết khí lấy từ thư viện thiên văn astronomy-engine, nên đúng cho mọi năm trong khoảng 1800–2300.</li>
           <li>Việt Nam dùng kinh tuyến 105°Đ (UTC+7) từ năm 1968; trước đó, và ở miền Nam đến tháng 6/1975, âm lịch tính theo UTC+8. Vì vậy Tết Mậu Thân 1968 là 29/1 ở miền Bắc và 30/1 ở miền Nam. Bạn có thể tự chọn lịch trong Tuỳ chọn nâng cao.</li>
-          <li>Giờ địa phương ở Việt Nam theo cơ sở dữ liệu múi giờ IANA (tzdb): miền Nam dùng UTC+8 từ 1960 đến 13/6/1975; miền Bắc dùng UTC+7 từ tháng 10/1954. Ngày sinh trong 1945–1975 hoặc gần vĩ tuyến 17 sẽ có cảnh báo để bạn kiểm tra.</li>
+          <li>Giờ địa phương ở Việt Nam theo cơ sở dữ liệu múi giờ IANA (tzdb): miền Nam dùng UTC+8 từ 1960 đến 13/6/1975; miền Bắc dùng UTC+7 từ tháng 10/1954. Người sinh ở Việt Nam trong 1945–1975 sẽ có cảnh báo để kiểm tra; nếu nơi sinh gần vĩ tuyến 17 (1954–1975), ứng dụng sẽ nhắc bạn chọn miền Bắc hay miền Nam.</li>
           <li>Giờ mặt trời thật (tắt theo mặc định) = giờ địa phương + hiệu chỉnh kinh độ + phương trình thời gian. Giờ 23:00–23:59 mặc định tính sang ngày hôm sau.</li>
         </ul>
         </Fold>
@@ -77,7 +77,7 @@ function MethodPageVi() {
             <li>Số Đường đời cộng tất cả chữ số của ngày sinh; nguyên âm theo tiếng Việt (a, ă, â, e, ê, i, o, ô, ơ, u, ư, y; sau khi bỏ dấu là A, E, I, O, U, Y), nên chữ Y luôn là nguyên âm, như trong DUY, NGUYỄN, THÙY; các chữ còn lại là phụ âm.</li>
             <li>Với các số tính từ tên, mỗi phần của tên được cộng và rút về một chữ số, rồi mới cộng các phần với nhau; số Master 11, 22, 33 chỉ giữ ở tổng cuối.</li>
             <li>Số Thái độ là ngày cộng tháng sinh, rút về 1–9; số Trưởng thành là Đường đời cộng Sứ mệnh, mỗi số lấy một chữ số.</li>
-            <li>Khi một chỉ số đi qua 13, 14, 16 hoặc 19, NurtuRealm ghi dạng 19/1 và nêu số nợ nghiệp.</li>
+            <li>Khi Đường đời, Sứ mệnh, Linh hồn, Nhân cách hoặc Ngày sinh đi qua 13, 14, 16 hoặc 19, NurtuRealm ghi dạng 19/1 và nêu số nợ nghiệp.</li>
             <li>Mỗi chỉ số hiển thị đủ các bước cộng.</li>
             <li>Biểu đồ tên đặt từng chữ cái vào ô theo giá trị của nó; biểu đồ tổng hợp gộp ngày sinh và tên.</li>
             <li>Bốn đỉnh cao: tháng + ngày, ngày + năm, đỉnh 1 + đỉnh 2, tháng + năm (mỗi phần rút về một chữ số); đỉnh 1 kết thúc ở tuổi 36 trừ Đường đời, mỗi đỉnh sau 9 năm; bốn thử thách lấy hiệu của cùng các cặp.</li>

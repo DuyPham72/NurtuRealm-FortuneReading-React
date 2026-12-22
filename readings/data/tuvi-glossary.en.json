@@ -94,7 +94,7 @@
   {
    "id": "phu_tinh",
    "term": "Minor stars",
-   "plain": "Smaller stars, like “supporting characters”. The left column holds helpful stars, the right column (paler text) holds challenging ones. They add detail to the main stars."
+   "plain": "Smaller stars, like “supporting characters”. Upright names are helpful stars, names in italics are challenging ones. They add detail to the main stars."
   },
   {
    "id": "do_sang",
@@ -129,7 +129,7 @@
   {
    "id": "dai_han",
    "term": "10-year period",
-   "plain": "The age range in the bottom right of each palace, such as 15–24, is a 10-year period. During those ten years, that palace gets more attention."
+   "plain": "The age range in the bottom right of each palace, such as 15–24, is a 10-year period. During those ten years, that palace gets more attention. Purple Star uses the East Asian age count: you are 1 at birth and add one each lunar year."
   },
   {
    "id": "tieu_han",
@@ -325,7 +325,8 @@
   "thiếu dương": "Young Sun",
   "tang môn": "Sorrow",
   "thiếu âm": "Young Moon",
-  "quan phù": "Paperwork",
+  "quan phù": "Dispute",
+  "quan phủ": "Paperwork",
   "tử phù": "Worry",
   "tuế phá": "Year Breaker",
   "long đức": "Dragon Virtue",

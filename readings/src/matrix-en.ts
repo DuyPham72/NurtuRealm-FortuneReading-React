@@ -6,7 +6,7 @@ const UPPER_F = 'Above the female line: the mother, wife and female friends you 
 const LOWER_F = 'Below the female line: something on your mother’s side that you may want to understand better or make peace with, if any';
 export const ZONE_EN: Record<string, { title: string; about: string; roles: string[] }> = {
   'chan-dung': { title: 'Portrait zone', about: 'Your subconscious and certain habits of yours.', roles: [
-    'Purple number: temperament, appearance, how society sees you', 'Dark blue number: your relationship with your family and parents in childhood', 'Light blue number: raising children, and the lessons children bring you'] },
+    'Purple number: temperament, appearance, how you see yourself', 'Dark blue number: your relationship with your family and parents in childhood', 'Light blue number: raising children, and the lessons children bring you'] },
   'tai-nang': { title: 'Talent zone', about: 'Intuition, energy and the inspiration to live.', roles: [
     'Purple number: spiritual talent, awakening', 'Dark blue number: the talent of joining intellect and intuition; how you think and see the world', 'Light blue number: the talent of self-expression, your own resources'] },
   'an-toan': { title: 'Comfort zone', about: 'Who are you? Your main energy.', roles: ['Yellow number: personal potential, character traits'] },

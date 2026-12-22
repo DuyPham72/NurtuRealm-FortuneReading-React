@@ -92,7 +92,12 @@ export function normalizeBirth(raw: unknown): BirthMoment {
     // The calendar choice depends on the date, which we are computing: use the approximate solar date.
     const approx = jdnFromYmd({ y: l.year, m: Math.min(12, l.month + 1), d: 1 });
     const { used } = pickCalendar(options.lunarCalendar, approx, vnRegion);
-    try { civilJdn = jdnFromLunar(l, meridianOf(used)); } catch (e) { throw new BirthInputError(`date: ${(e as Error).message}`); }
+    try {
+      civilJdn = jdnFromLunar(l, meridianOf(used));
+      // the day found may lie past a calendar change (30/12/1967 in the North): then the other calendar decides
+      const at = pickCalendar(options.lunarCalendar, civilJdn, vnRegion).used;
+      if (at !== used) civilJdn = jdnFromLunar(l, meridianOf(at));
+    } catch (e) { throw new BirthInputError(`date: ${(e as Error).message}`); }
   }
   const civilYmd = ymdFromJdn(civilJdn);
   const timeKnown = input.time !== null;

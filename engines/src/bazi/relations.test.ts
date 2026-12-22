@@ -37,6 +37,10 @@ describe('relations', () => {
     expect(r.find((x) => x.kind === 'Tam hợp')!.text).toContain('Thủy');
     expect(kinds.some((k) => k.startsWith('Bán hợp'))).toBe(false); // the full set supersedes the half set
   });
+  it('a branch group names every pillar that holds one of its branches', () => {
+    const rat = relations({ year: { stem: 5, branch: 1 }, month: { stem: 2, branch: 0 }, day: { stem: 2, branch: 8 }, hour: { stem: 4, branch: 0 } }); // 1/1/1950 00:30
+    expect(rat.find((x) => x.kind === 'Bán hợp')!.pillars).toEqual(['month', 'day', 'hour']);
+  });
   it('lục hợp, hại, phá, hình, tự hình, bán hợp, tam hội', () => {
     const k = (p: [number, number][]) => relations(Object.fromEntries(p.map(([s, b], i) => [['year', 'month', 'day', 'hour'][i], { stem: s, branch: b }]))).map((x) => x.kind);
     expect(k([[0, 0], [6, 6]])).toEqual(expect.arrayContaining(['Thiên can tương xung', 'Lục xung'])); // Giáp Tý – Canh Ngọ

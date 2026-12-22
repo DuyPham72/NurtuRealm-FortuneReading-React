@@ -136,8 +136,8 @@
  },
  "tuvi.element.relation.menh_sinh_cung": {
   "title": "You feed the {palace} palace",
-  "summary": "You put a lot of effort into {area}.",
-  "detail": "In the five elements (Metal, Wood, Water, Fire, Earth), each palace has an element, and you have a “birth element” from your birth year. Your birth element, {menhElement}, “feeds” the {palaceElement} of the {palace} palace. You usually put a lot of work into {area} and help it grow. Try this: keep some energy for yourself."
+  "summary": "You put a lot of effort into this part of life ({area}).",
+  "detail": "In the five elements (Metal, Wood, Water, Fire, Earth), each palace has an element, and you have a “birth element” from your birth year. Your birth element, {menhElement}, “feeds” the {palaceElement} of the {palace} palace. You usually put a lot of effort into this part of life ({area}) and help it grow. Try this: keep some energy for yourself."
  },
  "tuvi.element.relation.cung_sinh_menh": {
   "title": "The {palace} palace supports you",
@@ -146,8 +146,8 @@
  },
  "tuvi.element.relation.menh_khac_cung": {
   "title": "You want to lead in the {palace} palace",
-  "summary": "You want to make the decisions in {area}.",
-  "detail": "In the five elements (Metal, Wood, Water, Fire, Earth), each palace has an element, and you have a “birth element” from your birth year. Your birth element, {menhElement}, “controls” the {palaceElement} of the {palace} palace. You often want to be in charge of {area}. Try this: be gentle and listen, so things go more smoothly here."
+  "summary": "You want to make the decisions in this part of life ({area}).",
+  "detail": "In the five elements (Metal, Wood, Water, Fire, Earth), each palace has an element, and you have a “birth element” from your birth year. Your birth element, {menhElement}, “controls” the {palaceElement} of the {palace} palace. You often want to be in charge of this part of life ({area}). Try this: be gentle and listen, so things go more smoothly here."
  },
  "tuvi.element.relation.cung_khac_menh": {
   "title": "The {palace} palace trains you",
@@ -166,7 +166,7 @@
  },
  "tuvi.annual.tieu_han.menh": {
   "title": "{year}: the Self palace",
-  "summary": "In {year}, you get more attention.",
+  "summary": "In {year}, matters about yourself get more attention.",
   "detail": "Each year, the Purple Star chart points to one palace that gets the most attention, called the “yearly palace”. In {year} it is the Self palace, which is about yourself. It is a good time to take care of yourself and look again at your goals."
  },
  "tuvi.annual.tieu_han.phu_mau": {

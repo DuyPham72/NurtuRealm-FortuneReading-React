@@ -58,6 +58,8 @@ const plainOf = (rs: Reading[]): Plain[] => rs.map((r) => (r.fallback ? { name: 
 function compute(req: ComputeRequest): ComputeResult {
   const moment = normalizeBirth(req.input);
   const birth = moment.civil;
+  // Only here is the moment known: a lunar date is converted, and the birthplace may be hours ahead of this device.
+  if (Date.parse(moment.utc) - (moment.timeKnown ? 0 : 12 * 36e5) > Date.now()) throw new Error('date: after today');
   const L = req.lang ?? 'vi';
   const name = moment.input.name?.trim();
   const num = name ? numerology({ fullName: name, birth, forYear: req.forYear, ...(req.forYear === new Date().getFullYear() ? { forMonth: new Date().getMonth() + 1 } : {}), ...(req.numerologyOptions ? { options: req.numerologyOptions } : {}) }) : null;
@@ -91,9 +93,11 @@ function compute(req: ComputeRequest): ComputeResult {
   const baziPillars = Object.fromEntries(Object.entries(baziPillarRequests(bz)).map(([k, v]) => [k, read(v, L)]));
   // The drum reads every reading the tabs show. Agreement counts systems, not readings, so a system with more readings
   // cannot agree with itself; label-less readings (generational planets, Lilith) say nothing to compare and stay out.
-  const seen = new Set(readings.map((r) => r.requestedKey));
+  // The same energy can be read under several themes (matrix zones): each theme keeps its own.
+  const id = (r: Reading) => `${r.entry.key}|${r.themes}`;
+  const seen = new Set(readings.map(id));
   const extra = [...westernMore, ...Object.values(baziPillars).flat(), ...Object.values(matrixZones).flat()]
-    .filter((r) => r.entry.labels.length && !seen.has(r.requestedKey) && seen.add(r.requestedKey));
+    .filter((r) => r.entry.labels.length && !seen.has(id(r)) && seen.add(id(r)));
   const keyed = (system: Reading['system'], prefix: string, values: number[]) => plainOf(read(values.map((value) => ({ system, key: `${prefix}.${value}`, themes: [], context: '', vars: { value } })), L));
   const plain: ComputeResult['plain'] = {
     energy: keyed('matrix', 'matrix.energy', Array.from({ length: 22 }, (_, i) => i + 1)),

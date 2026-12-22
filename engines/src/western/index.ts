@@ -178,7 +178,8 @@ export function westernChart(m: BirthMoment, rawOpts: WesternOptions = {}): West
       for (const k of kinds) {
         const orb = Math.abs(sep - ASPECTS[k]);
         if (orb > o.orbs[k]) continue;
-        const later = Math.abs(Math.abs(sdiff(a.lon + a.speed / 24, b.lon + b.speed / 24)) - ASPECTS[k]);
+        // a step of about a second: the Moon can pass the exact angle within an hour
+        const later = Math.abs(Math.abs(sdiff(a.lon + a.speed * 1e-5, b.lon + b.speed * 1e-5)) - ASPECTS[k]);
         aspects.push({ a: a.id, b: b.id, type: k, orb: Math.round(orb * 100) / 100, applying: later < orb });
       }
     }
@@ -194,5 +195,5 @@ export function westernChart(m: BirthMoment, rawOpts: WesternOptions = {}): West
     : null;
   method.push(`Orb: ${kinds.map((k) => `${k} ${o.orbs[k]}°`).join(', ')}. Áp sát/rời xa theo vận tốc tức thời.`);
 
-  return { positions, angles: ang, houses: cusps ? { system, cusps } : null, aspects, distribution: { element, modality }, houseRulers, warnings, method };
+  return { positions, angles: ang && cusps ? { ...ang, mcHouse: houseOf(ang.mc, cusps) } : null, houses: cusps ? { system, cusps } : null, aspects, distribution: { element, modality }, houseRulers, warnings, method };
 }

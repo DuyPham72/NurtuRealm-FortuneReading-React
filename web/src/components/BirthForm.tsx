@@ -7,37 +7,64 @@ import type { BirthInput } from '@laso/engines/time';
 
 interface Props { initial: BirthInput | null; onSubmit: (input: BirthInput) => void; onClear: () => void }
 
-const today = new Date();
+/** The latest day accepted here: tomorrow, since the birthplace may be ahead of this device; the exact check follows once the time zone is known. */
+const latest = () => new Date(Date.now() + 864e5);
 const daysIn = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate();
 
+const LABEL_EN: Record<string, string> = { 'Tỉnh/thành (tên cũ)': 'Province or city (former)', 'Tỉnh/thành (sau 2025)': 'Province or city (since 2025)' };
+
+const DRAFT = 'laso:draft';
+interface Draft {
+  name: string; kind: 'solar' | 'lunar'; d: string; m: string; y: string; leap: boolean; time: string; noTime: boolean; gender: 'male' | 'female' | '';
+  place: Place | null; query: string; region: string; cal: string; trueSolar: boolean; lateZi: boolean; offset: string;
+}
+/** The draft left by a language switch, read once. */
+function takeDraft(): Draft | null {
+  try { const s = sessionStorage.getItem(DRAFT); sessionStorage.removeItem(DRAFT); return s ? JSON.parse(s) as Draft : null; } catch { return null; }
+}
+
 export function BirthForm({ initial, onSubmit, onClear }: Props) {
-  const ids = useId();
-  const [name, setName] = useState(initial?.name ?? '');
-  const [kind, setKind] = useState<'solar' | 'lunar'>(initial?.date.kind ?? 'solar');
-  const [d, setD] = useState(String(initial?.date.d ?? ''));
-  const [m, setM] = useState(String(initial?.date.m ?? ''));
-  const [y, setY] = useState(String(initial?.date.y ?? ''));
-  const [leap, setLeap] = useState(initial?.date.kind === 'lunar' ? initial.date.leap : false);
-  const [time, setTime] = useState(initial?.time ? `${String(initial.time.h).padStart(2, '0')}:${String(initial.time.mi).padStart(2, '0')}` : '');
-  const [noTime, setNoTime] = useState(initial ? initial.time === null : false);
-  const [gender, setGender] = useState<'male' | 'female' | ''>(initial?.gender ?? '');
-  const [place, setPlace] = useState<Place | null>(initial ? { ...initial.place, label: '' } as Place : null);
-  const [query, setQuery] = useState(initial?.place.name ?? '');
+  const ids = useId(), o = initial?.options ?? {};
+  const [init] = useState(() => takeDraft() ?? {
+    name: initial?.name ?? '', kind: initial?.date.kind ?? 'solar', d: String(initial?.date.d ?? ''), m: String(initial?.date.m ?? ''), y: String(initial?.date.y ?? ''),
+    leap: initial?.date.kind === 'lunar' ? initial.date.leap : false,
+    time: initial?.time ? `${String(initial.time.h).padStart(2, '0')}:${String(initial.time.mi).padStart(2, '0')}` : '', noTime: initial ? initial.time === null : false,
+    gender: initial?.gender ?? '', place: initial ? { ...initial.place, label: '' } as Place : null, query: initial?.place.name ?? '',
+    region: o.vnRegion ?? '', cal: o.lunarCalendar ?? 'auto', trueSolar: o.trueSolarTime ?? false, lateZi: o.lateZiNextDay ?? true,
+    offset: o.utcOffsetMinutes !== undefined ? String(o.utcOffsetMinutes / 60) : '',
+  } satisfies Draft as Draft);
+  const [name, setName] = useState(init.name);
+  const [kind, setKind] = useState(init.kind);
+  const [d, setD] = useState(init.d);
+  const [m, setM] = useState(init.m);
+  const [y, setY] = useState(init.y);
+  const [leap, setLeap] = useState(init.leap);
+  const [time, setTime] = useState(init.time);
+  const [noTime, setNoTime] = useState(init.noTime);
+  const [gender, setGender] = useState(init.gender);
+  const [place, setPlace] = useState(init.place);
+  const [query, setQuery] = useState(init.query);
   const [hits, setHits] = useState<Place[]>([]);
   const [active, setActive] = useState(-1);
   const [open, setOpen] = useState(false);
   const [searchNote, setSearchNote] = useState('');
-  const o = initial?.options ?? {};
-  const [region, setRegion] = useState(o.vnRegion ?? '');
-  const [cal, setCal] = useState(o.lunarCalendar ?? 'auto');
-  const [trueSolar, setTrueSolar] = useState(o.trueSolarTime ?? false);
-  const [lateZi, setLateZi] = useState(o.lateZiNextDay ?? true);
-  const [offset, setOffset] = useState(o.utcOffsetMinutes !== undefined ? String(o.utcOffsetMinutes / 60) : '');
+  const [region, setRegion] = useState(init.region);
+  const [cal, setCal] = useState(init.cal);
+  const [trueSolar, setTrueSolar] = useState(init.trueSolar);
+  const [lateZi, setLateZi] = useState(init.lateZi);
+  const [offset, setOffset] = useState(init.offset);
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  // Switching language reloads the page: what was typed waits in this tab's session until the form is back.
+  useEffect(() => {
+    const keep = () => { try { sessionStorage.setItem(DRAFT, JSON.stringify({ name, kind, d, m, y, leap, time, noTime, gender, place, query, region, cal, trueSolar, lateZi, offset } satisfies Draft)); } catch { /* not kept */ } };
+    addEventListener('laso:switch', keep);
+    return () => removeEventListener('laso:switch', keep);
+  });
 
   useEffect(() => {
     setSearchNote('');
-    if (!open || query.trim().length < 2) { setHits([]); return; }
+    if (!open || place || query.trim().length < 2) { setHits([]); return; }
     let live = true;
     searchPlaces(query, 8).then((r) => {
       if (!live) return;
@@ -45,21 +72,21 @@ export function BirthForm({ initial, onSubmit, onClear }: Props) {
       if (!r.length) setSearchNote(t('Không tìm thấy nơi này. Hãy thử tên tỉnh, thành phố hoặc huyện gần nhất.', 'This place was not found. Try the province, city or nearest district.'));
     }, () => { if (live) { setHits([]); setSearchNote(t('Không tải được danh sách địa danh. Hãy kiểm tra kết nối mạng, gõ lại, hoặc tải lại trang.', 'The place list could not load. Check your connection, type again, or reload the page.')); } });
     return () => { live = false; };
-  }, [query, open]);
+  }, [query, open, place]); // a place already chosen is not searched again, so Enter submits
 
   const choose = (p: Place) => { setPlace(p); setQuery(p.name); setOpen(false); setErrors((e) => ({ ...e, place: '' })); };
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
     const form = e.currentTarget as HTMLFormElement;
-    const err: Record<string, string> = {};
+    const err: Record<string, string> = {}, max = latest();
     if (name.trim() && !/[a-z]/.test(fold(name))) err.name = t('Hãy viết họ tên bằng chữ cái Latinh, hoặc để trống.', 'Please write the name in Latin letters, or leave it empty.');
     const [yy, mm, dd] = [Number(y), Number(m), Number(d)];
-    if (!Number.isInteger(yy) || yy < 1800 || yy > today.getFullYear()) err.date = t(`Năm sinh cần từ 1800 đến ${today.getFullYear()}.`, `The birth year must be between 1800 and ${today.getFullYear()}.`);
+    if (!Number.isInteger(yy) || yy < 1800 || yy > max.getFullYear()) err.date = t(`Năm sinh cần từ 1800 đến ${max.getFullYear()}.`, `The birth year must be between 1800 and ${max.getFullYear()}.`);
     else if (!Number.isInteger(mm) || mm < 1 || mm > 12) err.date = t('Tháng cần từ 1 đến 12.', 'The month must be between 1 and 12.');
     else if (!Number.isInteger(dd) || dd < 1 || dd > (kind === 'solar' ? daysIn(yy, mm) : 30)) err.date = kind === 'solar' ? t(`Tháng ${mm}/${yy} có ${daysIn(yy, mm)} ngày.`, `Month ${mm}/${yy} has ${daysIn(yy, mm)} days.`) : t('Ngày âm lịch cần từ 1 đến 30.', 'A lunar day is between 1 and 30.');
     // a lunar date always falls after the solar date with the same numbers, so this never refuses a real birthday
-    else if (new Date(yy, mm - 1, dd) > today) err.date = t('Ngày sinh này ở tương lai.', 'This birth date is in the future.');
+    else if (new Date(yy, mm - 1, dd) > max) err.date = t('Ngày sinh này ở tương lai.', 'This birth date is in the future.');
     if (!noTime && !/^\d{2}:\d{2}$/.test(time)) err.time = t('Nhập giờ sinh, hoặc chọn “Không rõ giờ sinh”.', 'Enter the birth time, or tick “Birth time unknown”.');
     if (!gender) err.gender = t('Chọn giới tính: Tử Vi và Bát Tự cần để tính chiều đại vận.', 'Choose a gender: Purple Star and BaZi need it for the direction of the 10-year periods.');
     if (!place) err.place = t('Chọn nơi sinh từ danh sách gợi ý.', 'Choose the birthplace from the suggestions.');
@@ -121,7 +148,7 @@ export function BirthForm({ initial, onSubmit, onClear }: Props) {
         <div className="row">
           <div className="field"><label htmlFor={`${ids}-d`}>{t('Ngày', 'Day')}</label><input id={`${ids}-d`} type="number" inputMode="numeric" min={1} max={31} value={d} onChange={(e) => setD(e.target.value)} aria-invalid={!!errors.date} /></div>
           <div className="field"><label htmlFor={`${ids}-m`}>{t('Tháng', 'Month')}</label><input id={`${ids}-m`} type="number" inputMode="numeric" min={1} max={12} value={m} onChange={(e) => setM(e.target.value)} aria-invalid={!!errors.date} /></div>
-          <div className="field"><label htmlFor={`${ids}-y`}>{t('Năm', 'Year')}</label><input id={`${ids}-y`} type="number" inputMode="numeric" min={1800} max={today.getFullYear()} placeholder={String(today.getFullYear() - 30)} value={y} onChange={(e) => setY(e.target.value)} aria-invalid={!!errors.date} /></div>
+          <div className="field"><label htmlFor={`${ids}-y`}>{t('Năm', 'Year')}</label><input id={`${ids}-y`} type="number" inputMode="numeric" min={1800} max={latest().getFullYear()} placeholder={String(new Date().getFullYear() - 30)} value={y} onChange={(e) => setY(e.target.value)} aria-invalid={!!errors.date} /></div>
         </div>
         {kind === 'lunar' && <label className="check"><input type="checkbox" checked={leap} onChange={(e) => setLeap(e.target.checked)} />{t('Tháng nhuận', 'Leap month')}</label>}
         {errors.date && <p className="err" role="alert">{errors.date}</p>}
@@ -156,10 +183,10 @@ export function BirthForm({ initial, onSubmit, onClear }: Props) {
           }} />
         {open && hits.length > 0 && (
           <ul id={listId} role="listbox" aria-label={t('Gợi ý nơi sinh', 'Birthplace suggestions')}>
-            {hits.map((p, i) => <li key={`${p.name}-${p.lat}-${i}`} id={`${listId}-${i}`} role="option" aria-selected={i === active} onMouseDown={(e) => { e.preventDefault(); choose(p); }}>{p.name}<small>{p.label}</small></li>)}
+            {hits.map((p, i) => <li key={`${p.name}-${p.lat}-${i}`} id={`${listId}-${i}`} role="option" aria-selected={i === active} onMouseDown={(e) => { e.preventDefault(); choose(p); }}>{p.name}<small>{t(p.label, LABEL_EN[p.label] ?? p.label)}</small></li>)}
           </ul>
         )}
-        <span className="hint">{place ? `${place.lat.toFixed(3)}°, ${place.lon.toFixed(3)}°${place.zone ? ` · ${place.zone}` : ''}` : t('Gõ ít nhất 2 chữ, có dấu hoặc không dấu. Có cả tên tỉnh cũ trước 2025.', 'Type at least 2 letters, with or without accents. Former province names (before 2025) work too.')}</span>
+        <span className="hint">{place ? `${place.label ? `${t(place.label, LABEL_EN[place.label] ?? place.label)} · ` : ''}${place.lat.toFixed(3)}°, ${place.lon.toFixed(3)}°${place.zone ? ` · ${place.zone}` : ''}` : t('Gõ ít nhất 2 chữ, có dấu hoặc không dấu. Có cả tên tỉnh cũ trước 2025.', 'Type at least 2 letters, with or without accents. Former province names (before 2025) work too.')}</span>
         {searchNote && <p className="callout warn" role="status">{searchNote}</p>}
         {errors.place && <p className="err" role="alert">{errors.place}</p>}
       </div>
@@ -168,7 +195,7 @@ export function BirthForm({ initial, onSubmit, onClear }: Props) {
         <summary>{t('Tuỳ chọn nâng cao', 'Advanced options')}</summary>
         <div className="row2">
           <div className="field"><label htmlFor={`${ids}-region`}>{t('Miền (1954–1975)', 'Region (1954–1975)')}</label><select id={`${ids}-region`} value={region} onChange={(e) => setRegion(e.target.value)}><option value="">{t('Tự xác định theo vĩ độ', 'From the latitude')}</option><option value="north">{t('Miền Bắc', 'North')}</option><option value="south">{t('Miền Nam', 'South')}</option></select></div>
-          <div className="field"><label htmlFor={`${ids}-cal`}>{t('Âm lịch', 'Lunar calendar')}</label><select id={`${ids}-cal`} value={cal} onChange={(e) => setCal(e.target.value as typeof cal)}><option value="auto">{t('Tự động theo nơi và năm sinh', 'From the birthplace and year')}</option><option value="vn-utc7">{t('Việt Nam (UTC+7)', 'Vietnam (UTC+7)')}</option><option value="vn-utc8">{t('Việt Nam trước 1968 (UTC+8)', 'Vietnam before 1968 (UTC+8)')}</option><option value="cn">{t('Trung Quốc (UTC+8)', 'China (UTC+8)')}</option></select></div>
+          <div className="field"><label htmlFor={`${ids}-cal`}>{t('Âm lịch', 'Lunar calendar')}</label><select id={`${ids}-cal`} value={cal} onChange={(e) => setCal(e.target.value)}><option value="auto">{t('Tự động theo nơi và năm sinh', 'From the birthplace and year')}</option><option value="vn-utc7">{t('Việt Nam (UTC+7)', 'Vietnam (UTC+7)')}</option><option value="vn-utc8">{t('Việt Nam trước 1968 (UTC+8)', 'Vietnam before 1968 (UTC+8)')}</option><option value="cn">{t('Trung Quốc (UTC+8)', 'China (UTC+8)')}</option></select></div>
         </div>
         <div className="field"><label htmlFor={`${ids}-off`}>{t('Độ lệch UTC (giờ)', 'UTC offset (hours)')} <span className="hint">{t('để trống nếu không chắc', 'leave empty if unsure')}</span></label><input id={`${ids}-off`} type="text" inputMode="decimal" placeholder={t('ví dụ 7 hoặc 8', 'e.g. 7 or 8')} value={offset} onChange={(e) => setOffset(e.target.value)} aria-invalid={!!errors.offset} />{errors.offset && <p className="err" role="alert">{errors.offset}</p>}</div>
         <div className="field"><label className="check"><input type="checkbox" checked={trueSolar} onChange={(e) => setTrueSolar(e.target.checked)} />{t('Dùng giờ mặt trời thật cho Bát Tự và Tử Vi', 'Use true solar time for BaZi and Purple Star')}</label><span className="hint">{t('Giờ địa phương + hiệu chỉnh kinh độ + phương trình thời gian. Các trường phái khác nhau; mặc định tắt.', 'Local time + longitude correction + equation of time. Schools differ; off by default.')}</span></div>

@@ -90,10 +90,11 @@ export function numerologyRequests(r: NumerologyResult): Request[] {
   // The pinnacle and challenge of the current period.
   const now = (x: { from: number; to: number | null }) => r.age >= x.from && (x.to === null || r.age <= x.to);
   const span = (x: { from: number; to: number | null }) => (x.to === null ? `từ ${x.from} tuổi` : `${x.from}–${x.to} tuổi`);
+  const spanEn = (x: { from: number; to: number | null }) => (x.to === null ? `from age ${x.from}` : `age ${x.from}–${x.to}`);
   const pi = Math.max(0, r.pinnacles.findIndex(now)), ci = Math.max(0, r.challenges.findIndex(now));
   const pn = r.pinnacles[pi]!, ch = r.challenges[ci]!;
-  out.push({ system: 'numerology', key: `numerology.pinnacle.${pn.value}`, themes: ['now'], context: `Đỉnh cao ${pi + 1} (${span(pn)}): số ${pn.display}`, contextEn: `Pinnacle ${pi + 1} (${span(pn).replace('tuổi', 'age').replace('từ', 'from')}): ${pn.display}`, vars: { value: pn.display, label: 'Đỉnh cao' } });
-  out.push({ system: 'numerology', key: `numerology.challenge.${ch.value}`, themes: ['growth'], context: `Thử thách ${ci + 1} (${span(ch)}): số ${ch.value}`, contextEn: `Challenge ${ci + 1} (${span(ch).replace('tuổi', 'age').replace('từ', 'from')}): ${ch.value}`, vars: { value: ch.value, label: 'Thử thách' } });
+  out.push({ system: 'numerology', key: `numerology.pinnacle.${pn.value}`, themes: ['now'], context: `Đỉnh cao ${pi + 1} (${span(pn)}): số ${pn.display}`, contextEn: `Pinnacle ${pi + 1} (${spanEn(pn)}): ${pn.display}`, vars: { value: pn.display, label: 'Đỉnh cao' } });
+  out.push({ system: 'numerology', key: `numerology.challenge.${ch.value}`, themes: ['growth'], context: `Thử thách ${ci + 1} (${span(ch)}): số ${ch.value}`, contextEn: `Challenge ${ci + 1} (${spanEn(ch)}): ${ch.value}`, vars: { value: ch.value, label: 'Thử thách' } });
   for (const d of r.karmicLessons) out.push({ system: 'numerology', key: `numerology.lesson.${d}`, themes: ['growth'], context: `Tên thiếu số ${d}`, contextEn: `${d} is missing from the name`, vars: { value: d, label: 'Số thiếu' } });
   for (const d of r.hiddenPassion.slice(0, 2)) out.push({ system: 'numerology', key: `numerology.passion.${d}`, themes: ['core'], context: `Số đam mê ẩn ${d}`, contextEn: `Hidden passion ${d}`, vars: { value: d, label: 'Đam mê ẩn' } });
   out.push({ system: 'numerology', key: `numerology.balance.${r.balance.value}`, themes: ['emotion'], context: `Số cân bằng ${r.balance.value}`, contextEn: `Balance number ${r.balance.value}`, vars: { value: r.balance.value, label: 'Số cân bằng' } });
@@ -137,7 +138,7 @@ export function baziRequests(r: BaziResult): Request[] {
   const s = r.pillars.day.stem;
   const out: Request[] = [
     { system: 'bazi', key: `bazi.day_master.${STEM_SLUG[s]}`, themes: ['core'], context: `Nhật chủ ${STEM_VI[s]} (${r.dayMaster.element})`, contextEn: `Day master ${STEM_EN[s]}`, vars: { value: STEM_VI[s]! } },
-    { system: 'bazi', key: `bazi.strength.${r.strength.verdict === 'vượng' ? 'vuong' : 'nhuoc'}`, themes: ['growth'], context: `Nhật chủ ${r.strength.verdict}`, contextEn: `Day master ${r.strength.verdict === 'vượng' ? 'strong' : 'weak'}`, vars: { value: r.strength.verdict, elements: r.usefulElements.elements.join(', ') } },
+    { system: 'bazi', key: `bazi.strength.${r.strength.verdict === 'vượng' ? 'vuong' : 'nhuoc'}`, themes: ['growth'], context: `Nhật chủ ${r.strength.verdict}`, contextEn: `Day master ${r.strength.verdict === 'vượng' ? 'strong' : 'gentle'}`, vars: { value: r.strength.verdict, elements: r.usefulElements.elements.join(', ') } },
   ];
   for (const [el, count] of Object.entries(r.elements))
     if (count === 0) out.push({ system: 'bazi', key: `bazi.element.lacking.${ELEMENT_SLUG[el]}`, themes: ['growth'], context: `Thiếu hành ${el}`, contextEn: `No ${EL_EN[el] ?? el}`, vars: { value: el } });
@@ -147,7 +148,7 @@ export function baziRequests(r: BaziResult): Request[] {
     out.push({ system: 'bazi', key: `bazi.annual.ten_god.${TEN_GOD_SLUG[god]}`, themes: ['now'], context: `Năm ${r.annual.name}: ${god}`, contextEn: `${r.annual.year} (${gzEn(r.annual.name)}): ${GOD_EN[god] ?? god}`, vars: { value: god, year: r.annual.year } });
     // the luck pillar running in the year viewed
     const run = [...r.luck.periods].reverse().find((p) => p.startYear <= r.annual!.year);
-    if (run) out.push(baziLuckRequest(r, run));
+    if (run && r.annual.year < run.startYear + 10) out.push(baziLuckRequest(r, run));
   }
   return out;
 }
@@ -273,6 +274,7 @@ export function tuviRequests(r: TuviResult): Request[] {
 export function allPossibleKeys(): Record<SystemId, string[]> {
   const k: Record<SystemId, string[]> = { numerology: [], matrix: [], bazi: [], western: [], tuvi: [] };
   for (const f of ['life_path', 'soul_urge', 'expression', 'personality']) for (const v of NUMBERS) k.numerology.push(`numerology.number.${v}.${f}`);
+  k.numerology.push('numerology.number.0.personality', 'numerology.number.0.soul_urge'); // a name of vowels or consonants only
   for (const v of [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22]) k.numerology.push(`numerology.number.${v}.birthday`);
   // Thái độ is reduced to 1–9.
   for (let v = 1; v <= 9; v++) k.numerology.push(`numerology.number.${v}.attitude`);
@@ -339,7 +341,7 @@ export interface MatrixZone { id: string; title: string; about: string; theme: T
  *  third field picks the position-specific text where one exists (A self, B others, E center, D lesson). */
 export const MATRIX_ZONES: MatrixZone[] = [
   { id: 'chan-dung', title: 'Vùng chân dung', about: 'Tiềm thức và những hành vi nhất định của bạn.', theme: 'core', points: [
-    ['A', 'Số màu tím: tính khí, ngoại hình, góc nhìn mà xã hội nhìn nhận bạn', 'self'],
+    ['A', 'Số màu tím: tính khí, ngoại hình, cách bạn nhìn chính mình', 'self'],
     ['a2', 'Số màu xanh đậm: mối quan hệ với gia đình, cha mẹ thời thơ ấu'],
     ['a1', 'Số màu xanh nhạt: việc nuôi dưỡng con cái, bài học con cái mang lại cho bạn']] },
   { id: 'tai-nang', title: 'Vùng tài năng', about: 'Trực giác, năng lượng và cảm hứng sống.', theme: 'mind', points: [

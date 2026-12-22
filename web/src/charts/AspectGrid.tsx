@@ -9,10 +9,11 @@ export const ASPECT_VI: Record<string, string> = { conjunction: t('Hợp', 'Conj
 
 /** Aspectarian: a triangular grid, one cell per pair of points, the aspect glyph and its orb inside. */
 export function AspectGrid({ chart }: { chart: WesternResult }) {
-  const pts = [...chart.positions.filter((p) => p.body !== 'MeanNode').map((p) => p.body), ...(chart.angles ? ['ASC', 'MC'] : [])];
+  const pts = [...chart.positions.filter((p) => !/Node|Lilith/.test(p.body)).map((p) => p.body), ...(chart.angles ? ['ASC', 'MC'] : [])];
   const name = (id: string) => PLANET_SHORT[id] ?? id;
   const find = (a: string, b: string) => chart.aspects.find((x) => (x.a === a && x.b === b) || (x.a === b && x.b === a));
-  const closest = [...chart.aspects].filter((a) => pts.includes(a.a) && pts.includes(a.b)).sort((x, y) => x.orb - y.orb)[0];
+  // without a birth time the Moon's angles hold for part of the day only
+  const closest = chart.aspects.filter((a) => chart.angles || (a.a !== 'Moon' && a.b !== 'Moon')).filter((a) => pts.includes(a.a) && pts.includes(a.b)).sort((x, y) => x.orb - y.orb)[0];
   const kinds = Object.entries(ASPECT_GLYPH).filter(([k]) => chart.aspects.some((a) => a.type === k) || ['conjunction', 'opposition', 'trine', 'square', 'sextile'].includes(k));
   const move = (applying: boolean) => (applying ? t('áp sát', 'applying') : t('rời xa', 'separating'));
   return (
@@ -56,7 +57,7 @@ export function AspectGrid({ chart }: { chart: WesternResult }) {
 const ELEMENT_VI: Record<string, string> = { fire: t('Lửa', 'Fire'), earth: t('Đất', 'Earth'), air: t('Khí', 'Air'), water: t('Nước', 'Water') };
 const MODALITY_VI: Record<string, string> = { cardinal: t('Thống lĩnh', 'Cardinal'), fixed: t('Kiên định', 'Fixed'), mutable: t('Linh hoạt', 'Mutable') };
 /** Counts of the ten planets by element and by modality; the largest of each is set in bold. */
-export function Balance({ chart }: { chart: WesternResult }) {
+export function Balance({ chart, unsure }: { chart: WesternResult; unsure: string[] }) {
   const row = (rec: Record<string, number>, vi: Record<string, string>) => {
     const max = Math.max(...Object.values(rec));
     return Object.entries(rec).map(([k, v]) => <span key={k} className={v === max ? 'top' : ''}>{vi[k]} <b>{v}</b></span>);
@@ -65,6 +66,7 @@ export function Balance({ chart }: { chart: WesternResult }) {
     <div className="balance">
       <p><span className="balance-k">{t('Nguyên tố', 'Elements')}</span>{row(chart.distribution.element, ELEMENT_VI)}</p>
       <p><span className="balance-k">{t('Tính chất', 'Modalities')}</span>{row(chart.distribution.modality, MODALITY_VI)}</p>
+      {unsure.length > 0 && <p className="hint">{t(`Không rõ giờ sinh nên số đếm lấy lúc 12:00. Trong ngày này có hành tinh chuyển cung: ${unsure.join(', ')}.`, `The birth time is unknown, so the counts are for 12:00. Changing sign during that day: ${unsure.join(', ')}.`)}</p>}
       <Fold title={t('Đọc bảng này thế nào?', 'How do I read this?')}>
       <p className="hint">{t('Nguyên tố là chất liệu của bạn. Lửa: nhiệt huyết, hành động. Đất: thực tế, bền bỉ. Khí: ý tưởng, trò chuyện. Nước: cảm xúc, thấu hiểu.', 'Elements are what you are made of. Fire: enthusiasm, action. Earth: practical, patient. Air: ideas, conversation. Water: feelings, understanding.')}</p>
       <p className="hint">{t('Tính chất là cách bạn vào việc. Thống lĩnh: thích khởi xướng. Kiên định: giữ vững đến cùng. Linh hoạt: dễ thích nghi.', 'Modalities are how you go about things. Cardinal: likes to start. Fixed: holds on to the end. Mutable: adapts easily.')}</p>

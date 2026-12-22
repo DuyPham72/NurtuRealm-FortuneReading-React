@@ -9,7 +9,7 @@ import { TarotIcon } from './TarotIcon';
 import { DrumMark } from '../charts/DrumMark';
 
 // The practical sentence of a reading ("Điều nên tập: …", "Bài học là …") is lifted out as its takeaway.
-const TAKEAWAY = /(?:Điều nên (?:tập|làm|nhớ)\s*:\s*|Bài học (?:xuyên suốt |lớn |thường )?là\s+|Try this\s*:\s*|The lesson is\s+)([^.]*\.)/;
+const TAKEAWAY = /(?:Điều nên (?:tập|làm|nhớ)\s*:\s*|Bài học (?:xuyên suốt |lớn |thường )?là\s+|Try this\s*:\s*|The lesson is\s+(?:to\s+)?)([^.]*\.)/;
 function splitDetail(detail: string) {
   const m = TAKEAWAY.exec(detail);
   if (!m) return { explain: detail, takeaway: null };

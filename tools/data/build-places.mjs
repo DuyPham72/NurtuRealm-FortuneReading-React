@@ -57,9 +57,11 @@ for (const r of [...vn.filter((r) => r[7] !== 'ADM2'), ...vn.filter((r) => r[7] 
 
 // --- World (population ≥ 100k or national capital), Vietnam excluded
 const countries = new Map(rows('countryInfo.txt').filter((r) => !r[0].startsWith('#')).map((r) => [r[0], r[4]]));
+// Xinjiang: birth records use China's official time (UTC+8), not the local UTC+6 some GeoNames rows give.
 const world = rows('cities15000.txt')
   .filter((r) => r[8] !== 'VN' && (+r[14] >= 100000 || r[7] === 'PPLC'))
-  .map((r) => [r[1], [...new Set([fold(r[1]), fold(r[2])])].join('|'), round(r[4]), round(r[5]), countries.get(r[8]) ?? r[8], r[17]]);
+  .sort((a, b) => b[14] - a[14]) // the search keeps this order among equal matches: London, UK before London, Canada
+  .map((r) => [r[1], [...new Set([fold(r[1]), fold(r[2])])].join('|'), round(r[4]), round(r[5]), countries.get(r[8]) ?? r[8], r[17] === 'Asia/Urumqi' ? 'Asia/Shanghai' : r[17]]);
 
 writeFileSync(join(out, 'places-vn.json'), JSON.stringify(vnOut));
 writeFileSync(join(out, 'places-world.json'), JSON.stringify(world));

@@ -72,12 +72,12 @@ const band = (u: Pt, w: Pt, h: number): Pt[] => {
  *  diagonal, the two outer ends of each generation line. `hit` trims the diagonal so its bands leave the arm points
  *  to the arms. */
 const ZONE_SEG: Record<string, (at: (d: number, f?: number) => Pt, along: (t: number, off?: number) => Pt, hit?: boolean) => [Pt, Pt][]> = {
-  'chan-dung': (at) => [[at(270, 0.6), at(270, 1.04)]], 'tai-nang': (at) => [[at(0, 0.6), at(0, 1.04)]],
-  'vat-chat': (at) => [[at(90, 0.6), at(90, 1.04)]], 'duoi-nghiep': (at) => [[at(180, 0.6), at(180, 1.04)]],
-  'tai-chinh': (_, along, hit) => [[along(hit ? 0.54 : 0.5), along(hit ? 0.88 : 1)]],
-  'tinh-duyen': (_, along, hit) => [[along(hit ? 0.12 : 0), along(hit ? 0.46 : 0.5)]],
-  'dong-nam': (at) => [[at(315, 0.6), at(315, 1.04)], [at(135, 0.6), at(135, 1.04)]],
-  'dong-nu': (at) => [[at(45, 0.6), at(45, 1.04)], [at(225, 0.6), at(225, 1.04)]],
+  'chan-dung': (at, _, hit) => [[at(270, hit ? 0.57 : 0.6), at(270, hit ? 1.12 : 1.04)]], 'tai-nang': (at, _, hit) => [[at(0, hit ? 0.57 : 0.6), at(0, hit ? 1.12 : 1.04)]],
+  'vat-chat': (at, _, hit) => [[at(90, hit ? 0.57 : 0.6), at(90, hit ? 1.12 : 1.04)]], 'duoi-nghiep': (at, _, hit) => [[at(180, hit ? 0.57 : 0.6), at(180, hit ? 1.12 : 1.04)]],
+  'tai-chinh': (_, along, hit) => [[along(hit ? 0.42 : 0.5), along(hit ? 0.88 : 1)]],
+  'tinh-duyen': (_, along, hit) => [[along(hit ? 0.12 : 0), along(hit ? 0.58 : 0.5)]],
+  'dong-nam': (at, _, hit) => [[at(315, hit ? 0.57 : 0.6), at(315, hit ? 1.12 : 1.04)], [at(135, hit ? 0.57 : 0.6), at(135, hit ? 1.12 : 1.04)]],
+  'dong-nu': (at, _, hit) => [[at(45, hit ? 0.57 : 0.6), at(45, hit ? 1.12 : 1.04)], [at(225, hit ? 0.57 : 0.6), at(225, hit ? 1.12 : 1.04)]],
 };
 
 /** Chakra colours, crown to root (Sahasrara … Muladhara), as CSS tokens. */
@@ -165,10 +165,11 @@ export function MatrixStar({ r, showAges, zone = null, onZone }: { r: MatrixResu
             {[1, 2, 3, 4, 5, 6, 7].map((k) => {
               const t = k / 8, px = v0.x + (v1.x - v0.x) * t, py = v0.y + (v1.y - v0.y) * t;
               const val = r.ageCycle[i * 8 + k]!.value, major = k === 4;
+              const shift = (k === 1 ? 0.025 : k === 7 ? -0.025 : 0), tx = px + (v1.x - v0.x) * shift, ty = py + (v1.y - v0.y) * shift; // clear of a zone's frame
               return (
                 <g key={k}>
                   <circle cx={px} cy={py} r={major ? 3.2 : 1.8} fill="var(--line-strong)" />
-                  <text x={px + nx * 25} y={py + ny * 25 + 4.5} textAnchor="middle" fontSize={major ? 13.5 : 12} fontWeight={major ? 700 : 500} className="svg-text">{val}</text>
+                  <text x={tx + nx * 25} y={ty + ny * 25 + 4.5} textAnchor="middle" fontSize={major ? 13.5 : 12} fontWeight={major ? 700 : 500} className="svg-text">{val}</text>
                   {major && <text x={px - nx * 14} y={py - ny * 14 + 3.5} textAnchor="middle" fontSize={10} className="svg-text" style={{ fill: 'var(--muted)' }}>{i * 10 + 5}</text>}
                 </g>
               );

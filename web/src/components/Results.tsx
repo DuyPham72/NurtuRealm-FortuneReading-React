@@ -149,11 +149,13 @@ export function Results({ result, tab, onTab, opts, onOpts, onEdit }: Props) {
     fit();
     return () => { ro.disconnect(); removeEventListener('resize', fit); };
   }, [tab, !result.tuvi]); // Tử Vi has no chart column until a birth hour is picked
+  // a chart reopened on a later tab: bring that tab into view in the phone's scrolling bar
+  useEffect(() => { const b = document.getElementById(`tab-${tab}`), bar = b?.parentElement; if (b && bar) bar.scrollLeft = b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2; }, [tab]);
   const go = (dir: number) => { const i = TABS.findIndex((t) => t.id === tab), next = TABS[(i + dir + TABS.length) % TABS.length]!.id; onTab(next); document.getElementById(`tab-${next}`)?.focus(); };
   return (
     <>
       <nav className="tabs" aria-label={tr('Hệ thống', 'Systems')}>
-        <div className="tabs-in" role="tablist" onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); }}>
+        <div className="tabs-in" role="tablist" onKeyDown={(e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d && !e.altKey && !e.metaKey && !e.ctrlKey) { e.preventDefault(); go(d); } }}>
           {TABS.map((t) => (
             <button key={t.id} role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={tab === t.id} tabIndex={tab === t.id ? 0 : -1} className="tab" onClick={() => onTab(t.id)}>
               {t.label}
@@ -195,9 +197,9 @@ function Synthesis({ result }: { result: ComputeResult }) {
       <div className="chart-col">
         <section className="card" aria-labelledby="drum-h">
         <h3 className="card-title" id="drum-h">{tr('Mặt trống', 'The drum')} <span className="card-sub">{tr('năm hệ thống × chín chủ đề', 'five systems × nine themes')}</span></h3>
-        <DrumFace themes={result.synthesis} selected={sel} onSelect={choose} centre={`${l.day}/${l.month}${l.leap ? 'N' : ''}`} centreSub={`${tr('âm lịch', 'lunar')} ${l.year}`} />
+        <DrumFace themes={result.synthesis} selected={sel} onSelect={choose} centre={`${l.day}/${l.month}${l.leap ? tr('N', ' leap') : ''}`} centreSub={`${tr('âm lịch', 'lunar')} ${l.year}`} />
         <p className="chart-cap">{tr('Bấm vào một chủ đề để xem chi tiết', 'Press a theme for details')}</p>
-        <div className="legend drum-key"><span><i className="key-cell" style={{ opacity: 0.22 }} /><i className="key-cell" style={{ opacity: 0.58 }} /><i className="key-cell" style={{ opacity: 0.92 }} />{tr('càng đậm, càng nhiều hệ thống nói giống nhau', 'darker: more systems agree')}</span></div>
+        <div className="legend drum-key"><span><i className="key-cell" style={{ opacity: 0.22 }} /><i className="key-cell" style={{ opacity: 0.58 }} /><i className="key-cell" style={{ opacity: 0.92 }} />{tr('màu càng rõ, càng nhiều hệ thống nói giống nhau', 'stronger colour: more systems agree')}</span></div>
         <Fold title={tr('Cách đọc mặt trống', 'How to read the drum')}>
           <p className="ring-order">{tr('Các vòng từ ngoài vào: ', 'Rings from the outside in: ')}{RING_ORDER.map((s, i) => <span key={s}>{i ? ' · ' : ''}<b>{SYSTEM_META[s].label}</b></span>)}</p>
           <div className="legend drum-key">
@@ -290,7 +292,7 @@ function WesternTab({ result, opts, onOpts }: { result: ComputeResult; opts: Cha
   /** "Song Tử", or "Song Tử hoặc Cự Giải" when the birth time is unknown and the planet changes sign that day. */
   const signOf = (p: { body: string; signName: string }) => { const c = result.signChange[p.body]; return c ? `${sign(c[0])} ${tr('hoặc', 'or')} ${sign(c[1])}` : signName(p.signName); };
   const points = [...w.positions.filter((p) => p.body !== 'MeanNode').map((p) => ({ id: p.body, name: body(p.body, p.name).replace(/ \(.*\)$/, ''), glyph: GLYPH[p.body] ?? '', sign: signOf(p), house: p.house })),
-    ...(w.angles ? [{ id: 'ASC', name: tr('Cung Mọc', 'Ascendant'), glyph: 'AC', sign: SIGN(w.angles.asc), house: 1 }, { id: 'MC', name: tr('Thiên đỉnh', 'Midheaven'), glyph: 'MC', sign: SIGN(w.angles.mc), house: 10 }] : [])];
+    ...(w.angles ? [{ id: 'ASC', name: tr('Cung Mọc', 'Ascendant'), glyph: 'AC', sign: SIGN(w.angles.asc), house: 1 }, { id: 'MC', name: tr('Thiên đỉnh', 'Midheaven'), glyph: 'MC', sign: SIGN(w.angles.mc), house: w.angles.mcHouse }] : [])];
   const cur = points.find((p) => p.id === sel) ?? points[0]!;
   const { phone, readRef, barRef, reveal } = usePinnedStrip(cur.id);
   const pick = (id: string | null, fromChart = true) => { if (id) { setSelRaw(id); reveal(fromChart); } };
@@ -342,7 +344,7 @@ function WesternTab({ result, opts, onOpts }: { result: ComputeResult; opts: Cha
               </tr>
             ))}
             {w.angles && <><tr aria-selected={cur.id === 'ASC'} onClick={() => pick('ASC')} style={{ cursor: 'pointer', background: cur.id === 'ASC' ? 'var(--bronze-soft)' : undefined }}><td>{tr('Cung Mọc (ASC)', 'Ascendant (ASC)')}</td><td>{SIGN(w.angles.asc)}</td><td className="num">{fmtDeg(w.angles.asc)}</td><td className="num">1</td></tr>
-              <tr aria-selected={cur.id === 'MC'} onClick={() => pick('MC')} style={{ cursor: 'pointer', background: cur.id === 'MC' ? 'var(--bronze-soft)' : undefined }}><td>{tr('Thiên đỉnh (MC)', 'Midheaven (MC)')}</td><td>{SIGN(w.angles.mc)}</td><td className="num">{fmtDeg(w.angles.mc)}</td><td className="num">10</td></tr></>}
+              <tr aria-selected={cur.id === 'MC'} onClick={() => pick('MC')} style={{ cursor: 'pointer', background: cur.id === 'MC' ? 'var(--bronze-soft)' : undefined }}><td>{tr('Thiên đỉnh (MC)', 'Midheaven (MC)')}</td><td>{SIGN(w.angles.mc)}</td><td className="num">{fmtDeg(w.angles.mc)}</td><td className="num">{w.angles.mcHouse}</td></tr></>}
           </tbody>
         </table>
         <Meanings title={tr('Cung, độ và 12 nhà nghĩa là gì?', 'What do sign, degree and house mean?')} items={[
@@ -352,7 +354,7 @@ function WesternTab({ result, opts, onOpts }: { result: ComputeResult; opts: Cha
         <DetailTables what={tr('góc chiếu, chủ tinh các nhà, nguyên tố, vị thế', 'aspects, house rulers, elements, dignities')}>
         <section className="card"><h3 className="card-title">{tr('Bảng góc chiếu', 'Aspect grid')}</h3><AspectGrid chart={w} /></section>
         <section className="card"><h3 className="card-title">{tr('Chủ tinh các nhà', 'House rulers')}</h3><HouseRulers chart={w} /></section>
-        <section className="card"><h3 className="card-title">{tr('Cân bằng nguyên tố và tính chất', 'Balance of elements and modalities')}</h3><Balance chart={w} /></section>
+        <section className="card"><h3 className="card-title">{tr('Cân bằng nguyên tố và tính chất', 'Balance of elements and modalities')}</h3><Balance chart={w} unsure={w.positions.filter((p) => result.signChange[p.body] && !/Node|Lilith/.test(p.body)).map((p) => body(p.body, p.name))} /></section>
         <section className="card"><h3 className="card-title">{tr('Vị thế hành tinh', 'Planet dignities')}</h3>
         {dignified.length ? <dl className="facts">{dignified.map((p) => <Fragment key={p.body}><dt>{body(p.body, p.name)}</dt><dd>{dignity(p.dignity!)}</dd></Fragment>)}</dl> : <p className="hint">{tr('Không hành tinh nào ở vị thế đặc biệt.', 'No planet has a special dignity.')}</p>}
         <Fold title={tr('Vị thế nghĩa là gì?', 'What is a dignity?')}><p className="hint">{tr('Miếu (hành tinh ở cung nó cai quản), Vượng (cung nó phát huy tốt), Tù và Hãm (hai cung đối diện, nơi nó khó thể hiện). Hành tinh không có trong danh sách là bình thường.', 'Domicile (the planet in the sign it rules), exaltation (where it does well), detriment and fall (the opposite signs, where it struggles). A planet not listed is simply neutral.')}</p></Fold></section>
@@ -458,7 +460,7 @@ function TuviTab({ result, opts, onOpts }: { result: ComputeResult; opts: ChartO
           <h2><span className="tv-chip big-chip">{palace(pal.name)}</span> <span className="h-sub">{tr(`cung ${pal.stem} ${pal.branchName}`, ganzhi(`${pal.stem} ${pal.branchName}`))}</span></h2>
           <p className="lead">{info.plain}</p>
         </header>
-        {t.annual && <p className="callout annual-callout"><b>{tr('Năm', 'Year')} {t.annual.year}</b> ({t.annual.age} {tr('tuổi', 'years old')}): {t.annual.daiHanPalace < 0 ? (t.annual.age < Math.min(...t.palaces.map((p) => p.daiHan)) ? tr('chưa vào đại hạn đầu tiên', 'the first 10-year period has not started') : tr('đã qua các đại hạn trên lá số', 'past the 10-year periods on the chart')) : `${tr('đại hạn tại cung', '10-year period in')} ${palace(t.palaces[t.annual.daiHanPalace]!.name)}`}, {tr('tiểu hạn tại cung', 'this year in')} {palace(t.palaces[t.annual.tieuHanPalace]!.name)}.</p>}
+        {t.annual && <p className="callout annual-callout"><b>{tr('Năm', 'Year')} {t.annual.year}</b> ({t.annual.age} {tr('tuổi mụ', 'by the East Asian count')}): {t.annual.daiHanPalace < 0 ? (t.annual.age < Math.min(...t.palaces.map((p) => p.daiHan)) ? tr('chưa vào đại hạn đầu tiên', 'the first 10-year period has not started') : tr('đã qua các đại hạn trên lá số', 'past the 10-year periods on the chart')) : `${tr('đại hạn tại cung', '10-year period in')} ${palace(t.palaces[t.annual.daiHanPalace]!.name)}`}, {tr('tiểu hạn tại cung', 'this year in')} {palace(t.palaces[t.annual.tieuHanPalace]!.name)}.</p>}
         <PalaceBody result={result} pal={pal} />
         <HowBox lines={t.method.map(engineLine)} />
       </section>
@@ -516,7 +518,6 @@ function BaziTab({ result }: { result: ComputeResult }) {
   // Hán labels are optional (brief §8); off by default so the CJK font only loads on request.
   const [hanOn, setHan] = useState(false);
   useEffect(() => { if (hanOn) void loadHan(); }, [hanOn]);
-  const age = new Date().getFullYear() - result.moment.civil.y;
   const [pil, setPil] = useState<PillarKey>('day');
   const { phone, readRef, barRef, reveal } = usePinnedStrip(pil);
   const pickPillar = (k: PillarKey, fromChart = true) => { setPil(k); reveal(fromChart); };
@@ -531,7 +532,7 @@ function BaziTab({ result }: { result: ComputeResult }) {
         </section>
         <section className="card" aria-labelledby="bz-luck-h">
           <h3 className="card-title" id="bz-luck-h">{tr('Đại vận', 'Luck pillars')} <span className="card-sub">{b.luck.forward ? tr('thuận', 'forward') : tr('nghịch', 'backward')} · {tr('khởi vận', 'starts after')} {b.luck.start.years} {tr('năm', 'y')} {b.luck.start.months} {tr('tháng', 'm')}</span></h3>
-          <LuckBand chart={b} age={age} plain={result.plain.luck} />
+          <LuckBand chart={b} year={b.annual?.year ?? new Date().getFullYear()} plain={result.plain.luck} />
         </section>
         <ExpertOptions current={hanOn ? tr('có chữ Hán', 'with Chinese characters') : tr('không có chữ Hán', 'without Chinese characters')}>
           <label className="switch"><input type="checkbox" checked={hanOn} onChange={(e) => setHan(e.target.checked)} />{tr('Hiện chữ Hán', 'Show Chinese characters')}</label>

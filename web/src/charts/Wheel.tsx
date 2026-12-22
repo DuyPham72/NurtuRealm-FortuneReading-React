@@ -28,7 +28,8 @@ export function Wheel({ chart, selected, onSelect, showConstruction, glyphs = fa
   // text box overlaps no label placed before it; a short leader line joins label and planet.
   // Plain names by default; practitioners can switch to glyph + degree in sign (☉ 0°16′).
   const labelText = (p: (typeof shown)[number]) => `${glyphs ? `${GLYPH[p.body]} ${degMin(p.lon)}` : PLANET_SHORT[p.body]}${p.retrograde && !p.body.includes('Node') ? ' ℞' : ''}`;
-  const labelPos = placeLabels(shown.map((p) => ({ id: p.body, deg: ang(p.lon), text: labelText(p) })));
+  const houseMids = (chart.houses?.cusps ?? []).map((cusp, i, all) => cusp + (((all[(i + 1) % 12]! - cusp) % 360) + 360) % 360 / 2);
+  const labelPos = placeLabels(shown.map((p) => ({ id: p.body, deg: ang(p.lon), text: labelText(p) })), houseMids.map((m) => polar(C, C, 214, ang(m))));
   const aspectPt = (lon: number) => polar(C, C, 196, ang(lon));
   const lonOf = (id: string) => id === 'ASC' ? chart.angles!.asc : id === 'MC' ? chart.angles!.mc : chart.positions.find((p) => p.body === id)!.lon;
 
@@ -49,9 +50,7 @@ export function Wheel({ chart, selected, onSelect, showConstruction, glyphs = fa
       })}
       <circle cx={C} cy={C} r={312} stroke="var(--line-strong)" className="hair" />
       {chart.houses && chart.houses.cusps.map((cusp, i) => {
-        const next = chart.houses!.cusps[(i + 1) % 12]!;
-        const mid = cusp + (((next - cusp) % 360) + 360) % 360 / 2;
-        const p0 = polar(C, C, 200, ang(cusp)), p1 = polar(C, C, 312, ang(cusp)), lp = polar(C, C, 214, ang(mid));
+        const p0 = polar(C, C, 200, ang(cusp)), p1 = polar(C, C, 312, ang(cusp)), lp = polar(C, C, 214, ang(houseMids[i]!));
         const axis = i === 0 || i === 3 || i === 6 || i === 9;
         return (
           <g key={i}>
@@ -108,27 +107,30 @@ export function Wheel({ chart, selected, onSelect, showConstruction, glyphs = fa
 const LABEL_FS = 21;
 type Anchor = 'start' | 'middle' | 'end';
 /** Greedy label placement: nearest free spot for each label, boxes estimated from text length. */
-function placeLabels(items: { id: string; deg: number; text: string }[]) {
+function placeLabels(items: { id: string; deg: number; text: string }[], numbers: { x: number; y: number }[]): Map<string, { x: number; y: number; anchor: Anchor }> {
   const boxes: [number, number, number, number][] = [];
+  const nums = numbers.map((p): [number, number, number, number] => [p.x - 11, p.y - 10, p.x + 11, p.y + 10]);
   const out = new Map<string, { x: number; y: number; anchor: Anchor }>();
   const box = (x: number, y: number, a: Anchor, w: number): [number, number, number, number] => {
     const x0 = a === 'end' ? x - w : a === 'start' ? x : x - w / 2;
     return [x0 - 3, y - LABEL_FS * 0.62, x0 + w + 3, y + LABEL_FS * 0.62];
   };
-  const hit = (b: [number, number, number, number]) => boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+  const hit = (b: [number, number, number, number], all: typeof boxes) => all.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
   const sorted = [...items].sort((a, b) => a.deg - b.deg);
   for (const it of sorted) {
     const w = [...it.text].length * LABEL_FS * 0.56;
     let best: { x: number; y: number; anchor: Anchor; b: [number, number, number, number] } | null = null;
-    search: for (const r of [270, 244, 218]) {
+    // first a place clear of names and house numbers, else clear of names only
+    search: for (const all of [[...boxes, ...nums], boxes]) for (const r of [270, 244, 218]) {
       for (const d of [0, 5, -5, 10, -10, 15, -15, 20, -20, 26, -26]) {
         const deg = it.deg + d, sx = Math.sin((deg * Math.PI) / 180);
         const anchor: Anchor = sx > 0.45 ? 'end' : sx < -0.45 ? 'start' : 'middle';
         const p = polar(C, C, anchor === 'middle' ? r - 8 : r, deg);
         const b = box(p.x, p.y, anchor, w);
-        if (!hit(b)) { best = { ...p, anchor, b }; break search; }
+        if (!hit(b, all)) { best = { ...p, anchor, b }; break search; }
       }
     }
+    if (!best && numbers.length) return placeLabels(items, []); // too crowded: names matter more than numbers
     if (!best) { const p = polar(C, C, 244, it.deg); best = { ...p, anchor: 'middle', b: box(p.x, p.y, 'middle', w) }; }
     boxes.push(best.b);
     out.set(it.id, { x: best.x, y: best.y, anchor: best.anchor });

@@ -14,7 +14,8 @@ export type WesternOptions = Partial<Omit<FullWesternOptions, 'orbs'>> & { orbs?
 export interface Position { body: string, name: string, lon: number, speed: number, retrograde: boolean, sign: number, signName: string, degree: number, house: number | null, dignity: string | null }
 export interface WesternResult {
   positions: Array<Position>,
-  angles: { asc: number, mc: number } | null,
+  /** `mcHouse`: with Equal or Whole Sign houses the MC can fall outside house 10. */
+  angles: { asc: number, mc: number, mcHouse: number } | null,
   houses: { system: string, cusps: Array<number> } | null,
   aspects: Array<{ a: string, b: string, type: string, orb: number, applying: boolean }>,
   distribution: { element: Record<string, number>, modality: Record<string, number> },

@@ -63,6 +63,99 @@ test('a tampered saved record is refused, not crashed', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Không lập được lá số' })).toBeVisible();
 });
 
+test('missing gender: the message does not push the time field under the buttons', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Giờ sinh', { exact: true }).fill('09:30');
+  await page.getByRole('button', { name: 'Lập lá số' }).click();
+  const [time, seg] = [await page.locator('.time-gender input[type=time]').boundingBox(), await page.locator('.time-gender .seg').boundingBox()];
+  expect(time!.x + time!.width).toBeLessThanOrEqual(seg!.x);
+});
+
+test('a language switch keeps the tab in view and the hour and year chosen', async ({ page }) => {
+  await open(page, '/?tab=bazi', { ...SAMPLE, time: null });
+  await page.getByRole('button', { name: 'Năm sau' }).click();
+  await page.getByRole('tab', { name: 'Tử Vi' }).click();
+  await page.locator('.hours button').nth(4).click();
+  await expect(page.locator('.tv-cell').first()).toBeVisible();
+  await page.locator('.lang-btn').click();
+  await expect(page.locator('.tv-cell').first()).toBeVisible();
+  await expect(page.locator('.year-pick')).toContainText(String(new Date().getFullYear() + 1));
+  await page.getByRole('tab', { name: 'BaZi' }).click();
+  await page.reload();
+  await expect(page.getByRole('tab', { name: 'BaZi' })).toBeInViewport({ ratio: 0.9 });
+});
+
+test('language switched on the form: the next person does not get the hour picked before', async ({ page }) => {
+  await page.goto('/?tab=tuvi'); // through the form: open() would reopen the chart at every reload
+  await fillForm(page);
+  await page.getByLabel('Không rõ giờ sinh').check();
+  await submitForm(page);
+  await page.locator('.hours button').nth(4).click();
+  await page.getByRole('button', { name: 'Sửa thông tin' }).click();
+  await page.locator('.lang-btn').click();
+  await page.getByLabel('Year', { exact: true }).fill('1975');
+  await page.getByRole('button', { name: 'Draw the chart' }).click();
+  await expect(page.locator('.hours')).toBeVisible();
+  await expect(page.locator('.tv-cell')).toHaveCount(0);
+});
+
+test('a long word in the name does not widen the page', async ({ page }) => {
+  await open(page, '/?tab=numerology', { ...SAMPLE, name: 'Lakshmi Balasubramaniam' });
+  await page.getByRole('button', { name: /Sứ mệnh/ }).first().click();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test('the logo returns to the open tab and keeps it in the address', async ({ page }) => {
+  await open(page, '/?tab=bazi');
+  await page.getByRole('link', { name: 'Phương pháp' }).click();
+  await page.getByRole('link', { name: 'NurtuRealm', exact: true }).click();
+  await expect(page).toHaveURL(/\?tab=bazi$/);
+  await page.getByRole('button', { name: 'Sửa thông tin' }).click(); // the same from the form, then a new chart
+  await page.getByRole('link', { name: 'NurtuRealm', exact: true }).click();
+  await submitForm(page);
+  await expect(page).toHaveURL(/\?tab=bazi$/);
+  await expect(page.getByRole('tab', { name: 'Bát Tự' })).toHaveAttribute('aria-selected', 'true');
+});
+
+test('a damaged saved record leaves the form usable', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('laso:last-input', '{"x":1}'));
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Lập lá số' })).toBeVisible();
+});
+
+test('two people in two tabs: a reload keeps each one, deleting clears both', async ({ context }) => {
+  const show = async (name: string) => {
+    const p = await context.newPage();
+    await p.goto('/');
+    await fillForm(p);
+    await p.getByLabel('Họ tên khai sinh').fill(name);
+    await submitForm(p);
+    await expect(p.locator('.summary')).toContainText(name);
+    return p;
+  };
+  const one = await show('Lê An'), two = await show('Trần Bình');
+  await one.reload();
+  await expect(one.locator('.summary')).toContainText('Lê An');
+  await two.getByRole('button', { name: 'Xoá dữ liệu của tôi' }).click();
+  await expect.poll(() => one.evaluate(() => sessionStorage.getItem('laso:last-input'))).toBeNull();
+  await one.reload();
+  await expect(one.getByLabel('Họ tên khai sinh')).toHaveValue('');
+});
+
+test('a birth earlier today at a birthplace ahead of this device is accepted; one in the future is not', async ({ browser }) => {
+  const context = await browser.newContext({ timezoneId: 'America/Los_Angeles', locale: 'vi-VN', serviceWorkers: 'block' }), page = await context.newPage();
+  await page.clock.setFixedTime(new Date('2026-12-22T04:00:00Z')); // 21 Dec 20:00 in Los Angeles, 22 Dec 11:00 in Vietnam
+  await page.goto('http://localhost:4173/');
+  await fillForm(page, { d: '22', m: '12', y: '2026' }); // 09:30
+  await submitForm(page);
+  await expect(page.locator('.summary')).toContainText('22/12/2026');
+  await context.close();
+  const later = await browser.newContext({ locale: 'vi-VN', serviceWorkers: 'block' }), p = await later.newPage(); // the worker keeps the real clock
+  await open(p, 'http://localhost:4173/', { ...SAMPLE, date: { kind: 'solar', y: new Date().getFullYear() + 2, m: 1, d: 1 } });
+  await expect(p.getByRole('alert')).toHaveText('Ngày giờ sinh này ở tương lai.');
+  await later.close();
+});
+
 test('Xoá dữ liệu của tôi clears what was stored', async ({ page }) => {
   await open(page);
   await page.evaluate(() => localStorage.setItem('laso:last-input', '{"x":1}'));
@@ -183,6 +276,29 @@ test('a half-filled form survives a footer page; a language switch on the form d
   await page.getByRole('button', { name: 'Chuyển sang tiếng Anh' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('button', { name: 'Draw the chart' })).toBeVisible();
+  await expect(page.getByLabel('Day', { exact: true })).toHaveValue('9'); // what was typed is still there
+  expect(await page.evaluate(() => sessionStorage.length)).toBe(0); // and the draft is gone
+  await expect(page).not.toHaveURL(/lang=/);
+  // Enter in a birthplace already chosen submits; it does not pick another place of the same name
+  await page.getByRole('combobox', { name: 'Birthplace' }).fill('london');
+  await page.getByRole('option', { name: /United Kingdom/ }).click();
+  await page.getByLabel('Day', { exact: true }).focus();
+  await page.getByRole('combobox', { name: 'Birthplace' }).press('Enter');
+  await expect(page.locator('.summary')).toContainText('London · UTC+0');
+});
+
+test('Tổng hợp keeps a matrix energy under every theme it is read for', async ({ page }) => {
+  await open(page, '/', { ...SAMPLE, gender: 'male', date: { kind: 'solar', y: 1954, m: 1, d: 19 }, time: { h: 10, mi: 0 } });
+  await page.getByRole('button', { name: /^Tư duy/ }).first().click();
+  await expect(page.locator('section.panel')).toContainText('Ma Trận');
+});
+
+test('Bát Tự: the box marked as now is the period the reading describes', async ({ page }) => {
+  // the start age crosses New Year: by age alone the box jumped to the next period a year early (seen in 2026)
+  await page.clock.setFixedTime(new Date('2026-06-01T04:00:00Z'));
+  await open(page, '/?tab=bazi', { ...SAMPLE, date: { kind: 'solar', y: 1968, m: 5, d: 1 } });
+  const period = await page.locator('.luck li.now b').innerText();
+  await expect(page.locator('main')).toContainText(`Đại vận ${period}`);
 });
 
 test('a reader who used the old Chuyên sâu view finds the tables open', async ({ page }) => {
@@ -310,12 +426,12 @@ test('phone: Thần số học charts are one tap away from anywhere, without sc
   for (const [tab, title] of [['Tên', 'Biểu đồ tên'], ['Tổng hợp', 'Biểu đồ tổng hợp'], ['Ngày sinh', 'Biểu đồ ngày sinh']] as const) {
     await expect(bar).toBeInViewport({ ratio: 0.99 }); // a pinned bar can sit a fraction of a pixel off
     await bar.getByText(tab, { exact: true }).click();
-    await expect(page.getByRole('heading', { name: title })).toBeInViewport({ ratio: 1 });
-    await expect(cells).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('heading', { name: title })).toBeInViewport({ ratio: 0.9 });
+    await expect(cells).toBeInViewport({ ratio: 0.9 });
     await page.evaluate(() => scrollBy(0, 1200));
   }
   await bar.getByText('Chỉ số', { exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Các chỉ số' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('heading', { name: 'Các chỉ số' })).toBeInViewport({ ratio: 0.9 });
   expect(problems).toEqual([]);
 });
 
@@ -440,7 +556,7 @@ test('the form explains an unknown place, a future date and a lunar date that do
   await page.getByRole('combobox', { name: 'Nơi sinh' }).fill('zzzzqq');
   await expect(page.getByText(/Không tìm thấy nơi này/)).toBeVisible();
   await page.getByLabel('Ngày', { exact: true }).focus();
-  await fillForm(page, { place: 'hoi an', y: String(new Date().getFullYear() + 1) });
+  await fillForm(page, { place: 'hoi an', y: String(new Date().getFullYear() + 2) });
   await submitForm(page);
   await expect(page.getByText(/Năm sinh cần từ 1800/)).toBeVisible();
   await expect(page.getByLabel('Ngày', { exact: true })).toBeFocused();

@@ -62,15 +62,15 @@ export function relations(pillars: Partial<Record<PillarKey, { stem: number; bra
   const at = (br: number) => keys.filter((k) => pillars[k]!.branch === br);
   for (const [group, el] of TAM_HOP) {
     const present = group.map(at);
-    if (present.every((p) => p.length)) out.push({ kind: 'Tam hợp', tone: 'hợp', pillars: present.map((p) => p[0]!), text: `${group.map((g) => BRANCHES[g]).join(' – ')} hợp thành cục ${ELEMENTS[el]}` });
+    if (present.every((p) => p.length)) out.push({ kind: 'Tam hợp', tone: 'hợp', pillars: keys.filter((k) => group.includes(pillars[k]!.branch)), text: `${group.map((g) => BRANCHES[g]).join(' – ')} hợp thành cục ${ELEMENTS[el]}` });
     else if (present[1]!.length && (present[0]!.length || present[2]!.length)) {
       const other = present[0]!.length ? 0 : 2;
-      out.push({ kind: 'Bán hợp', tone: 'hợp', pillars: [present[other]![0]!, present[1]![0]!], text: `${BRANCHES[group[other]!]} – ${BRANCHES[group[1]!]} bán hợp ${ELEMENTS[el]}` });
+      out.push({ kind: 'Bán hợp', tone: 'hợp', pillars: keys.filter((k) => [group[other], group[1]].includes(pillars[k]!.branch)), text: `${BRANCHES[group[other]!]} – ${BRANCHES[group[1]!]} bán hợp ${ELEMENTS[el]}` });
     }
   }
   for (const [group, el] of TAM_HOI) {
     const present = group.map(at);
-    if (present.every((p) => p.length)) out.push({ kind: 'Tam hội', tone: 'hợp', pillars: present.map((p) => p[0]!), text: `${group.map((g) => BRANCHES[g]).join(' – ')} hội phương ${ELEMENTS[el]}` });
+    if (present.every((p) => p.length)) out.push({ kind: 'Tam hội', tone: 'hợp', pillars: keys.filter((k) => group.includes(pillars[k]!.branch)), text: `${group.map((g) => BRANCHES[g]).join(' – ')} hội phương ${ELEMENTS[el]}` });
   }
   if (new Set(keys.map((k) => pillars[k]!.branch).filter((b) => [2, 5, 8].includes(b))).size === 3)
     out.push({ kind: 'Tam hình', tone: 'xung', pillars: keys.filter((k) => [2, 5, 8].includes(pillars[k]!.branch)), text: 'Dần – Tỵ – Thân đủ bộ tam hình (vô ân)' });

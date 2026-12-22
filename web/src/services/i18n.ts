@@ -5,15 +5,19 @@ export type Lang = 'vi' | 'en';
 const hasWindow = typeof location !== 'undefined';
 /** The language for a first visit, read from the device alone (nothing is asked for or sent): Vietnamese when the device
  *  lists Vietnamese or its clock is set to Vietnam, else English. Search engines and link previews crawl from abroad and
- *  get Vietnamese, like the prerendered pages and titles. */
+ *  get Vietnamese, like the prerendered pages and titles ([^u]: CUBOT is a phone). */
 export function guessLang(languages: readonly string[], timeZone: string | undefined, userAgent: string): Lang {
-  const vi = languages.some((l) => /^vi\b/i.test(l)) || /^Asia\/(Ho_Chi_Minh|Saigon)$/.test(timeZone ?? '') || /bot|crawl|spider|slurp|google-|googleother|facebookexternalhit/i.test(userAgent);
+  const vi = languages.some((l) => /^vi\b/i.test(l)) || /^Asia\/(Ho_Chi_Minh|Saigon)$/.test(timeZone ?? '') || /(^|[^u])bot|crawl|spider|slurp|google-|googleother|facebookexternalhit/i.test(userAgent);
   return vi ? 'vi' : 'en';
 }
 function pick(): Lang {
   if (!hasWindow) return 'vi'; // prerender (Node): the static pages stay Vietnamese
   const q = new URLSearchParams(location.search).get('lang');
-  if (q === 'en' || q === 'vi') return q;
+  if (q === 'en' || q === 'vi') {
+    // kept in storage and taken out of the address, so Back and reload never bring an old choice back
+    try { localStorage.setItem('laso:lang', q); const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(history.state, '', u); } catch { /* storage unavailable: the address keeps it */ }
+    return q;
+  }
   try { const s = localStorage.getItem('laso:lang'); if (s === 'en' || s === 'vi') return s; } catch { /* storage unavailable: guess */ }
   return guessLang(navigator.languages ?? [navigator.language], Intl.DateTimeFormat().resolvedOptions().timeZone, navigator.userAgent);
 }
@@ -23,9 +27,10 @@ if (hasWindow) document.documentElement.lang = LANG;
 
 /** `keepChart`: a chart is open, so reopen it after the reload. */
 export function setLang(l: Lang, keepChart: boolean) {
-  try { localStorage.setItem('laso:lang', l); if (keepChart) sessionStorage.setItem('laso:resume', '1'); } catch { /* storage unavailable: the address keeps the choice */ }
+  dispatchEvent(new Event('laso:switch')); // the form saves its draft
   const u = new URL(location.href);
-  u.searchParams.set('lang', l);
+  u.hash = '';
+  try { localStorage.setItem('laso:lang', l); if (keepChart) sessionStorage.setItem('laso:resume', '1'); u.searchParams.delete('lang'); } catch { u.searchParams.set('lang', l); }
   location.replace(u);
 }
 /** True once, right after a language switch: the app reopens the last chart instead of the form. */
@@ -87,7 +92,7 @@ const LABEL_EN: Record<string, string> = {
 /** A trait label, given its key and its Vietnamese text. */
 export const label = (k: string, vi: string) => t(vi, LABEL_EN[k] ?? vi);
 const STAGE_EN: Record<string, string> = {
-  'Trường sinh': 'Birth', 'Mộc dục': 'Bath', 'Quan đới': 'Cap and belt', 'Lâm quan': 'Coming of age', 'Đế vượng': 'Peak', Suy: 'Decline',
+  'Trường sinh': 'Birth', 'Mộc dục': 'Bath', 'Quan đới': 'Coming of age', 'Lâm quan': 'Taking office', 'Đế vượng': 'Peak', Suy: 'Decline',
   Bệnh: 'Sickness', Tử: 'Rest', Mộ: 'Tomb', Tuyệt: 'Severed', Thai: 'Conception', Dưỡng: 'Nurture',
 };
 /** One of the twelve life stages (Trường sinh) of BaZi. */
@@ -103,7 +108,6 @@ const REL_EN: Record<string, string> = {
 };
 /** A BaZi relation kind, or the Tử Vi Cuc–birth element relation, named by the engine in Vietnamese. */
 export const relation = (vi: string) => t(vi, REL_EN[vi] ?? vi);
-if (hasWindow && LANG === 'en') document.title = 'NurtuRealm — your birth chart';
 // Stems and branches in English, the way English BaZi books name them: a stem by its yin/yang and element
 // (Giáp = Yang Wood), a branch by its animal (Tý = Rat; Mão stays the Vietnamese Cat).
 const STEM_EN: Record<string, string> = { Giáp: 'Yang Wood', Ất: 'Yin Wood', Bính: 'Yang Fire', Đinh: 'Yin Fire', Mậu: 'Yang Earth', Kỷ: 'Yin Earth', Canh: 'Yang Metal', Tân: 'Yin Metal', Nhâm: 'Yang Water', Quý: 'Yin Water' };
@@ -159,9 +163,9 @@ const ENGINE_EN: [RegExp, (...m: string[]) => string][] = [
 ];
 /** A time-zone label or calendar name from the engine. */
 export const zoneName = (vi: string) => t(vi, words(vi));
-const SUM_EN: Record<string, string> = { 'cá nhân': 'personal', 'xã hội': 'social', ngày: 'day', tháng: 'month', năm: 'year', trời: 'sky', đất: 'earth', nữ: 'female', nam: 'male', 'chữ cái đầu': 'initials', đỉnh: 'pinnacle', 'thử thách': 'challenge', 'tổng các phần': 'sum of the parts', 'Đường đời': 'life path', 'Sứ mệnh': 'expression' };
+const SUM_EN: Record<string, string> = { 'cá nhân': 'personal', 'xã hội': 'social', ngày: 'day', tháng: 'month', năm: 'year', trời: 'sky', đất: 'earth', nữ: 'female', nam: 'male', 'chữ cái đầu': 'initials', đỉnh: 'pinnacle', 'thử thách': 'challenge', 'tổng các phần': 'sum of the parts', 'tổng': 'sum', tim: 'heart', 'Đường đời': 'life path', 'Sứ mệnh': 'expression' };
 /** A Destiny Matrix sum ("ngày 21 = 21", "trời(9) + đất(3)") with its words in the chosen language. */
-export const sumText = (vi: string) => t(vi, vi.replace(/chữ cái đầu|đỉnh|thử thách|tổng các phần|Đường đời|Sứ mệnh|cá nhân|xã hội|ngày|tháng|năm|trời|đất|nữ|nam/g, (w) => SUM_EN[w]!));
+export const sumText = (vi: string) => t(vi, vi.replace(/chữ cái đầu|đỉnh|thử thách|tổng các phần|tổng|tim|Đường đời|Sứ mệnh|cá nhân|xã hội|ngày|tháng|năm|trời|đất|nữ|nam/g, (w) => SUM_EN[w]!));
 /** An engine sentence in the chosen language. */
 export const engineLine = (vi: string) => {
   if (LANG !== 'en') return vi;
@@ -169,6 +173,7 @@ export const engineLine = (vi: string) => {
   return vi;
 };
 const REL_WORD: [RegExp, string][] = [
+  [/ hội phương (\S+)$/, ' form the $1 season group'], [/ đủ bộ tam hình /, ' make the full three punishment '],
   [/ hợp thành cục (\S+)$/, ' join into a $1 group'], [/ bán hợp (\S+)$/, ' half-join into $1'], [/, hóa (\S+)$/, ', becoming $1'],
   [/ và (.+) tự hình$/, ' and $1 strain each other'], [/ hợp /, ' joins '], [/ xung /, ' clashes with '], [/ hình /, ' strains '], [/ hại /, ' harms '], [/ phá /, ' breaks '],
   [/\(vô ân\)/, '(ungrateful)'], [/\(trì thế\)/, '(power)'], [/\(vô lễ\)/, '(rude)'],
@@ -193,6 +198,7 @@ export const inputError = (e: string) => {
   if (m) return t(`Năm âm lịch ${m[2]} không có tháng ${m[1]} nhuận. Hãy bỏ chọn “Tháng nhuận” hoặc sửa tháng.`, `The lunar year ${m[2]} has no leap month ${m[1]}. Untick “Leap month” or change the month.`);
   m = e.match(/lunar day \d+ does not exist in month (\d+)\/(\d+) \((\d+) days\)/);
   if (m) return t(`Tháng ${m[1]} âm lịch năm ${m[2]} chỉ có ${m[3]} ngày. Hãy sửa ngày sinh.`, `Lunar month ${m[1]} of ${m[2]} has only ${m[3]} days. Please change the day.`);
+  if (e === 'date: after today') return t('Ngày giờ sinh này ở tương lai.', 'This birth date and time are in the future.');
   if (/^\w+(\.\w+)*: /.test(e)) return t('Thông tin sinh có chỗ chưa hợp lệ. Hãy kiểm tra lại ngày, giờ và nơi sinh.', 'Some of the birth details are not valid. Please check the date, time and place.');
   return e;
 };

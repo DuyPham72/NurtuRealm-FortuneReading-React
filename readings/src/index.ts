@@ -41,7 +41,7 @@ const VAR_EN: Record<string, string> = {
   'người bề trên': 'people above you', 'đời sống tinh thần': 'your inner life', 'dòng họ': 'family roots', 'anh chị em': 'brothers and sisters', 'bạn thân': 'close friends',
   'nhà cửa': 'home', 'nơi ở': 'where you live', 'bạn bè': 'friends', 'đồng nghiệp': 'colleagues', 'giao tiếp': 'meeting people', 'môi trường bên ngoài': 'the outside world',
   'con cái': 'children', 'sự sáng tạo': 'creativity',
-  vượng: 'strong', nhược: 'weak', 'Mũi tên': 'Arrow',
+  vượng: 'strong', nhược: 'gentle', 'Mũi tên': 'Arrow',
 };
 const enVars = (vars: Record<string, string | number>) => Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, typeof v === 'number' ? v : NUM_EN[String(v)] ?? String(v).split(', ').map((x) => VAR_EN[x] ?? x).join(', ')]));
 

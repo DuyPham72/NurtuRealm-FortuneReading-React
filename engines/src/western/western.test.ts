@@ -57,6 +57,19 @@ describe(`vs ${golden.source}`, () => {
 
 describe('chart features', () => {
   const c = golden.charts[0]!;
+  it('the MC sits in house 10 with Placidus, and where the cusps put it with Equal houses', () => {
+    expect(westernChart(momentAt(c, true)).angles!.mcHouse).toBe(10);
+    for (const x of golden.charts) {
+      const r = westernChart(momentAt(x, true), { houseSystem: 'equal' }), past = (r.angles!.mc - r.angles!.asc + 360) % 360;
+      expect(r.angles!.mcHouse).toBe(Math.floor(past / 30) + 1);
+    }
+  });
+  it('a close Moon aspect minutes before it is exact is still applying', () => {
+    const at = (minute: number) => westernChart(normalizeBirth({ date: { kind: 'solar', y: 1996, m: 9, d: 22 }, time: { h: 9, mi: minute }, gender: 'female', place: { name: 'sea', lat: 62.01, lon: -34.34, country: 'other', zone: 'UTC' }, options: { utcOffsetMinutes: 0 } } as never)).aspects.find((x) => x.a === 'Moon' && x.b === 'Neptune')!;
+    const [first, exact] = [0, 1].map((k) => Array.from({ length: 60 }, (_, mi) => at(mi)).findIndex((x) => (k ? !x.applying : x.applying)));
+    expect(first).toBe(0); // applying at 9:00
+    expect(at(exact!).orb).toBeLessThanOrEqual(0.01); // and it turns only where the angle is exact
+  });
   it('unknown time: no angles or houses, a warning', () => {
     const r = westernChart(momentAt(c, false));
     expect(r.angles).toBeNull();

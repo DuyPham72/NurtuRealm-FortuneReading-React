@@ -87,15 +87,17 @@ export function ElementLegend({ chart }: { chart: BaziResult }) {
   );
 }
 
-export function LuckBand({ chart, age, plain }: { chart: BaziResult; age: number; plain: { name: string; text: string }[] }) {
-  const { start, forward } = chart.luck, shown = chart.luck.periods.slice(0, 9);
+export function LuckBand({ chart, year, plain }: { chart: BaziResult; year: number; plain: { name: string; text: string }[] }) {
+  const { start, forward } = chart.luck, all = chart.luck.periods, shown = all.slice(0, year >= (all[9]?.startYear ?? Infinity) ? 10 : 9);
+  // the rule baziRequests uses; none before the first period or after the last
+  const nowAt = shown.findIndex((p, i) => year >= p.startYear && year < (all[i + 1]?.startYear ?? p.startYear + 10));
   return (
     <>
-    <p className="card-lead">{t('Ô tô đậm là giai đoạn hiện nay của bạn.', 'The marked box is where you are now.')}</p>
+    {nowAt >= 0 && <p className="card-lead">{t(`Ô tô đậm là giai đoạn của bạn trong năm ${year}.`, `The marked box is where you are in ${year}.`)}</p>}
     <ol className="luck" aria-label={t('Đại vận', 'Luck pillars')}>
       {shown.map((p, i) => {
         const next = chart.luck.periods[i + 1]?.startAge ?? p.startAge + 10;
-        const now = age >= Math.floor(p.startAge) && age < Math.floor(next);
+        const now = i === nowAt;
         return <li key={i} className={now ? 'now' : ''} aria-current={now ? 'step' : undefined}><b>{ganzhi(p.name)}</b><span>{Math.floor(p.startAge)}–{Math.floor(next) - 1} {t('tuổi', 'yrs')}</span><span className="hint">{p.startYear}</span></li>;
       })}
     </ol>

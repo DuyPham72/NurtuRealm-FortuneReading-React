@@ -150,7 +150,7 @@ describe('ngũ hành and âm dương', () => {
 // Known differences, not compared: Văn Tinh in Nhâm years (cohoc Dậu, verse "Nhâm Dần"); brightness of Văn Xương/Văn Khúc
 // at Mão/Thìn and Đà La at Tỵ (tables differ); brightness where only one side grades the star.
 const nm = (s: string) => { const t = s.normalize('NFC').toLowerCase().trim().replace(/hỷ/g, 'hỉ').replace(/sỹ/g, 'sĩ').replace(/trường sinh/g, 'tràng sinh');
-  return ({ 'tí': 'tý', 'tị': 'tỵ', 'quan phủ': 'quan phù', // spelling variants of the same names
+  return ({ 'tí': 'tý', 'tị': 'tỵ', // spelling variants of the same names
     'giáng hạ thủy': 'giản hạ thủy', 'lộ bàn thổ': 'lộ bàng thổ', 'thành ðầu thổ': 'thành đầu thổ', 'xoa xuyến kim': 'thoa xuyến kim',
     'tòng bá mộc': 'tùng bách mộc', 'truyền trung thủy': 'tuyền trung thủy' } as Record<string, string>)[t] ?? t; };
 const RING = ['tràng sinh', 'mộc dục', 'quan đới', 'lâm quan', 'đế vượng', 'suy', 'bệnh', 'tử', 'mộ', 'tuyệt', 'thai', 'dưỡng'];

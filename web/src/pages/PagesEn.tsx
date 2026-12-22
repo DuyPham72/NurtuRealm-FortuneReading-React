@@ -16,7 +16,7 @@ export function MethodPageEn() {
         <ul>
           <li>The lunar calendar follows Hồ Ngọc Đức’s rules: a month starts on the day of the new moon; month 11 holds the winter solstice; in a 13-month year the first month without a principal solar term is the leap month. New moons and solar terms come from the astronomy-engine library, so the calendar holds for any year from 1800 to 2300.</li>
           <li>Vietnam has used the 105°E meridian (UTC+7) since 1968; before that, and in the South until June 1975, the lunar calendar ran on UTC+8. So Tết 1968 fell on 29 January in the North and 30 January in the South. You can choose the calendar in the advanced options.</li>
-          <li>Local time in Vietnam follows the IANA time zone database (tzdb): the South used UTC+8 from 1960 to 13 June 1975; the North used UTC+7 from October 1954. Births between 1945 and 1975, or near the 17th parallel, get a warning to check.</li>
+          <li>Local time in Vietnam follows the IANA time zone database (tzdb): the South used UTC+8 from 1960 to 13 June 1975; the North used UTC+7 from October 1954. Births in Vietnam between 1945 and 1975 get a warning to check; near the 17th parallel (1954–1975) the app also asks you to choose North or South.</li>
           <li>True solar time (off by default) = local time + longitude correction + equation of time. The hour 23:00–23:59 counts as the next day by default.</li>
         </ul>
         </Fold>
@@ -72,7 +72,7 @@ export function MethodPageEn() {
             <li>The life path adds every digit of the birth date; vowels follow Vietnamese (a, ă, â, e, ê, i, o, ô, ơ, u, ư, y; after removing accents A, E, I, O, U, Y), so Y is always a vowel, as in DUY, NGUYỄN, THÙY; the other letters are consonants.</li>
             <li>For the name numbers, each part of the name is added and reduced to one digit before the parts are added; the master numbers 11, 22, 33 are kept only in the final sum.</li>
             <li>Attitude is birth day plus month, reduced to 1–9; maturity is life path plus expression, one digit each.</li>
-            <li>When a number passes through 13, 14, 16 or 19, NurtuRealm writes it as 19/1 and names the karmic debt.</li>
+            <li>When the Life path, Expression, Soul urge, Personality or Birthday number passes through 13, 14, 16 or 19, NurtuRealm writes it as 19/1 and names the karmic debt.</li>
             <li>Every number shows all its steps.</li>
             <li>The name chart puts each letter in the cell of its value; the combined chart joins birth date and name.</li>
             <li>Four pinnacles: month + day, day + year, pinnacle 1 + pinnacle 2, month + year (each part one digit); the first ends at 36 minus the life path, each later one lasts 9 years; the four challenges subtract the same pairs.</li>

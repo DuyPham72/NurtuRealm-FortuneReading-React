@@ -94,7 +94,7 @@
   {
    "id": "phu_tinh",
    "term": "Sao phụ (phụ tinh)",
-   "plain": "Các sao nhỏ hơn, giống \"nhân vật phụ\". Cột trái là sao hỗ trợ (thuận lợi), cột phải chữ nhạt là sao thử thách. Chúng làm rõ thêm ý nghĩa của sao chính."
+   "plain": "Các sao nhỏ hơn, giống \"nhân vật phụ\". Chữ đứng là sao hỗ trợ (thuận lợi), chữ nghiêng là sao thử thách. Chúng làm rõ thêm ý nghĩa của sao chính."
   },
   {
    "id": "do_sang",
@@ -129,7 +129,7 @@
   {
    "id": "dai_han",
    "term": "Đại hạn",
-   "plain": "Khoảng tuổi ở góc dưới bên phải mỗi cung, ví dụ 15–24, là một giai đoạn 10 năm. Trong 10 năm đó, cung này được chú ý nhiều hơn."
+   "plain": "Khoảng tuổi ở góc dưới bên phải mỗi cung, ví dụ 15–24, là một giai đoạn 10 năm. Trong 10 năm đó, cung này được chú ý nhiều hơn. Tử Vi tính tuổi mụ: vừa sinh ra là 1 tuổi, qua mỗi năm âm lịch thêm một tuổi."
   },
   {
    "id": "tieu_han",

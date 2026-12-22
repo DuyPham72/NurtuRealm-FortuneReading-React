@@ -18,21 +18,31 @@ export function App() {
   const [route, setRoute] = useState<Route>(routeOf(location.pathname));
   const [input, setInput] = useState<BirthInput | null>(() => (resumeAfterSwitch() || history.state?.chart ? loadLast() : null));
   const [editing, setEditing] = useState(input === null);
-  const [tab, setTabState] = useState<TabId>(() => { const t = new URLSearchParams(location.search).get('tab'); return (TABS.some((x) => x.id === t) ? t : 'tong-hop') as TabId; });
+  const [tab, setTabState] = useState<TabId>(tabOf);
+  useEffect(() => { document.title = TITLES[route]; }, [route]);
   const setTab = (t: TabId) => { setTabState(t); const u = new URL(location.href); if (t === 'tong-hop') u.searchParams.delete('tab'); else u.searchParams.set('tab', t); history.replaceState(history.state, '', u); };
-  const [opts, setOpts] = useState<ChartOptions>({ houseSystem: 'placidus', tuHoa: 'vietnam', khoiViet: 'verse', leapMonth: 'same', numLifePath: 'sum-all', numY: 'vowel', year: new Date().getFullYear() });
+  const [opts, setOpts] = useState<ChartOptions>(() => {
+    const o: ChartOptions = { houseSystem: 'placidus', tuHoa: 'vietnam', khoiViet: 'verse', leapMonth: 'same', numLifePath: 'sum-all', numY: 'vowel', year: new Date().getFullYear() };
+    try { const s = sessionStorage.getItem('laso:opts'); sessionStorage.removeItem('laso:opts'); return s ? { ...o, ...JSON.parse(s) } : o; } catch { return o; }
+  });
+  // Switching language reloads the page: the hour, year and schools chosen wait in this tab's session.
+  useEffect(() => {
+    const keep = () => { try { sessionStorage.setItem('laso:opts', JSON.stringify(opts)); } catch { /* not kept */ } };
+    addEventListener('laso:switch', keep);
+    return () => removeEventListener('laso:switch', keep);
+  }, [opts]);
   const [formKey, setFormKey] = useState(0);
 
   // An open chart is its own history entry ({ chart: true }), so Back returns to the form and a reload keeps the chart.
   useEffect(() => {
     if (!editing && !history.state?.chart) history.replaceState({ chart: true }, ''); // reopened after a language switch
-    const f = () => { const r = routeOf(location.pathname); setRoute(r); if (r === 'app') { setEditing(!history.state?.chart); if (history.state?.chart) setInput((i) => i ?? loadLast()); } };
+    const f = () => { const r = routeOf(location.pathname); setRoute(r); if (r === 'app') { setTabState(tabOf()); setEditing(!history.state?.chart); if (history.state?.chart) setInput((i) => i ?? loadLast()); } };
     addEventListener('popstate', f);
     f(); // a Back pressed while the page was still starting came before this listener
     return () => removeEventListener('popstate', f);
   }, []);
   const edit = () => { history.pushState(null, ''); setEditing(true); };
-  const nav = (r: Route) => { history.pushState(r === 'app' && !editing ? { chart: true } : null, '', r === 'app' ? '/' : `/${r}`); setRoute(r); scrollTo(0, 0); };
+  const nav = (r: Route) => { history.pushState(r === 'app' && !editing ? { chart: true } : null, '', (r === 'app' ? '/' : `/${r}`) + (tab === 'tong-hop' ? '' : `?tab=${tab}`)); setRoute(r); scrollTo(0, 0); };
 
   const req = useMemo(() => (input && !editing ? {
     input, forYear: opts.year, lang: LANG, western: { houseSystem: opts.houseSystem },
@@ -44,7 +54,8 @@ export function App() {
   // The hour picked for Tử Vi and the year viewed belong to one person: another birth date starts afresh.
   const freshOpts = () => setOpts(({ tuviHour: _hour, ...o }) => ({ ...o, year: new Date().getFullYear() }));
   const submit = (i: BirthInput) => {
-    if (input && JSON.stringify([i.date, i.time]) !== JSON.stringify([input.date, input.time])) freshOpts();
+    const was = input ?? loadLast(); // null after a language switch on the form
+    if (was && JSON.stringify([i.date, i.time]) !== JSON.stringify([was.date, was.time])) freshOpts();
     saveLast(i); setInput(i); setEditing(false); history.pushState({ chart: true }, ''); scrollTo(0, 0);
   };
   const clear = () => { clearAll(); freshOpts(); if (route === 'app') history.replaceState(null, ''); setFormKey((k) => k + 1); setInput(null); setEditing(true); };
@@ -93,6 +104,15 @@ export function App() {
   );
 }
 
+/** The result tab named in the address (?tab=bazi). */
+const tabOf = () => { const q = new URLSearchParams(location.search).get('tab'); return (TABS.some((x) => x.id === q) ? q : 'tong-hop') as TabId; };
+
+/** The tab title of each page (the Vietnamese ones match scripts/prerender.mjs). */
+const TITLES: Record<Route, string> = {
+  app: t('NurtuRealm — lá số của bạn', 'NurtuRealm — your birth chart'), 'phuong-phap': t('Phương pháp — NurtuRealm', 'Method — NurtuRealm'),
+  'do-tin-cay': t('Về độ tin cậy — NurtuRealm', 'On reliability — NurtuRealm'), 'quyen-rieng-tu': t('Quyền riêng tư — NurtuRealm', 'Privacy — NurtuRealm'),
+};
+
 /** +7, −3:30; old local times are uneven (Paris 1900: +0:09). */
 const utcText = (min: number) => { const a = Math.round(Math.abs(min)); return `${min < 0 ? '−' : '+'}${Math.floor(a / 60)}${a % 60 ? `:${String(a % 60).padStart(2, '0')}` : ''}`; };
 
@@ -109,7 +129,7 @@ function ThemeToggle() {
   const next = t === 'auto' ? 'light' : t === 'light' ? 'dark' : 'auto';
   const label = t === 'auto' ? tr('Giao diện: theo máy', 'Theme: system') : t === 'light' ? tr('Giao diện: sáng', 'Theme: light') : tr('Giao diện: tối', 'Theme: dark');
   return (
-    <button type="button" className="btn on-shell" onClick={() => setT(next)} aria-label={`${label}. ${tr('Bấm để đổi.', 'Press to change.')}`} title={label}>
+    <button type="button" className="btn on-shell" onClick={() => { const u = new URL(location.href); u.searchParams.delete('theme'); history.replaceState(history.state, '', u); setT(next); }} aria-label={`${label}. ${tr('Bấm để đổi.', 'Press to change.')}`} title={label}>
       <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3"><circle cx="8" cy="8" r="6.5" />{t !== 'light' && <path d="M8 1.5a6.5 6.5 0 0 0 0 13z" fill="currentColor" />}</svg>
     </button>
   );

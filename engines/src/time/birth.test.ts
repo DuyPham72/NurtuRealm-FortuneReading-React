@@ -95,10 +95,17 @@ describe('searchPlaces', () => {
   });
   it('accent-insensitive, old names and aliases', async () => {
     expect((await searchPlaces('sai gon'))[0]?.name).toBe('Hồ Chí Minh');
+    expect((await searchPlaces('london'))[0]?.zone).toBe('Europe/London'); // the largest city of a name first
     expect((await searchPlaces('Hà Tây'))[0]?.label).toBe('Tỉnh/thành (tên cũ)');
     expect((await searchPlaces('ha noi'))[0]?.name).toBe('Hà Nội');
   });
   it('world cities carry an IANA zone', async () => {
     expect((await searchPlaces('paris'))[0]).toMatchObject({ country: 'other', zone: 'Europe/Paris' });
   });
+});
+
+it('lunar 30/12/1967 in the North is refused: that month has 29 days once January 1968 moves to UTC+7', () => {
+  const input = { date: { kind: 'lunar', y: 1967, m: 12, d: 30, leap: false }, time: { h: 10, mi: 0 }, gender: 'male', place: { name: 'Hà Nội', lat: 21.03, lon: 105.85, country: 'VN' } } as unknown as BirthInput;
+  expect(() => normalizeBirth(input)).toThrow(/29 days/);
+  expect(normalizeBirth({ ...input, date: { kind: 'lunar', y: 1967, m: 12, d: 29, leap: false } } as BirthInput).civil).toMatchObject({ y: 1968, m: 1, d: 28 });
 });

@@ -77,14 +77,14 @@ export function TuviBoard({ chart, selected, onSelect, showAnnual = false, hint 
           </svg>
           <div className="tv-info">
             <DrumMark detail="small" className="tv-sun" />
-            <div className="tv-cuc">{t(chart.cuc.name, `Cuc: ${el(chart.cuc.element)} ${chart.cuc.number}`)}</div>
+            <div className="tv-cuc" style={{ color: EL_VAR[chart.cuc.element] }}>{t(chart.cuc.name, `Cuc: ${el(chart.cuc.element)} ${chart.cuc.number}`)}</div>
             <div className="tv-sub">{ganzhi(chart.yearCanChi)} · {t('tháng', 'month')} {chart.lunar.month}{chart.lunar.leap ? t(' nhuận', ' leap') : ''} · {t('ngày', 'day')} {chart.lunar.day} · {t(`giờ ${chart.hour}`, `hour of the ${branchName(chart.hour)}`)}</div>
             <dl className="tv-facts">
               <dt>{t('Mệnh', 'Self')}</dt><dd>{branchName(chart.palaces[chart.menhPalace]!.branchName)}</dd>
               <dt>{t('Thân', 'Body')}</dt><dd>{branchName(chart.palaces[chart.thanPalace]!.branchName)}</dd>
               <dt>{t('Bản mệnh', 'Birth element')}</dt><dd><i className="dot" style={{ background: EL_VAR[chart.banMenh.element] }} aria-hidden="true" />{nayin(chart.banMenh.name)}</dd>
               <dt>{t('Cục', 'Cuc')}</dt><dd><i className="dot" style={{ background: EL_VAR[chart.cuc.element] }} aria-hidden="true" />{t(`hành ${chart.cuc.element}`, el(chart.cuc.element))}</dd>
-              <dt>{t('Âm dương', 'Yin-yang')}</dt><dd>{t(chart.amDuongMenh, chart.amDuongMenh === 'thuận lý' ? 'in harmony' : 'against the flow')}</dd>
+              <dt>{t('Âm dương', 'Yin-yang')}</dt><dd>{t(chart.amDuongMenh, chart.amDuongMenh === 'thuận lý' ? 'in line' : 'crossed')}</dd>
               <dt>{t('Mệnh chủ', 'Self ruler')}</dt><dd>{starName(chart.menhChu)}</dd>
               <dt>{t('Thân chủ', 'Body ruler')}</dt><dd>{starName(chart.thanChu)}</dd>
             </dl>
