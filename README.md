@@ -27,12 +27,13 @@ they disagree, with plain-language readings written for people who know nothing 
 
 ---
 
-## No Fear by Design
-No birth chart has been shown to foresee illness, loss or a "bad year". Saying so can still cause worry, so NurtuRealm never
-does. This is an ethical choice informed by psychology, not something science has proved.
+## Design Philosophy: Reflection, Not Prediction
+NurtuRealm uses a birth chart to help people think about themselves, not to tell them what will happen. No chart has been
+shown to foresee illness, loss or a "bad year", and saying so can still cause worry, so the app never does. This is an
+ethical choice informed by psychology, not something science has proved.
 
 <p align="center">
-  <img src="demo/no-fear.svg" width="900" alt="A bad prediction can change what we expect, feel and do until it seems to have come true. NurtuRealm leaves the prediction out and offers a trait to notice, a question to think about and one small step to try." />
+  <img src="demo/design-philosophy.svg" width="900" alt="A bad prediction can change what we expect, feel and do until it seems to have come true. NurtuRealm leaves the prediction out and offers a trait to notice, a question to think about and one small step to try." />
 </p>
 
 **Not all bad news is bad.** It is worth hearing when it passes three tests:
