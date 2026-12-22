@@ -16,7 +16,7 @@ they disagree, with plain-language readings written for people who know nothing 
 1. **Five Systems, One Form** – Tử Vi, Western, Numerology, Destiny Matrix and Bát Tự.
 2. **Accurate Lunar Calendar** – Astronomical, with Vietnam's historical time zones.
 3. **A Reading for Every Case** – 628 written texts cover all 1,675 possible results; none is left blank.
-4. **Beginner and Expert Views** – Guides for newcomers; full tables and options for experts.
+4. **One View for Everyone** – Plain readings first; guides, detailed tables and school options open on demand.
 5. **Easy to Scan** – Plain-language headings, the technical name below, a tip, details on tap.
 6. **Where Systems Agree** – A drum shaded by agreement, every shared trait listed by theme.
 7. **Bronze Look** – Shades of bronze only (60-30-10), light and dark themes, AA contrast.
@@ -255,7 +255,7 @@ Reference charts were fetched with made-up birth dates only (`tools/reference-ch
 | Check | Result |
 |---|---|
 | Unit, golden and property tests | 1,640 passing |
-| End-to-end tests (desktop + phone, real CSP, offline) | 62 passing |
+| End-to-end tests (desktop + phone, real CSP, offline) | 66 passing |
 | Reading coverage | 628 texts cover 1,675 / 1,675 possible results, none by a placeholder |
 | Tử Vi vs tuvi.cohoc.net | 40 / 40 charts match on every star position |
 | Thần số học vs hand-worked worksheets | 3 / 3 people match on all 7 numbers |

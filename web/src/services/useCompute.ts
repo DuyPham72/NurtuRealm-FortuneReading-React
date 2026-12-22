@@ -36,7 +36,9 @@ export function useCompute(req: ComputeRequest | null, warm: boolean): State {
     const w = start(), screen = loadView(), id = ++lastId.current;
     screen.catch(() => { if (live) setState({ status: 'error', error: loadFailed() }); });
     let live = true;
-    setState({ status: 'loading' });
+    // A new year or option keeps the results on screen until the new ones land, so the reader's choices and open folds
+    // stay. Another person always comes through the form, which sets idle first.
+    setState((s) => (s.status === 'done' ? s : { status: 'loading' }));
     w.onmessage = (e: MessageEvent<WorkerReply>) => {
       const reply = e.data;
       if (reply.id !== id) return; // an earlier request, overtaken

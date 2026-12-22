@@ -34,7 +34,7 @@ export function Pillars({ chart, showHan, detail = true, selected, onSelect }: {
         <tr><th scope="row">{t('Nạp âm', 'Element image')}</th>{COLS.map(([k]) => { const p = chart.pillars[k]; return <td key={k} {...cellProps(k)}>{p ? nayin(p.nayin) : '—'}</td>; })}</tr>
         <tr><th scope="row">{t('Trường sinh', 'Life stage')}</th>{COLS.map(([k]) => { const p = chart.pillars[k]; return <td key={k} {...cellProps(k)}>{p ? stage(p.lifeStage) : '—'}</td>; })}</tr></>}
       </tbody>
-      {detail && <caption className="pl-caption">{t('Trường sinh: Nhật chủ mạnh hay nhẹ trên chi của từng trụ. Các tên như Bệnh, Tử, Mộ chỉ là tên cổ của mức mạnh nhẹ, không nói về sức khoẻ; bấm vào từng trụ để xem nghĩa của mỗi hàng. Không vong (hai chi được coi là nhẹ, tính theo trụ ngày):', 'Life stage: how strong the day master is on each pillar’s branch. Names like Sickness, Rest or Tomb are only old words for strength, not about health; press a pillar for the meaning of each row. Void branches (taken as lighter, from the day pillar):')} {chart.voidBranches.map(branchName).join(', ')}.{LANG === 'en' && ' Hidden stems: F Friend, RW Rob Wealth, EG Eating God, HO Hurting Officer, IW/DW Indirect/Direct Wealth, 7K Seven Killings, DO Direct Officer, IR/DR Indirect/Direct Resource.'}</caption>}
+      {detail && <caption className="pl-caption">{t('Trường sinh: Nhật chủ mạnh hay nhẹ trên chi của từng trụ. Các tên như Bệnh, Tử, Mộ chỉ là tên cổ của mức mạnh nhẹ, không nói về sức khoẻ; nghĩa của mỗi hàng có ở mục “Xem kỹ hơn trụ này”. Không vong (hai chi được coi là nhẹ, tính theo trụ ngày):', 'Life stage: how strong the day master is on each pillar’s branch. Names like Sickness, Rest or Tomb are only old words for strength, not about health; the meaning of each row is under “More about this pillar”. Void branches (taken as lighter, from the day pillar):')} {chart.voidBranches.map(branchName).join(', ')}.{LANG === 'en' && ' Hidden stems: F Friend, RW Rob Wealth, EG Eating God, HO Hurting Officer, IW/DW Indirect/Direct Wealth, 7K Seven Killings, DO Direct Officer, IR/DR Indirect/Direct Resource.'}</caption>}
     </table>
   );
 }
@@ -135,9 +135,9 @@ const ZODIAC = LANG === 'en' ? ['Rat', 'Ox', 'Tiger', 'Cat', 'Dragon', 'Snake', 
 const EL = ['Mộc', 'Hỏa', 'Thổ', 'Kim', 'Thủy'].map(elName);
 const BRANCH_EL = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
 
-/** What one pillar says: its place in life, its stem (element, ten god) and branch (zodiac animal); in the expert
- *  view also the hidden stems, nạp âm, life stage, không vong and the relations it takes part in. */
-export function PillarCard({ chart, k, detail }: { chart: BaziResult; k: PillarKey; detail: boolean }) {
+/** What one pillar says: its place in life, its stem (element, ten god) and branch (zodiac animal); folded,
+ *  the hidden stems, nạp âm, life stage, không vong and the relations it takes part in. */
+export function PillarCard({ chart, k }: { chart: BaziResult; k: PillarKey }) {
   const p = chart.pillars[k];
   if (!p) return null;
   const [title, about] = PILLAR_ABOUT[k];
@@ -152,14 +152,17 @@ export function PillarCard({ chart, k, detail }: { chart: BaziResult; k: PillarK
         <dt>{t('Thiên can', 'Stem')}</dt><dd>{t(`${stem} · ${EL[Math.floor(p.stem / 2)]} ${yy(p.stem)}`, stemName(stem!))}</dd>
         <dt>{k === 'day' ? t('Vai trò', 'Role') : t('Thập thần', 'Ten god')}</dt><dd>{p.tenGod ? <>{tenGod(p.tenGod)}: {TEN_GOD_PLAIN[p.tenGod]}</> : t('Nhật chủ, đại diện cho chính bạn', 'Day master: it stands for you')}</dd>
         <dt>{t('Địa chi', 'Branch')}</dt><dd>{t(`${branch} (con ${ZODIAC[p.branch]})`, `${ZODIAC[p.branch]}`)} · {EL[BRANCH_EL[p.branch]!]} {yy(p.branch)}</dd>
-        {detail && <>
+      </dl>
+      <details className="mean">
+        <summary>{t('Xem kỹ hơn trụ này', 'More about this pillar')}</summary>
+        <dl className="facts">
           <dt>{t('Tàng can', 'Hidden stems')}</dt><dd>{p.hidden.map((h) => <div key={h.stem}>{stemName(h.stem)} · {tenGod(h.tenGod)}: {TEN_GOD_PLAIN[h.tenGod]}</div>)}</dd>
           <dt>{t('Nạp âm', 'Element image')}</dt><dd>{nayin(p.nayin)}{t(`: ${NAYIN_ABOUT[p.nayin]}`, '')}</dd>
           <dt>{t('Trường sinh', 'Life stage')}</dt><dd>{stage(p.lifeStage)}: {STAGE_PLAIN[p.lifeStage]}</dd>
           {p.void && <><dt>{t('Không vong', 'Void')}</dt><dd>{t(`chi ${branch} rơi vào không vong: người xem coi sức của chữ này nhẹ đi, không phải điều xấu`, `the ${branchName(branch!)} branch is void: readers take it as lighter, not as something bad`)}</dd></>}
-        </>}
-      </dl>
-      {detail && rel.length > 0 && <ul className="bz-rel pl-rel">{rel.map((r, i) => <li key={i} className={r.tone === 'hợp' ? 'hop' : 'xung'}><b>{relation(r.kind)}</b><span>{relText(r.text)}</span></li>)}</ul>}
+        </dl>
+        {rel.length > 0 && <ul className="bz-rel pl-rel">{rel.map((r, i) => <li key={i} className={r.tone === 'hợp' ? 'hop' : 'xung'}><b>{relation(r.kind)}</b><span>{relText(r.text)}</span></li>)}</ul>}
+      </details>
     </section>
   );
 }

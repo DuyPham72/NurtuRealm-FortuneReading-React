@@ -1,4 +1,4 @@
-// Dev-only: scans every tab (desktop/phone, light/dark, two people, basic and expert view) for console errors, horizontal scroll,
+// Dev-only: scans every tab (desktop/phone, light/dark, two people, optional chart layers off and on) for console errors, horizontal scroll,
 // placeholder/NaN text, clipped text and WCAG AA contrast. Usage: npm run build && npm run preview, then node tools/checks/ui-scan.mjs
 // Add --en to scan the English mode, which also lists Vietnamese words left in the page (names and a few kept terms aside).
 import { chromium } from '@playwright/test';
@@ -6,15 +6,15 @@ const b = await chromium.launch();
 const issues = [];
 const EN = process.argv.includes('--en');
 const L = EN
-  ? { url: '/?lang=en', name: 'Full birth name', d: 'Day', m: 'Month', y: 'Year', t: 'Birth time', place: 'Birthplace', hints: 'Birthplace suggestions', go: /^Draw (the|your) chart$/, expert: 'In depth', tabs: ['Overview', 'Purple Star', 'Natal Chart', 'Numerology', 'Destiny Matrix', 'BaZi'], g: { Nữ: 'Female', Nam: 'Male' }, layers: [/Show the year|annual/i, /glyph|Symbols/i, /Chinese|Han/i] }
-  : { url: '/', name: 'Họ tên khai sinh', d: 'Ngày', m: 'Tháng', y: 'Năm', t: 'Giờ sinh', place: 'Nơi sinh', hints: 'Gợi ý nơi sinh', go: 'Lập lá số', expert: 'Chuyên sâu', tabs: ['Tổng hợp', 'Tử Vi', 'Bản đồ sao', 'Thần số học', 'Ma Trận Định Mệnh', 'Bát Tự'], g: { Nữ: 'Nữ', Nam: 'Nam' }, layers: [/Hiện lưu niên/, /Ký hiệu và độ/, /Hiện chữ Hán/] };
+  ? { url: '/?lang=en', name: 'Full birth name', d: 'Day', m: 'Month', y: 'Year', t: 'Birth time', place: 'Birthplace', hints: 'Birthplace suggestions', go: /^Draw (the|your) chart$/, tabs: ['Overview', 'Purple Star', 'Natal Chart', 'Numerology', 'Destiny Matrix', 'BaZi'], g: { Nữ: 'Female', Nam: 'Male' }, layers: [/Show the year|annual/i, /glyph|Symbols/i, /Chinese|Han/i] }
+  : { url: '/', name: 'Họ tên khai sinh', d: 'Ngày', m: 'Tháng', y: 'Năm', t: 'Giờ sinh', place: 'Nơi sinh', hints: 'Gợi ý nơi sinh', go: 'Lập lá số', tabs: ['Tổng hợp', 'Tử Vi', 'Bản đồ sao', 'Thần số học', 'Ma Trận Định Mệnh', 'Bát Tự'], g: { Nữ: 'Nữ', Nam: 'Nam' }, layers: [/Hiện lưu niên/, /Ký hiệu và độ/, /Hiện chữ Hán/] };
 const TABS = L.tabs;
 const people = [['Lý Xuân An', '1', '6', '2006', '10:00', 'Nữ'], ['Nguyễn Văn An', '21', '3', '1998', '09:30', 'Nam']];
 // Vietnamese words the English mode keeps on purpose: people and places, the system names and sources.
 const KEEP = /^(Lý|Xuân|Nguyễn|Văn|Hà|Nội|Tử|Vi|Thiên|Lương|Khôi|Việt|Nam|Bát|Tự|Mậu|Giáp|Canh|ngưu|dương|Tân|phùng|Mã|Hổ|Nhật|Vũ|Âm|Đồng|Nhâm|Lương|Phụ|Phủ|Thần|số|học|Ma|Trận|Định|Mệnh|Hán|đ|NGUYỄN|THÙY)$/; // the last three: the numerology examples of Vietnamese letters
 for (const [vpName, vp] of [['desk', { width: 1440, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
   for (const scheme of ['light', 'dark']) {
-    for (const [name, d, m, y, t, g] of people) for (const mode of ['basic', 'expert']) {
+    for (const [name, d, m, y, t, g] of people) for (const mode of ['plain', 'layers']) {
       const p = await b.newPage({ viewport: vp, colorScheme: scheme, isMobile: vp.width < 500 });
       const tag = `${vpName}/${scheme}/${name}/${mode}`;
       p.on('console', (msg) => { if (msg.type() === 'error' || msg.type() === 'warning') issues.push(`${tag} console ${msg.type()}: ${msg.text()}`); });
@@ -25,13 +25,11 @@ for (const [vpName, vp] of [['desk', { width: 1440, height: 900 }], ['phone', { 
       await p.getByLabel(L.t, { exact: true }).fill(t); await p.getByText(L.g[g], { exact: true }).click();
       await p.getByRole('combobox', { name: L.place }).fill('ha noi'); await p.getByRole('listbox', { name: L.hints }).getByRole('option').first().click();
       await p.getByRole('button', { name: L.go }).first().click(); await p.locator('svg.chart-svg').first().waitFor();
-      if (mode === 'expert') await p.getByText(L.expert, { exact: true }).click();
       for (const tab of TABS) {
         await p.getByRole('tab', { name: new RegExp(tab) }).first().click(); await p.waitForTimeout(250);
-        // expert view: switch on the optional layers too (lưu niên, glyph labels, Hán characters)
-        if (mode === 'expert') for (const box of L.layers) { const c = p.getByRole('checkbox', { name: box }); if (await c.count()) await c.check(); }
-        // open all disclosures so hidden text is checked too
+        // open all disclosures so hidden text is checked too, then switch on the optional layers (lưu niên, glyph labels, Hán characters)
         await p.evaluate(() => document.querySelectorAll('details').forEach((x) => (x.open = true)));
+        if (mode === 'layers') for (const box of L.layers) { const c = p.getByRole('checkbox', { name: box }); if (await c.count()) await c.check(); }
         const r = await p.evaluate(() => {
           const out = [];
           const body = document.body.innerText;

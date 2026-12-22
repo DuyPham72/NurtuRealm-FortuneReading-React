@@ -370,7 +370,7 @@ export const MATRIX_ZONES: MatrixZone[] = [
 
 /** "Vì sao linh hồn bạn chọn cuộc sống này?": the four soul lessons of the karmic tail, with the tails each is known
  *  for. Tails are written from D (the bottom point) inwards: D, D+(D+E), D+E. International lists write the same 26
- *  tails the other way round (18-6-6 for our 6-6-18); a tail is matched both ways. Shown in the expert view. */
+ *  tails the other way round (18-6-6 for our 6-6-18); a tail is matched both ways. */
 export const KARMIC_LESSONS: { title: string; text: string; tails: [string, string][] }[] = [
   { title: 'Quốc gia', text: 'Theo phương pháp gốc, nơi bạn sinh ra và lớn lên cũng là một phần của bài học. Bạn có thể tự hỏi: quê hương đã dạy mình điều gì?',
     tails: [['13-7-21', 'sức mạnh để bảo vệ'], ['7-19-12', 'người chiến binh'], ['21-3-9', 'giúp đỡ không tính công']] },

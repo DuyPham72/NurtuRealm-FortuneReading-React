@@ -15,7 +15,7 @@ function PrivacyVi() {
         <h2>Những gì được lưu trên máy bạn</h2>
         <ul>
           <li>Thông tin bạn nhập lần gần nhất: họ tên (nếu có), ngày giờ sinh, giới tính và nơi sinh, để lần sau không phải nhập lại.</li>
-          <li>Lựa chọn hiển thị: ngôn ngữ, nền sáng hay tối, chế độ Cơ bản hay Chuyên sâu, các phần hướng dẫn đang mở hay đóng.</li>
+          <li>Lựa chọn hiển thị: ngôn ngữ, nền sáng hay tối, các phần hướng dẫn và bảng chi tiết đang mở hay đóng.</li>
           <li>Các tệp của ứng dụng, để mở được khi không có mạng.</li>
         </ul>
         <p>Dữ liệu này ở lại trên máy cho đến khi bạn xoá. Người dùng chung máy có thể thấy thông tin bạn đã nhập.</p>
@@ -51,7 +51,7 @@ function PrivacyEn() {
         <h2>What is saved on your device</h2>
         <ul>
           <li>The last details you entered: name (if any), birth date and time, gender and birthplace, so you do not have to type them again.</li>
-          <li>Your display choices: language, light or dark theme, Basic or In depth, and which guides are open or closed.</li>
+          <li>Your display choices: language, light or dark theme, and which guides and detailed tables are open or closed.</li>
           <li>The app’s own files, so it can open without a connection.</li>
         </ul>
         <p>This stays on your device until you delete it. Other people who use the same device may see the details you entered.</p>

@@ -110,33 +110,62 @@ test('works offline after the first visit', async ({ page, context }) => {
   await expect(page.getByRole('listbox', { name: 'Birthplace suggestions' }).getByRole('option').first()).toBeVisible();
 });
 
-test('Cơ bản / Chuyên sâu: expert parts hidden by default, shown on demand, remembered', async ({ page }) => {
+test('Bảng chi tiết: one view, technical tables folded, the choice remembered on every tab', async ({ page }) => {
   const problems = guard(page);
   await open(page, '/?tab=western');
   await expect(page.getByText(/Bản đồ sao:/).first()).toBeVisible(); // one-line introduction
-  await expect(page.getByRole('heading', { name: 'Bảng góc chiếu' })).toHaveCount(0);
-  await expect(page.getByRole('checkbox', { name: /Ký hiệu và độ/ })).toHaveCount(0);
-  await page.getByText('Chuyên sâu', { exact: true }).click();
+  await expect(page.getByRole('radio', { name: 'Chuyên sâu' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Bảng góc chiếu' })).toBeHidden();
+  await page.getByText('Bảng chi tiết', { exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Bảng góc chiếu' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Chủ tinh các nhà' })).toBeVisible();
+  await page.getByText('Tuỳ chọn cho người đã biết').click();
   await page.getByRole('checkbox', { name: /Ký hiệu và độ/ }).check();
   await expect(page.locator('.wheel-label').filter({ hasText: '☉' })).toHaveCount(1);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Bảng góc chiếu' })).toBeVisible();
+  await page.getByRole('tab', { name: 'Bát Tự' }).click();
+  await expect(page.getByRole('heading', { name: 'Hợp, xung trong lá số' })).toBeVisible();
+  await expect(page.getByRole('rowheader', { name: 'Trường sinh' })).toBeVisible();
+  await page.getByText('Bảng chi tiết', { exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Hợp, xung trong lá số' })).toBeHidden();
+  await page.getByRole('tab', { name: 'Ma Trận Định Mệnh' }).click();
+  await expect(page.getByRole('heading', { name: 'Các điểm trên ma trận' })).toBeHidden();
   expect(problems).toEqual([]);
+});
+
+test('Tử Vi without a birth time: another hour keeps the palace being read', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('laso:last-input', JSON.stringify({ date: { kind: 'solar', y: 1998, m: 3, d: 21 }, time: null, gender: 'female', name: 'Nguyễn Văn An', place: { name: 'Hà Nội', lat: 21, lon: 105.8, country: 'VN' } })));
+  await page.goto('/?tab=tuvi');
+  await page.locator('form button[type=submit]').click();
+  const hours = page.getByRole('group', { name: 'Chọn giờ sinh cho Tử Vi' }), head = page.locator('.panel-head h2');
+  await hours.getByRole('button', { name: /^Tý/ }).click();
+  await expect(head).toContainText('Mệnh');
+  await page.locator('.tv-chip', { hasText: /^Quan lộc/ }).first().click();
+  await expect(head).toContainText('Quan lộc');
+  const before = await head.innerText();
+  await hours.getByRole('button', { name: /^Ngọ/ }).click();
+  await expect(head).not.toHaveText(before); // the palace moved to another branch
+  await expect(head).toContainText('Quan lộc');
+});
+
+test('a reader who used the old Chuyên sâu view finds the tables open', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('laso:mode', 'expert'));
+  await open(page, '/?tab=matrix');
+  await expect(page.getByRole('heading', { name: 'Các điểm trên ma trận' })).toBeVisible();
 });
 
 test('Tử Vi lưu niên and the year picker', async ({ page }) => {
   const problems = guard(page);
-  await page.addInitScript(() => localStorage.setItem('laso:mode', 'expert'));
   await open(page, '/?tab=tuvi');
+  await page.getByText('Tuỳ chọn cho người đã biết').click();
   const year = new Date().getFullYear();
   await expect(page.locator('.tv-luu')).toHaveCount(0);
   await page.getByRole('checkbox', { name: /Hiện lưu niên/ }).check();
   await expect(page.locator('.tv-luu').filter({ hasText: 'L.Thái Tuế' })).toHaveCount(1);
   await page.getByRole('button', { name: 'Năm sau' }).click();
   await expect(page.getByRole('group', { name: 'Năm đang xem' })).toContainText(String(year + 1));
-  await expect(page.getByRole('checkbox', { name: new RegExp(`Hiện lưu niên năm ${year + 1}`) })).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: new RegExp(`Hiện lưu niên năm ${year + 1}`) })).toBeChecked(); // the choice and the open options survive the new year
   await page.getByRole('button', { name: 'Về năm nay' }).click();
   await expect(page.getByRole('group', { name: 'Năm đang xem' })).toContainText(String(year));
   expect(problems).toEqual([]);
@@ -144,7 +173,6 @@ test('Tử Vi lưu niên and the year picker', async ({ page }) => {
 
 test('Thần số học: chart switch, pinnacles, Đường đời method', async ({ page }) => {
   const problems = guard(page);
-  await page.addInitScript(() => localStorage.setItem('laso:mode', 'expert'));
   await open(page, '/?tab=numerology');
   await page.getByText('Tên', { exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Biểu đồ tên' }).first()).toBeVisible(); // phones show one heading, desktop two
@@ -159,22 +187,12 @@ test('Thần số học: chart switch, pinnacles, Đường đời method', asyn
   await expect(page.getByRole('heading', { name: /Số Đường đời 33\/6/ })).toBeVisible(); // 2+1+0+3+1+9+9+8 = 33
   await page.getByText('Tuỳ chọn cho người đã biết').click();
   await page.getByRole('combobox', { name: 'Đường đời' }).selectOption('reduce-parts'); // 3 + 3 + 9 = 15 → 6
+  await expect(page.getByRole('combobox', { name: 'Đường đời' })).toBeVisible();
   await expect(page.getByRole('heading', { name: /^Số Đường đời 6$/ })).toBeVisible();
   expect(problems).toEqual([]);
 });
 
-test('Bát Tự relations and Ma Trận tables only in the expert view; form explains the systems', async ({ page }) => {
-  const problems = guard(page);
-  await open(page, '/?tab=bazi');
-  await expect(page.getByRole('heading', { name: 'Hợp, xung trong lá số' })).toHaveCount(0);
-  await page.getByText('Chuyên sâu', { exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Hợp, xung trong lá số' })).toBeVisible();
-  await expect(page.getByRole('rowheader', { name: 'Trường sinh' })).toBeVisible();
-  await page.getByRole('tab', { name: 'Ma Trận Định Mệnh' }).click();
-  await expect(page.getByRole('heading', { name: 'Các điểm trên ma trận' })).toBeVisible();
-  await page.getByText('Cơ bản', { exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Các điểm trên ma trận' })).toHaveCount(0);
-  expect(problems).toEqual([]);
+test('the form explains the five systems on a first visit', async ({ page }) => {
   const form = await page.context().newPage(); // a first visit: nothing saved, so the form shows
   await form.evaluate(() => localStorage.clear()).catch(() => {});
   await form.goto('/');
@@ -250,7 +268,7 @@ test('phone: Thần số học charts are one tap away from anywhere, without sc
   await expect(page.getByRole('heading', { name: /^Số Đường đời/ })).toBeVisible();
   await page.evaluate(() => scrollBy(0, 2500));
   for (const [tab, title] of [['Tên', 'Biểu đồ tên'], ['Tổng hợp', 'Biểu đồ tổng hợp'], ['Ngày sinh', 'Biểu đồ ngày sinh']] as const) {
-    await expect(bar).toBeInViewport({ ratio: 1 });
+    await expect(bar).toBeInViewport({ ratio: 0.99 }); // a pinned bar can sit a fraction of a pixel off
     await bar.getByText(tab, { exact: true }).click();
     await expect(page.getByRole('heading', { name: title })).toBeInViewport({ ratio: 1 });
     await expect(cells).toBeInViewport({ ratio: 1 });
