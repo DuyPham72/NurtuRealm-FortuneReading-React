@@ -225,7 +225,7 @@ export function tuvi(m: BirthMoment, rawOpts: TuviOptions = {}): TuviResult {
   }
 
   const method = [
-    `Âm lịch Việt Nam (${m.lunar.calendarLabel}); năm ${STEMS[canNam - 1]} ${BRANCHES[chiNam - 1]}, tháng ${month}${leap ? ' nhuận' : ''}, ngày ${day}, giờ ${BRANCHES[gio - 1]}.`,
+    `${m.lunar.calendarLabel}; năm ${STEMS[canNam - 1]} ${BRANCHES[chiNam - 1]}, tháng ${month}${leap ? ' nhuận' : ''}, ngày ${day}, giờ ${BRANCHES[gio - 1]}.`,
     'Quy tắc an sao: trường phái Việt Nam, port từ lasotuvi (MIT) theo cụ Thiên Lương; độ sáng (miếu/vượng/đắc/bình/hãm) theo cùng nguồn.',
     `Khôi Việt: ${o.khoiViet === 'verse' ? 'theo câu “Giáp Mậu Canh ngưu dương …”' : o.khoiViet === 'canhTan' ? 'theo câu “… Canh Tân phùng Mã Hổ”' : 'theo bảng của lasotuvi (Thiên Lương)'}.`,
     `Thiên Giải: ${o.thienGiai === 'step' ? 'tháng Giêng ở Thân, đếm thuận mỗi tháng một cung' : 'theo Thiên Lương, đếm thuận nhảy cung'}.`,

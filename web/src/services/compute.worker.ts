@@ -5,7 +5,7 @@ import { destinyMatrix, type MatrixResult } from '@laso/engines/matrix';
 import { bazi, yearMonthPillars, type BaziResult } from '@laso/engines/bazi';
 import { westernChart, type WesternResult, type WesternOptions } from '@laso/engines/western';
 import { tuvi, type TuviResult, type TuviOptions } from '@laso/engines/tuvi';
-import { loadEn, read, synthesize, numerologyRequests, matrixRequests, matrixZoneRequests, MATRIX_ZONES, baziRequests, baziPillarRequests, numerologyGridRequests, matrixYearRequests, westernRequests, westernMoreRequests, tuviRequests, type Reading, type ThemeSynthesis } from '@laso/readings';
+import { loadEn, read, synthesize, numerologyRequests, matrixRequests, matrixZoneRequests, MATRIX_ZONES, baziRequests, baziPillarRequests, baziLuckRequest, numerologyGridRequests, matrixYearRequests, westernRequests, westernMoreRequests, tuviRequests, type Reading, type ThemeSynthesis } from '@laso/readings';
 
 export interface ComputeRequest {
   input: BirthInput;
@@ -18,6 +18,7 @@ export interface ComputeRequest {
   /** Language of the reading texts. */
   lang?: 'vi' | 'en';
 }
+export interface Plain { name: string; text: string }
 export interface ComputeResult {
   moment: BirthMoment;
   numerology: NumerologyResult | null;
@@ -34,6 +35,14 @@ export interface ComputeResult {
   baziPillars: Record<string, Reading[]>;
   /** Thần số học: arrows and repeated numbers of each chart (ngày sinh, tên, tổng hợp), shown under the chart chosen. */
   numerologyGrids: Record<'birth' | 'name' | 'combined', Reading[]> | null;
+  /** Short names and one-liners for the numbers in the tables, taken from the same texts as the readings. */
+  plain: {
+    /** The 22 matrix energies; index 0 = energy 1. */
+    energy: Plain[];
+    /** Each ten-year luck period of Bát Tự. */
+    luck: Plain[];
+    pinnacles: Plain[]; challenges: Plain[]; month: Plain | null;
+  };
   synthesis: ThemeSynthesis[];
   /** Birth time unknown: planets that change sign during that day → [sign at 00:00, sign at 23:59]. */
   signChange: Record<string, [number, number]>;
@@ -42,6 +51,9 @@ export interface ComputeResult {
 }
 /** `id` repeats the request's: replies can come out of order while the English texts are loading. */
 export type WorkerReply = { id: number } & ({ ok: true; result: ComputeResult } | { ok: false; error: string; loadFailed?: true });
+
+/** "Đỉnh cao 3: giai đoạn biểu đạt" → name "giai đoạn biểu đạt", with the summary beside it. */
+const plainOf = (rs: Reading[]): Plain[] => rs.map((r) => (r.fallback ? { name: '', text: '' } : { name: r.title.replace(/^[^:]*:\s*/, ''), text: r.summary }));
 
 function compute(req: ComputeRequest): ComputeResult {
   const moment = normalizeBirth(req.input);
@@ -82,7 +94,15 @@ function compute(req: ComputeRequest): ComputeResult {
   const seen = new Set(readings.map((r) => r.requestedKey));
   const extra = [...westernMore, ...Object.values(baziPillars).flat(), ...Object.values(matrixZones).flat()]
     .filter((r) => r.entry.labels.length && !seen.has(r.requestedKey) && seen.add(r.requestedKey));
-  return { moment, numerology: num, matrix: mat, bazi: bz, western: we, tuvi: tv, readings, matrixZones, westernMore, baziPillars, numerologyGrids: num ? { birth: read(numerologyGridRequests(num, 'birth'), L), name: read(numerologyGridRequests(num, 'name'), L), combined: read(numerologyGridRequests(num, 'combined'), L) } : null, synthesis: synthesize([...readings, ...extra]), signChange, monthPillarChange };
+  const keyed = (system: Reading['system'], prefix: string, values: number[]) => plainOf(read(values.map((value) => ({ system, key: `${prefix}.${value}`, themes: [], context: '', vars: { value } })), L));
+  const plain: ComputeResult['plain'] = {
+    energy: keyed('matrix', 'matrix.energy', Array.from({ length: 22 }, (_, i) => i + 1)),
+    luck: plainOf(read(bz.luck.periods.map((p) => baziLuckRequest(bz, p)), L)),
+    pinnacles: num ? keyed('numerology', 'numerology.pinnacle', num.pinnacles.map((p) => p.value)) : [],
+    challenges: num ? keyed('numerology', 'numerology.challenge', num.challenges.map((c) => c.value)) : [],
+    month: num?.personalMonth ? keyed('numerology', 'numerology.personal_year', [num.personalMonth.value])[0]! : null,
+  };
+  return { plain, moment, numerology: num, matrix: mat, bazi: bz, western: we, tuvi: tv, readings, matrixZones, westernMore, baziPillars, numerologyGrids: num ? { birth: read(numerologyGridRequests(num, 'birth'), L), name: read(numerologyGridRequests(num, 'name'), L), combined: read(numerologyGridRequests(num, 'combined'), L) } : null, synthesis: synthesize([...readings, ...extra]), signChange, monthPillarChange };
 }
 
 self.onmessage = async (e: MessageEvent<{ id: number; req: ComputeRequest }>) => {

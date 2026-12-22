@@ -147,6 +147,16 @@
    "plain": "The element of your birth year that many people talk about, for example “Earth”, with a full name such as “Earth on the city wall”. It is compared with the element of the Cuc and of each palace."
   },
   {
+   "id": "cuc_menh",
+   "term": "Cuc and birth element",
+   "plain": "The last line in the middle of the chart compares the element of the Cuc with your birth element. If they agree or feed each other, your surroundings tend to feel right for you. If one controls the other, you adjust more, and grow steadier because of it."
+  },
+  {
+   "id": "chu",
+   "term": "Self ruler and Body ruler",
+   "plain": "Two stars set by your birth year. The Self ruler hints at your basic character, the Body ruler at what shows as you mature. To learn more, find that star on the chart and see which palace it is in."
+  },
+  {
    "id": "vo_chinh_dieu",
    "term": "A palace with no main star",
    "plain": "When a palace has no main star, readers borrow the main stars of the opposite palace to read it."

@@ -1,4 +1,5 @@
 import { t, signName, bodyVi } from '../services/i18n';
+import { ASPECT_ABOUT, HOUSES } from '../services/explain';
 import type { WesternResult } from '@laso/engines/western';
 import { GLYPH, PLANET_SHORT, HARMONY, TENSION } from './Wheel';
 
@@ -10,8 +11,11 @@ export function AspectGrid({ chart }: { chart: WesternResult }) {
   const pts = [...chart.positions.filter((p) => p.body !== 'MeanNode').map((p) => p.body), ...(chart.angles ? ['ASC', 'MC'] : [])];
   const name = (id: string) => PLANET_SHORT[id] ?? id;
   const find = (a: string, b: string) => chart.aspects.find((x) => (x.a === a && x.b === b) || (x.a === b && x.b === a));
+  const closest = [...chart.aspects].filter((a) => pts.includes(a.a) && pts.includes(a.b)).sort((x, y) => x.orb - y.orb)[0];
   return (
     <div className="asp-wrap">
+      <p className="hint">{t('Mỗi ô là góc giữa hành tinh ở đầu hàng và hành tinh ở đầu cột; ô trống là không có góc đáng kể. Số nhỏ là độ lệch so với góc chính xác: càng nhỏ, góc càng rõ.', 'Each cell is the angle between the planet at the start of the row and the one at the top of the column; an empty cell means no important angle. The small number is how far it is from the exact angle: the smaller, the clearer.')}
+        {closest && <> {t('Góc rõ nhất của bạn:', 'Your clearest one:')} <b>{name(closest.a)} {ASPECT_VI[closest.type]!.toLowerCase()} {name(closest.b)}</b>, {ASPECT_ABOUT[closest.type]}.</>}</p>
       <table className="asp-grid">
         <caption className="visually-hidden">{t('Bảng góc chiếu giữa các hành tinh và hai góc ASC, MC', 'Aspects between the planets and the ASC and MC angles')}</caption>
         <thead><tr><td />{pts.slice(0, -1).map((c) => <th key={c} scope="col" title={name(c)}>{GLYPH[c]}</th>)}</tr></thead>
@@ -35,10 +39,10 @@ export function AspectGrid({ chart }: { chart: WesternResult }) {
           ))}
         </tbody>
       </table>
-      <p className="asp-key">
-        {Object.entries(ASPECT_GLYPH).filter(([k]) => chart.aspects.some((a) => a.type === k) || ['conjunction', 'opposition', 'trine', 'square', 'sextile'].includes(k)).map(([k, g]) => <span key={k}><b className={HARMONY.has(k) ? 'h' : TENSION.has(k) ? 't' : 'n'}>{g}</b> {ASPECT_VI[k]}</span>)}
-        <span className="hint">{t('Số nhỏ là orb (độ lệch so với góc chính xác). Rê chuột vào ô để xem áp sát hay rời xa.', 'The small number is the orb (distance from the exact angle). Hover a cell to see whether it is applying or separating.')}</span>
-      </p>
+      <ul className="asp-key">
+        {Object.entries(ASPECT_GLYPH).filter(([k]) => chart.aspects.some((a) => a.type === k) || ['conjunction', 'opposition', 'trine', 'square', 'sextile'].includes(k)).map(([k, g]) => <li key={k}><b className={HARMONY.has(k) ? 'h' : TENSION.has(k) ? 't' : 'n'}>{g}</b> <span>{ASPECT_VI[k]}: {ASPECT_ABOUT[k]}</span></li>)}
+      </ul>
+      <p className="hint">{t('Rê chuột vào một ô để xem “áp sát” (hai hành tinh đang tiến tới góc chính xác) hay “rời xa” (đã đi qua). Người xem coi góc áp sát mạnh hơn một chút.', 'Hover a cell to see “applying” (the two planets are moving towards the exact angle) or “separating” (they have passed it). Readers take an applying angle as slightly stronger.')}</p>
     </div>
   );
 }
@@ -55,6 +59,9 @@ export function Balance({ chart }: { chart: WesternResult }) {
     <div className="balance">
       <p><span className="balance-k">{t('Nguyên tố', 'Elements')}</span>{row(chart.distribution.element, ELEMENT_VI)}</p>
       <p><span className="balance-k">{t('Tính chất', 'Modalities')}</span>{row(chart.distribution.modality, MODALITY_VI)}</p>
+      <p className="hint">{t('Nguyên tố là chất liệu của bạn. Lửa: nhiệt huyết, hành động. Đất: thực tế, bền bỉ. Khí: ý tưởng, trò chuyện. Nước: cảm xúc, thấu hiểu.', 'Elements are what you are made of. Fire: enthusiasm, action. Earth: practical, patient. Air: ideas, conversation. Water: feelings, understanding.')}</p>
+      <p className="hint">{t('Tính chất là cách bạn vào việc. Thống lĩnh: thích khởi xướng. Kiên định: giữ vững đến cùng. Linh hoạt: dễ thích nghi.', 'Modalities are how you go about things. Cardinal: likes to start. Fixed: holds on to the end. Mutable: adapts easily.')}</p>
+      <p className="hint">{t('Con số là số hành tinh thuộc nhóm đó, tổng là mười. Số 0 không có nghĩa bạn thiếu tính ấy, chỉ là bạn ít dùng nó một cách tự nhiên hơn.', 'Each number counts the planets in that group, ten in all. A 0 does not mean you lack that side, only that you use it less by habit.')}</p>
     </div>
   );
 }
@@ -67,12 +74,16 @@ export function HouseRulers({ chart }: { chart: WesternResult }) {
     ? <>{bodyVi(h.traditional)}</>
     : <>{bodyVi(h.traditional)} <span className="hint">· {t('hiện đại', 'modern')}: {bodyVi(h.modern)}{h.modernIn ? ` (${t('nhà', 'house')} ${h.modernIn})` : ''}</span></>;
   const first = hr[0]!;
+  const area = (n: number) => HOUSES[n - 1]!;
+  const ex = hr.find((h) => h.traditionalIn && h.traditionalIn !== h.house);
   return (
     <>
-      <p className="callout"><b>{t('Chủ tinh lá số', 'Chart ruler')}: {bodyVi(first.traditional)}</b>{first.modern !== first.traditional ? ` (${t('hiện đại', 'modern')}: ${bodyVi(first.modern)})` : ''}{t(', chủ của cung Mọc ', ', ruler of the Ascendant in ')}{signName(first.sign)}{t(', nằm ở nhà ', ', sits in house ')}{first.traditionalIn ?? '—'}.</p>
+      <p className="callout"><b>{t('Chủ tinh lá số', 'Chart ruler')}: {bodyVi(first.traditional)}</b>{first.modern !== first.traditional ? ` (${t('hiện đại', 'modern')}: ${bodyVi(first.modern)})` : ''}{t(', chủ của cung Mọc ', ', ruler of the Ascendant in ')}{signName(first.sign)}{t(', nằm ở nhà ', ', sits in house ')}{first.traditionalIn ? `${first.traditionalIn} (${area(first.traditionalIn)})` : '—'}. {t('Hành tinh này được coi như “người dẫn đường” của cả lá số.', 'This planet is seen as the “guide” of the whole chart.')}</p>
+      <p className="hint">{t('Mỗi cung hoàng đạo có một hành tinh cai quản, gọi là chủ tinh. Chủ tinh của một nhà nằm ở đâu thì chuyện của nhà ấy thường gắn với nơi đó.', 'Every sign is looked after by one planet, its ruler. Where the ruler of a house stands is where the matters of that house tend to play out.')}
+        {ex && <> {t(`Ví dụ nhà ${ex.house} (${area(ex.house)}) có chủ tinh ở nhà ${ex.traditionalIn}: hai mảng ${area(ex.house)} và ${area(ex.traditionalIn!)} dễ liên quan tới nhau.`, `For example, the ruler of your house ${ex.house} (${area(ex.house)}) is in house ${ex.traditionalIn}: this area is often linked with ${area(ex.traditionalIn!)}.`)}</>} {t('“Hiện đại” là cách gán ba hành tinh tìm ra sau này: Thiên Vương, Hải Vương, Diêm Vương.', '“Modern” is the newer list that uses the three planets found later: Uranus, Neptune and Pluto.')}</p>
       <table className="data">
-        <thead><tr><th className="num">{t('Nhà', 'House')}</th><th>{t('Cung trên đỉnh nhà', 'Sign on the cusp')}</th><th>{t('Chủ tinh', 'Ruler')}</th><th className="num">{t('Nằm ở nhà', 'In house')}</th></tr></thead>
-        <tbody>{hr.map((h) => <tr key={h.house}><td className="num">{h.house}</td><td>{signName(h.sign)}</td><td>{ruler(h)}</td><td className="num">{h.traditionalIn ?? '—'}</td></tr>)}</tbody>
+        <thead><tr><th>{t('Nhà', 'House')}</th><th>{t('Cung trên đỉnh nhà', 'Sign on the cusp')}</th><th>{t('Chủ tinh', 'Ruler')}</th><th className="num">{t('Nằm ở nhà', 'In house')}</th></tr></thead>
+        <tbody>{hr.map((h) => <tr key={h.house}><td><b>{h.house}</b> <span className="cell-note">{area(h.house)}</span></td><td>{signName(h.sign)}</td><td>{ruler(h)}</td><td className="num">{h.traditionalIn ?? '—'}</td></tr>)}</tbody>
       </table>
     </>
   );

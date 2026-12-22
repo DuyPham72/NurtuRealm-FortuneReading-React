@@ -266,6 +266,11 @@ test('Ma Trận: one zone at a time; a zone on the chart lights up and its readi
   await expect(page.getByRole('heading', { name: 'Đường tình duyên', level: 2 })).toBeInViewport();
   await page.locator('.mx-zone').filter({ hasText: 'Đường tình duyên' }).click(); // tap again: stays chosen
   await expect(page.getByRole('heading', { name: 'Đường tình duyên', level: 2 })).toBeVisible();
+  // the chakra table: a row opens to say what the chakra stands for and names its three energies
+  await page.getByRole('button', { name: /Trái tim/ }).click();
+  await expect(page.locator('.chakra-about')).toHaveCount(1);
+  await expect(page.locator('.chakra-about')).toContainText('Yêu thương');
+  await expect(page.locator('.chakra-about dt')).toHaveText([/^Thể chất \d+ · \p{L}/u, /^Năng lượng \d+ · \p{L}/u, /^Cảm xúc \d+ · \p{L}/u]);
   expect(problems).toEqual([]);
 });
 

@@ -126,7 +126,7 @@ const ENGINE_EN: [RegExp, (...m: string[]) => string][] = [
   [/^Vượng\/nhược: .+ chi tháng nhân ([\d,.]+); ≥ 0,5 là vượng\. .+$/, (_, f) => `Strong or gentle: the share of the same element plus the element that feeds the day master, with the month branch counted ×${f.replace(',', '.')}; 0.5 or more is strong. Schools score this differently.`],
   [/^Khởi vận: .+$/, () => 'Start of the 10-year periods: the minutes to the next solar term (forward) or from the last one (backward); 3 days = 1 year.'],
   [/^Không rõ giờ sinh: chỉ có 3 trụ\.$/, () => 'Birth time unknown: only 3 pillars.'],
-  [/^Âm lịch Việt Nam \((.+)\); năm (\S+ \S+), tháng (\d+)( nhuận)?, ngày (\d+), giờ (\S+)\.$/, (_, c, y, mo, l, d, h) => `Lunar date (${words(c!)}): year ${ganzhi(y!)}, month ${mo}${l ? ' (leap)' : ''}, day ${d}, hour of the ${branchName(h!)}.`],
+  [/^(Âm lịch .+); năm (\S+ \S+), tháng (\d+)( nhuận)?, ngày (\d+), giờ (\S+)\.$/, (_, c, y, mo, l, d, h) => `${words(c!)}: year ${ganzhi(y!)}, month ${mo}${l ? ' (leap)' : ''}, day ${d}, hour of the ${branchName(h!)}.`],
   [/^Quy tắc an sao: .+$/, () => 'Star placement: the Vietnamese school, ported from lasotuvi (MIT) after master Thiên Lương; star brightness from the same source.'],
   [/^Khôi Việt: theo câu (.+)\.$/, (_, v) => `Senior and Surprise Helper stars: by the verse ${v}.`],
   [/^Khôi Việt: theo bảng của lasotuvi \(Thiên Lương\)\.$/, () => 'Senior and Surprise Helper stars: by the lasotuvi table (Thiên Lương).'],
@@ -150,9 +150,9 @@ const ENGINE_EN: [RegExp, (...m: string[]) => string][] = [
 ];
 /** A time-zone label or calendar name from the engine. */
 export const zoneName = (vi: string) => t(vi, words(vi));
-const SUM_EN: Record<string, string> = { 'cá nhân': 'personal', 'xã hội': 'social', ngày: 'day', tháng: 'month', năm: 'year', trời: 'sky', đất: 'earth', nữ: 'female', nam: 'male' };
+const SUM_EN: Record<string, string> = { 'cá nhân': 'personal', 'xã hội': 'social', ngày: 'day', tháng: 'month', năm: 'year', trời: 'sky', đất: 'earth', nữ: 'female', nam: 'male', 'chữ cái đầu': 'initials', đỉnh: 'pinnacle' };
 /** A Destiny Matrix sum ("ngày 21 = 21", "trời(9) + đất(3)") with its words in the chosen language. */
-export const sumText = (vi: string) => t(vi, vi.replace(/cá nhân|xã hội|ngày|tháng|năm|trời|đất|nữ|nam/g, (w) => SUM_EN[w]!));
+export const sumText = (vi: string) => t(vi, vi.replace(/chữ cái đầu|đỉnh|cá nhân|xã hội|ngày|tháng|năm|trời|đất|nữ|nam/g, (w) => SUM_EN[w]!));
 /** An engine sentence in the chosen language. */
 export const engineLine = (vi: string) => {
   if (LANG !== 'en') return vi;

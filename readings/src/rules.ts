@@ -147,13 +147,14 @@ export function baziRequests(r: BaziResult): Request[] {
     out.push({ system: 'bazi', key: `bazi.annual.ten_god.${TEN_GOD_SLUG[god]}`, themes: ['now'], context: `Năm ${r.annual.name}: ${god}`, contextEn: `${r.annual.year} (${gzEn(r.annual.name)}): ${GOD_EN[god] ?? god}`, vars: { value: god, year: r.annual.year } });
     // the luck pillar running in the year viewed
     const run = [...r.luck.periods].reverse().find((p) => p.startYear <= r.annual!.year);
-    const ls = run ? STEM_VI.indexOf(run.name.split(' ')[0]!) : -1;
-    if (run && ls >= 0) {
-      const lg = tenGodName(s, ls);
-      out.push({ system: 'bazi', key: `bazi.luck.ten_god.${TEN_GOD_SLUG[lg]}`, themes: ['now'], context: `Đại vận ${run.name} (từ ${Math.floor(run.startAge)} tuổi): ${lg}`, contextEn: `10-year period ${gzEn(run.name)} (from age ${Math.floor(run.startAge)}): ${GOD_EN[lg] ?? lg}`, vars: { value: lg } });
-    }
+    if (run) out.push(baziLuckRequest(r, run));
   }
   return out;
+}
+/** One ten-year period, read by the ten god of its stem. */
+export function baziLuckRequest(r: BaziResult, run: BaziResult['luck']['periods'][number]): Request {
+  const lg = tenGodName(r.pillars.day.stem, STEM_VI.indexOf(run.name.split(' ')[0]!));
+  return { system: 'bazi', key: `bazi.luck.ten_god.${TEN_GOD_SLUG[lg]}`, themes: ['now'], context: `Đại vận ${run.name} (từ ${Math.floor(run.startAge)} tuổi): ${lg}`, contextEn: `10-year period ${gzEn(run.name)} (from age ${Math.floor(run.startAge)}): ${GOD_EN[lg] ?? lg}`, vars: { value: lg } };
 }
 
 /** The ten god of the year, month and hour pillars' stems, read with the pillar chosen in the Bát Tự tab. */
