@@ -17,7 +17,7 @@ import { Readings, HowBox, Fold, Meanings } from './Readings';
 import { Picto } from './Pictos';
 import { GUIDES } from '../services/guides';
 import { CHAKRA_ABOUT, CHAKRA_COLS, CHAKRA_ORIGIN, ELEMENT_ABOUT, HOUSES, MATRIX_POINT_ABOUT } from '../services/explain';
-import { MATRIX_ZONES, KARMIC_LESSONS, KARMIC_TAILS, KARMIC_LESSONS_EN, KARMIC_TAILS_EN, ZONE_EN, karmicLessonsFor, karmicTailOf } from '@laso/readings/rules';
+import { MATRIX_ZONES, KARMIC_LESSONS, KARMIC_TAILS, KARMIC_LESSONS_EN, KARMIC_TAILS_EN, ZONE_EN, karmicLessonsFor, karmicTailOf, matrixStage } from '@laso/readings/rules';
 // Matrix zone and karmic texts in the chosen language (the English sets mirror the Vietnamese ones key for key, lesson for lesson).
 const zoneText = (z: { id: string; title: string; about: string }) => (LANG === 'en' && ZONE_EN[z.id]) || z;
 const tailText = (kt: ReturnType<typeof karmicTailOf>) => kt && LANG === 'en' ? KARMIC_TAILS_EN[Object.keys(KARMIC_TAILS).find((k) => KARMIC_TAILS[k] === kt)!] ?? kt : kt;
@@ -60,7 +60,7 @@ const YEAR_TABS = new Set<TabId>(['tong-hop', 'tuvi', 'numerology', 'matrix', 'b
 /** Head of every result tab: what the system is and (where it matters) the year viewed. */
 function ViewBar({ tab, opts, onOpts, birthYear }: { tab: TabId; opts: ChartOptions; onOpts: (o: ChartOptions) => void; birthYear: number }) {
   const now = new Date().getFullYear();
-  const setYear = (y: number) => onOpts({ ...opts, year: Math.min(Math.max(y, Math.max(1800, birthYear)), Math.min(2300, birthYear + 120)) });
+  const setYear = (y: number) => onOpts({ ...opts, year: Math.min(Math.max(y, Math.max(1800, birthYear)), Math.min(2300, Math.max(now, birthYear + 120))) });
   return (
     <div className="viewbar">
       <p className="sys-about"><b>{tab === 'tong-hop' ? tr('Tổng hợp', 'Overview') : SYSTEM_META[tab].label}:</b> {SYSTEM_ABOUT[tab]}</p>
@@ -195,7 +195,7 @@ function Synthesis({ result }: { result: ComputeResult }) {
       <div className="chart-col">
         <section className="card" aria-labelledby="drum-h">
         <h3 className="card-title" id="drum-h">{tr('Mặt trống', 'The drum')} <span className="card-sub">{tr('năm hệ thống × chín chủ đề', 'five systems × nine themes')}</span></h3>
-        <DrumFace themes={result.synthesis} selected={sel} onSelect={choose} centre={`${l.day}/${l.month}${l.leap ? 'N' : ''}`} centreSub={`${tr('âm lịch', 'lunar')} ${l.year}`} showLabels={false} />
+        <DrumFace themes={result.synthesis} selected={sel} onSelect={choose} centre={`${l.day}/${l.month}${l.leap ? 'N' : ''}`} centreSub={`${tr('âm lịch', 'lunar')} ${l.year}`} />
         <p className="chart-cap">{tr('Bấm vào một chủ đề để xem chi tiết', 'Press a theme for details')}</p>
         <div className="legend drum-key"><span><i className="key-cell" style={{ opacity: 0.22 }} /><i className="key-cell" style={{ opacity: 0.58 }} /><i className="key-cell" style={{ opacity: 0.92 }} />{tr('càng đậm, càng nhiều hệ thống nói giống nhau', 'darker: more systems agree')}</span></div>
         <Fold title={tr('Cách đọc mặt trống', 'How to read the drum')}>
@@ -667,12 +667,12 @@ function NumerologyTab({ result, onEdit, opts, onOpts }: { result: ComputeResult
       <section className="panel">
         <header className="panel-head">
           <h2>{label[sel]} {num.display}</h2>
-          <p className="lead">{num.steps}</p>
+          <p className="lead">{sumText(num.steps)}</p>
         </header>
         <Readings items={items.length ? items : result.readings.filter((r) => r.context.startsWith(label[sel]!))} />
         <h3 className="section-title">{tr('Đỉnh cao và thử thách', 'Pinnacles and challenges')}</h3>
         <section className="card">
-        <p className="card-lead">{tr(`Bốn giai đoạn của đời người. Hàng tô đậm là bạn hiện nay (${n.age} tuổi).`, `The four stages of life. The marked row is you now (age ${n.age}).`)}</p>
+        <p className="card-lead">{tr(`Bốn giai đoạn của đời người. Hàng tô đậm là bạn trong năm ${opts.year} (${n.age} tuổi).`, `The four stages of life. The marked row is you in ${opts.year} (age ${n.age}).`)}</p>
         <table className="data pin-table">
           <thead><tr><th>{tr('Giai đoạn', 'Stage')}</th><th className="num">{tr('Đỉnh cao', 'Pinnacle')}</th><th className="num">{tr('Thử thách', 'Challenge')}</th></tr></thead>
           <tbody>{n.pinnacles.map((p, i) => {
@@ -773,9 +773,9 @@ function PointTable({ rows, energy, note }: { rows: [string, string, number[], s
 const P = MATRIX_POINT_ABOUT;
 function MatrixTab({ result, year }: { result: ComputeResult; year: number }) {
   const m = result.matrix, energy = result.plain.energy;
-  // the stage of the age cycle the person is in during the year shown (same rule as matrixYearRequests)
-  const nowAge = m.ageCycle.reduce((a, c) => (c.age <= year - result.moment.civil.y + 0.5 && c.age > a ? c.age : a), -1);
-  const nowEnergy = m.ageCycle.find((a) => a.age === nowAge)?.value ?? 0;
+  // the stage of the age cycle the person is in during the year shown
+  const stage = matrixStage(m, year, result.moment.civil.y);
+  const nowAge = stage?.age ?? -1, nowEnergy = stage?.value ?? 0;
   const [ages, setAges] = useState(true);
   // One zone or line is always chosen (Chân dung first): it lights up on the chart and only its readings show.
   const [zone, setZone] = useState<string>(MATRIX_ZONES[0]!.id);
@@ -867,7 +867,8 @@ function MatrixTab({ result, year }: { result: ComputeResult; year: number }) {
           </section>
         ))}
         <h3 className="section-title">{tr('Năm đang xem', 'The year shown')}</h3>
-        <Readings items={result.readings.filter((r) => r.system === 'matrix' && r.requestedKey.endsWith('.year'))} />
+        {stage ? <Readings items={result.readings.filter((r) => r.system === 'matrix' && r.requestedKey.endsWith('.year'))} />
+          : <p className="hint">{tr('Chu kỳ của phương pháp này dừng ở 79 tuổi, nên không có luận giải cho năm đang xem.', 'This method’s age cycle stops at 79, so it has no reading for the year shown.')}</p>}
         {phone && chakraCard}
         <DetailTables what={tr('các điểm, đường tình cảm và tài chính, chu kỳ tuổi', 'points, love and money lines, age cycle')}>
         <section className="card"><h3 className="card-title">{tr('Các điểm trên ma trận', 'Points of the matrix')}</h3>

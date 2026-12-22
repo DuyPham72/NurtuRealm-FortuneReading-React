@@ -15,9 +15,9 @@
   "detail": "The star Joy is one of the 14 main stars, the most important stars in a Purple Star chart. It is seen as a star of blessings and joy. You are usually hopeful and friendly. Try this: take more action toward your own goals. Its meaning gets clearer when you read it with its palace and the stars around it."
  },
  "tuvi.star.vu_khuc": {
-  "title": "The Wealth Star star in the {palace} palace",
+  "title": "The Wealth Star in the {palace} palace",
   "summary": "You are decisive and practical, and good with money.",
-  "detail": "The star Wealth Star is one of the 14 main stars, the most important stars in a Purple Star chart. It is seen as the star of money. You are usually firm and good at business. Try this: show your feelings more to the people close to you. Its meaning gets clearer when you read it with its palace and the stars around it."
+  "detail": "The Wealth Star is one of the 14 main stars, the most important stars in a Purple Star chart. It is seen as the star of money. You are usually firm and good at business. Try this: show your feelings more to the people close to you. Its meaning gets clearer when you read it with its palace and the stars around it."
  },
  "tuvi.star.thai_duong": {
   "title": "The Sun star in the {palace} palace",
@@ -77,7 +77,7 @@
  "tuvi.palace.menh.empty": {
   "title": "No main star in the Self palace",
   "summary": "You are flexible and adapt easily; the people and places around you shape you a lot.",
-  "detail": "The Self palace is about who you are. This palace has no main star (it is called “empty”). Then Purple Star readers usually borrow the main stars of the opposite palace, here the Travel, which is about how you go out into the world palace. So you usually change with your situation and learn quickly from the people around you."
+  "detail": "The Self palace is about who you are. This palace has no main star (it is called “empty”). Then Purple Star readers usually borrow the main stars of the opposite palace, here the Travel palace, which is about how you go out into the world. So you usually change with your situation and learn quickly from the people around you."
  },
  "tuvi.palace.quan_loc.empty": {
   "title": "No main star in the Career palace",
@@ -166,12 +166,12 @@
  },
  "tuvi.annual.tieu_han.menh": {
   "title": "{year}: the Self palace",
-  "summary": "In {year}, yourself gets more attention.",
+  "summary": "In {year}, you get more attention.",
   "detail": "Each year, the Purple Star chart points to one palace that gets the most attention, called the “yearly palace”. In {year} it is the Self palace, which is about yourself. It is a good time to take care of yourself and look again at your goals."
  },
  "tuvi.annual.tieu_han.phu_mau": {
   "title": "{year}: the Parents palace",
-  "summary": "In {year}, parents and the people above you gets more attention.",
+  "summary": "In {year}, parents and the people above you get more attention.",
   "detail": "Each year, the Purple Star chart points to one palace that gets the most attention, called the “yearly palace”. In {year} it is the Parents palace, which is about parents and the people above you. It is a good time to pay more attention to your parents, teachers and the people who guide you."
  },
  "tuvi.annual.tieu_han.phuc_duc": {
@@ -191,12 +191,12 @@
  },
  "tuvi.annual.tieu_han.no_boc": {
   "title": "{year}: the Friends palace",
-  "summary": "In {year}, friends and colleagues gets more attention.",
+  "summary": "In {year}, friends and colleagues get more attention.",
   "detail": "Each year, the Purple Star chart points to one palace that gets the most attention, called the “yearly palace”. In {year} it is the Friends palace, which is about friends and colleagues. It is a good time to build your friendships and your ties with people you work with."
  },
  "tuvi.annual.tieu_han.thien_di": {
   "title": "{year}: the Travel palace",
-  "summary": "In {year}, travel and the outside world gets more attention.",
+  "summary": "In {year}, travel and the outside world get more attention.",
   "detail": "Each year, the Purple Star chart points to one palace that gets the most attention, called the “yearly palace”. In {year} it is the Travel palace, which is about travel and the outside world. It is a good time to meet more people, travel and try new places."
  },
  "tuvi.annual.tieu_han.tai_bach": {
@@ -206,17 +206,17 @@
  },
  "tuvi.annual.tieu_han.tu_tuc": {
   "title": "{year}: the Children palace",
-  "summary": "In {year}, children and creative work gets more attention.",
+  "summary": "In {year}, children and creative work get more attention.",
   "detail": "Each year, the Purple Star chart points to one palace that gets the most attention, called the “yearly palace”. In {year} it is the Children palace, which is about children and creative work. It is a good time to spend time with children, students or a creative project."
  },
  "tuvi.annual.tieu_han.phu_the": {
   "title": "{year}: the Spouse palace",
-  "summary": "In {year}, love and marriage gets more attention.",
+  "summary": "In {year}, love and marriage get more attention.",
   "detail": "Each year, the Purple Star chart points to one palace that gets the most attention, called the “yearly palace”. In {year} it is the Spouse palace, which is about love and marriage. It is a good time to pay more attention to the person you love and your love life."
  },
  "tuvi.annual.tieu_han.huynh_de": {
   "title": "{year}: the Siblings palace",
-  "summary": "In {year}, brothers, sisters and close friends gets more attention.",
+  "summary": "In {year}, brothers, sisters and close friends get more attention.",
   "detail": "Each year, the Purple Star chart points to one palace that gets the most attention, called the “yearly palace”. In {year} it is the Siblings palace, which is about brothers, sisters and close friends. It is a good time to get closer to your brothers, sisters and close friends."
  },
  "tuvi.annual.tieu_han.tat_ach": {

@@ -1,4 +1,4 @@
-// Offline place search. Data: GeoNames (CC-BY 4.0), built by scripts/build-places.mjs. Lazy-loaded.
+// Offline place search. Data: GeoNames (CC-BY 4.0), built by tools/data/build-places.mjs. Lazy-loaded.
 export interface Place { name: string; label: string; lat: number; lon: number; country: 'VN' | 'other'; zone?: string }
 type Row = [name: string, keys: string, lat: number, lon: number, label: string, zone: string];
 

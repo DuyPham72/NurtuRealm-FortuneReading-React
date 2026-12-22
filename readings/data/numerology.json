@@ -11,7 +11,7 @@
    "key": "numerology.personal_year.1",
    "title": "Năm cá nhân 1: Năm khởi đầu",
    "summary": "Thời điểm hợp để bắt đầu dự định mới và chủ động hơn.",
-   "detail": "Năm cá nhân là số của riêng bạn trong năm nay, tính từ ngày sinh, tháng sinh và năm hiện tại. Các số chạy từ 1 đến 9 rồi lặp lại. Đây là lúc tốt để bắt đầu việc mới và chủ động hơn.",
+   "detail": "Năm cá nhân là số của riêng bạn trong năm {year}, tính từ ngày sinh, tháng sinh và chính năm đó. Các số chạy từ 1 đến 9 rồi lặp lại. Đây là lúc tốt để bắt đầu việc mới và chủ động hơn.",
    "tone": "neutral",
    "labels": [
     "newStart",
@@ -28,7 +28,7 @@
    "key": "numerology.personal_year.2",
    "title": "Năm cá nhân 2: Năm kết nối",
    "summary": "Nhịp chậm hơn, hợp để vun đắp quan hệ và hợp tác.",
-   "detail": "Năm cá nhân là số của riêng bạn trong năm nay, tính từ ngày sinh, tháng sinh và năm hiện tại. Các số chạy từ 1 đến 9 rồi lặp lại. Đây là lúc tốt để chậm lại, vun đắp quan hệ và làm việc cùng người khác.",
+   "detail": "Năm cá nhân là số của riêng bạn trong năm {year}, tính từ ngày sinh, tháng sinh và chính năm đó. Các số chạy từ 1 đến 9 rồi lặp lại. Đây là lúc tốt để chậm lại, vun đắp quan hệ và làm việc cùng người khác.",
    "tone": "neutral",
    "labels": [
     "connect",
@@ -45,7 +45,7 @@
    "key": "numerology.personal_year.3",
    "title": "Năm cá nhân 3: Năm biểu đạt",
    "summary": "Hợp để sáng tạo, giao lưu và thể hiện bản thân.",
-   "detail": "Năm cá nhân là số của riêng bạn trong năm nay, tính từ ngày sinh, tháng sinh và năm hiện tại. Các số chạy từ 1 đến 9 rồi lặp lại. Đây là lúc tốt để sáng tạo, gặp gỡ và thể hiện bản thân.",
+   "detail": "Năm cá nhân là số của riêng bạn trong năm {year}, tính từ ngày sinh, tháng sinh và chính năm đó. Các số chạy từ 1 đến 9 rồi lặp lại. Đây là lúc tốt để sáng tạo, gặp gỡ và thể hiện bản thân.",
    "tone": "neutral",
    "labels": [
     "expressive",
@@ -62,7 +62,7 @@
    "key": "numerology.personal_year.4",
    "title": "Năm cá nhân 4: Năm xây nền",
    "summary": "Hợp để sắp xếp, làm việc có kế hoạch và củng cố.",
-   "detail": "Năm cá nhân là số của riêng bạn trong năm nay, tính từ ngày sinh, tháng sinh và năm hiện tại. Các số chạy từ 1 đến 9 rồi lặp lại. Đây là lúc tốt để sắp xếp, làm việc có kế hoạch và xây nền vững.",
+   "detail": "Năm cá nhân là số của riêng bạn trong năm {year}, tính từ ngày sinh, tháng sinh và chính năm đó. Các số chạy từ 1 đến 9 rồi lặp lại. Đây là lúc tốt để sắp xếp, làm việc có kế hoạch và xây nền vững.",
    "tone": "neutral",
    "labels": [
     "consolidate",
@@ -79,7 +79,7 @@
    "key": "numerology.personal_year.5",
    "title": "Năm cá nhân 5: Năm thay đổi",
    "summary": "Nhiều chuyển động và cơ hội mới; giữ sự linh hoạt.",
-   "detail": "Năm cá nhân là số của riêng bạn trong năm nay, tính từ ngày sinh, tháng sinh và năm hiện tại. Các số chạy từ 1 đến 9 rồi lặp lại. Năm có nhiều thay đổi và cơ hội mới; hãy giữ sự linh hoạt.",
+   "detail": "Năm cá nhân là số của riêng bạn trong năm {year}, tính từ ngày sinh, tháng sinh và chính năm đó. Các số chạy từ 1 đến 9 rồi lặp lại. Năm có nhiều thay đổi và cơ hội mới; hãy giữ sự linh hoạt.",
    "tone": "neutral",
    "labels": [
     "change",
@@ -96,7 +96,7 @@
    "key": "numerology.personal_year.6",
    "title": "Năm cá nhân 6: Năm trách nhiệm",
    "summary": "Gia đình và cam kết được chú ý nhiều hơn.",
-   "detail": "Năm cá nhân là số của riêng bạn trong năm nay, tính từ ngày sinh, tháng sinh và năm hiện tại. Các số chạy từ 1 đến 9 rồi lặp lại. Gia đình và trách nhiệm sẽ cần bạn quan tâm nhiều hơn.",
+   "detail": "Năm cá nhân là số của riêng bạn trong năm {year}, tính từ ngày sinh, tháng sinh và chính năm đó. Các số chạy từ 1 đến 9 rồi lặp lại. Gia đình và trách nhiệm sẽ cần bạn quan tâm nhiều hơn.",
    "tone": "neutral",
    "labels": [
     "responsible",
@@ -113,7 +113,7 @@
    "key": "numerology.personal_year.7",
    "title": "Năm cá nhân 7: Năm chiêm nghiệm",
    "summary": "Hợp để học hỏi, nghỉ ngơi và nhìn lại bản thân.",
-   "detail": "Năm cá nhân là số của riêng bạn trong năm nay, tính từ ngày sinh, tháng sinh và năm hiện tại. Các số chạy từ 1 đến 9 rồi lặp lại. Đây là lúc tốt để học hỏi, nghỉ ngơi và nhìn lại bản thân.",
+   "detail": "Năm cá nhân là số của riêng bạn trong năm {year}, tính từ ngày sinh, tháng sinh và chính năm đó. Các số chạy từ 1 đến 9 rồi lặp lại. Đây là lúc tốt để học hỏi, nghỉ ngơi và nhìn lại bản thân.",
    "tone": "neutral",
    "labels": [
     "reflect",
@@ -130,7 +130,7 @@
    "key": "numerology.personal_year.8",
    "title": "Năm cá nhân 8: Năm gặt hái",
    "summary": "Hợp để tập trung vào mục tiêu và thành quả cụ thể.",
-   "detail": "Năm cá nhân là số của riêng bạn trong năm nay, tính từ ngày sinh, tháng sinh và năm hiện tại. Các số chạy từ 1 đến 9 rồi lặp lại. Đây là lúc tốt để tập trung vào mục tiêu và kết quả cụ thể.",
+   "detail": "Năm cá nhân là số của riêng bạn trong năm {year}, tính từ ngày sinh, tháng sinh và chính năm đó. Các số chạy từ 1 đến 9 rồi lặp lại. Đây là lúc tốt để tập trung vào mục tiêu và kết quả cụ thể.",
    "tone": "neutral",
    "labels": [
     "harvest",
@@ -147,7 +147,7 @@
    "key": "numerology.personal_year.9",
    "title": "Năm cá nhân 9: Năm khép lại",
    "summary": "Hợp để hoàn tất, buông bỏ điều không còn phù hợp và chuẩn bị chu kỳ mới.",
-   "detail": "Năm cá nhân là số của riêng bạn trong năm nay, tính từ ngày sinh, tháng sinh và năm hiện tại. Các số chạy từ 1 đến 9 rồi lặp lại. Đây là lúc tốt để hoàn tất việc dang dở và buông những gì không còn hợp, chuẩn bị cho vòng mới.",
+   "detail": "Năm cá nhân là số của riêng bạn trong năm {year}, tính từ ngày sinh, tháng sinh và chính năm đó. Các số chạy từ 1 đến 9 rồi lặp lại. Đây là lúc tốt để hoàn tất việc dang dở và buông những gì không còn hợp, chuẩn bị cho vòng mới.",
    "tone": "neutral",
    "labels": [
     "reflect",
@@ -368,7 +368,7 @@
    "key": "numerology.arrow.empty.1-2-3",
    "title": "Mũi tên trống 1-2-3: kế hoạch",
    "summary": "Gợi ý luyện thói quen ghi chép và chia việc thành từng bước.",
-   "detail": "Khi cả ba ô 1, 2, 3 đều trống, điều này thường cho thấy lời nhắc dành thời gian lên kế hoạch thay vì làm theo cảm hứng. (Với người sinh từ năm 1800 đến 2300, năm sinh luôn có số 1 hoặc 2 nên mũi tên này gần như không xuất hiện.)",
+   "detail": "Khi cả ba ô 1, 2, 3 đều trống, điều này thường cho thấy lời nhắc dành thời gian lên kế hoạch thay vì làm theo cảm hứng. (Mũi tên này thường chỉ gặp trên biểu đồ tên.)",
    "tone": "neutral",
    "labels": [
     "learning",

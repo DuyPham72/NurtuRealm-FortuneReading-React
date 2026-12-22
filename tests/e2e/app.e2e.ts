@@ -119,7 +119,7 @@ test('Bảng chi tiết: one view, technical tables folded, the choice remembere
   await page.getByText('Bảng chi tiết', { exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Bảng góc chiếu' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Chủ tinh các nhà' })).toBeVisible();
-  await page.getByText('Tuỳ chọn cho người đã biết').click();
+  await page.getByText('Tuỳ chọn cho người đã biết', { exact: true }).click();
   await page.getByRole('checkbox', { name: /Ký hiệu và độ/ }).check();
   await expect(page.locator('.wheel-label').filter({ hasText: '☉' })).toHaveCount(1);
   await page.reload();
@@ -149,6 +149,42 @@ test('Tử Vi without a birth time: another hour keeps the palace being read', a
   await expect(head).toContainText('Quan lộc');
 });
 
+test('Tử Vi: the hour picked is the hour drawn, also with true solar time on', async ({ page }) => {
+  // Saigon 1970 ran on UTC+8, about 67 minutes ahead of the sun: shifting the pick would land one branch early
+  await open(page, '/?tab=tuvi', { ...SAMPLE, date: { kind: 'solar', y: 1970, m: 2, d: 15 }, time: null, place: { name: 'Sài Gòn', lat: 10.82, lon: 106.63, country: 'VN' }, options: { trueSolarTime: true } });
+  const hour = page.getByRole('group', { name: 'Chọn giờ sinh cho Tử Vi' });
+  await hour.getByRole('button', { name: /^Dần/ }).click();
+  await expect(page.locator('main')).toContainText('đang xem giờ Dần');
+});
+
+test('the tarot picture request says nothing about the birth date', async ({ browser }) => {
+  const asked: string[][] = [];
+  for (const date of [{ kind: 'solar', y: 1998, m: 3, d: 21 }, { kind: 'solar', y: 1971, m: 11, d: 8 }]) {
+    const context = await browser.newContext({ serviceWorkers: 'block' }), page = await context.newPage(), urls: string[] = [];
+    page.on('request', (r) => { if (/\.webp/.test(r.url())) urls.push(r.url()); });
+    await open(page, 'http://localhost:4173/?tab=matrix', { ...SAMPLE, date });
+    await expect(page.locator('.mk-tarot .reading-mark i').first()).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    asked.push(urls); await context.close();
+  }
+  expect(asked[0]).toHaveLength(1);
+  expect(asked[1]).toEqual(asked[0]);
+});
+
+test('a half-filled form survives a footer page; a language switch on the form does not reopen the old chart', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate((s) => localStorage.setItem('laso:last-input', JSON.stringify(s)), SAMPLE);
+  await page.reload();
+  await page.getByLabel('Ngày', { exact: true }).fill('9');
+  await page.getByRole('link', { name: 'Quyền riêng tư' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Quyền riêng tư' })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByLabel('Ngày', { exact: true })).toHaveValue('9');
+  await page.getByRole('button', { name: 'Chuyển sang tiếng Anh' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('button', { name: 'Draw the chart' })).toBeVisible();
+});
+
 test('a reader who used the old Chuyên sâu view finds the tables open', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('laso:mode', 'expert'));
   await open(page, '/?tab=matrix');
@@ -158,7 +194,7 @@ test('a reader who used the old Chuyên sâu view finds the tables open', async 
 test('Tử Vi lưu niên and the year picker', async ({ page }) => {
   const problems = guard(page);
   await open(page, '/?tab=tuvi');
-  await page.getByText('Tuỳ chọn cho người đã biết').click();
+  await page.getByText('Tuỳ chọn cho người đã biết', { exact: true }).click();
   const year = new Date().getFullYear();
   await expect(page.locator('.tv-luu')).toHaveCount(0);
   await page.getByRole('checkbox', { name: /Hiện lưu niên/ }).check();
@@ -185,7 +221,7 @@ test('Thần số học: chart switch, pinnacles, Đường đời method', asyn
   if (page.viewportSize()!.width <= 640) await page.getByText('Chỉ số', { exact: true }).click(); // phones show the numbers and the charts apart
   await expect(page.locator('.pin-table tr.now')).toHaveCount(1);
   await expect(page.getByRole('heading', { name: /Số Đường đời 33\/6/ })).toBeVisible(); // 2+1+0+3+1+9+9+8 = 33
-  await page.getByText('Tuỳ chọn cho người đã biết').click();
+  await page.getByText('Tuỳ chọn cho người đã biết', { exact: true }).click();
   await page.getByRole('combobox', { name: 'Đường đời' }).selectOption('reduce-parts'); // 3 + 3 + 9 = 15 → 6
   await expect(page.getByRole('combobox', { name: 'Đường đời' })).toBeVisible();
   await expect(page.getByRole('heading', { name: /^Số Đường đời 6$/ })).toBeVisible();
@@ -333,10 +369,10 @@ test('Bát Tự: each pillar has its reading; Ma Trận shows the year viewed', 
   }
   await open(page, '/?tab=matrix');
   await expect(page.getByRole('heading', { name: 'Năm đang xem' })).toBeVisible();
-  await expect(page.locator('.ctx-term', { hasText: /^Năm nay: năng lượng/ })).toHaveCount(1);
+  await expect(page.locator('.ctx-term', { hasText: /^Năm \d{4}: năng lượng/ })).toHaveCount(1);
 });
 
-test('English mode: the switch keeps the chart open; Vietnamese stays the default', async ({ page }) => {
+test('English mode: the switch keeps the chart open; Vietnamese is the default on a Vietnamese device', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Lập lá số' })).toBeVisible(); // Vietnamese by default
   await page.evaluate((s) => localStorage.setItem('laso:last-input', JSON.stringify(s)), SAMPLE);
@@ -348,6 +384,23 @@ test('English mode: the switch keeps the chart open; Vietnamese stays the defaul
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.getByRole('button', { name: 'Switch to Vietnamese' }).click();
   await expect(page.getByRole('tab', { name: 'Tổng hợp' })).toBeVisible();
+});
+
+test('first visit: English outside Vietnam, on text pages too; the button beats the guess and is remembered', async ({ browser }) => {
+  const context = await browser.newContext({ locale: 'en-US', timezoneId: 'America/Chicago', serviceWorkers: 'block' }), page = await context.newPage();
+  await page.goto('http://localhost:4173/');
+  await expect(page.getByRole('button', { name: 'Draw the chart' })).toBeVisible();
+  await page.goto('http://localhost:4173/quyen-rieng-tu');
+  await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
+  await page.getByRole('button', { name: 'Switch to Vietnamese' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Quyền riêng tư' })).toBeVisible();
+  await page.goto('http://localhost:4173/');
+  await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeVisible();
+  await context.close();
+  const home = await browser.newContext({ locale: 'en-US', timezoneId: 'Asia/Ho_Chi_Minh', serviceWorkers: 'block' }), p = await home.newPage();
+  await p.goto('http://localhost:4173/');
+  await expect(p.getByRole('button', { name: 'Lập lá số' })).toBeVisible(); // an English phone in Vietnam
+  await home.close();
 });
 
 /** Fills the form up to the birthplace; `over` changes single fields. */

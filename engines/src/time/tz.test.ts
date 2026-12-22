@@ -53,3 +53,8 @@ describe('true solar time', () => {
     expect(off).toBeCloseTo(423.4 + eot, 0);
   });
 });
+
+it('clock-change warnings write western offsets with a minus', () => {
+  const m = wallToUtc(Date.UTC(2021, 10, 7, 1, 30), { kind: 'iana', zone: 'America/New_York' }).warnings[0]!.message;
+  expect(m).toContain('(UTC−4:00 / −5:00)');
+});

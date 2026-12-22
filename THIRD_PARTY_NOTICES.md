@@ -219,9 +219,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ## Rider–Waite tarot images
 
-The 22 major arcana in `web/public/tarot/` are the Rider–Waite deck drawn by Pamela Colman Smith (published 1909,
+The 22 major arcana in `web/src/tarot.webp` are the Rider–Waite deck drawn by Pamela Colman Smith (published 1909,
 artist died 1951), from the scans on Wikimedia Commons (https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck).
-They are in the public domain; resized and converted to WebP for NurtuRealm.
+They are in the public domain; resized and joined into one WebP file for NurtuRealm.
 
 ## GeoNames
 

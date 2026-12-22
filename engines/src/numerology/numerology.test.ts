@@ -142,3 +142,7 @@ describe('pinnacles, challenges, name chart and name numbers (worked by hand: Ng
     expect(r.bridges).toEqual({ lifeExpression: 3, soulPersonality: 4 });
   });
 });
+
+it('letters without an accent form (Ł, Ø, Æ, đ) count as their plain letters', () => {
+  expect(normalizeName('Łukasz Søren Æbele Đỗ')).toBe('LUKASZ SOREN AEBELE DO');
+});

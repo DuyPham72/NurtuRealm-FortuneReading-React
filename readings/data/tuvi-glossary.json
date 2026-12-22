@@ -169,7 +169,7 @@
   {
    "id": "luu_nien",
    "term": "Lưu niên",
-   "plain": "Cách xem riêng cho từng năm. Bật \"Hiện lưu niên\" để thấy năm nay đại hạn, tiểu hạn rơi vào cung nào, các sao lưu (Lưu Thái Tuế, Lưu Lộc Tồn, Lưu Kình Dương, Lưu Đà La, Lưu Thiên Mã, ghi tắt là L.) và Lưu Tứ Hóa theo can của năm."
+   "plain": "Cách xem riêng cho từng năm. Trong “Tuỳ chọn cho người đã biết”, bật “Hiện lưu niên …” để thấy đại hạn của năm đang xem, tiểu hạn rơi vào cung nào, các sao lưu (Lưu Thái Tuế, Lưu Lộc Tồn, Lưu Kình Dương, Lưu Đà La, Lưu Thiên Mã, ghi tắt là L.) và Lưu Tứ Hóa theo can của năm."
   }
  ],
  "brightness": {

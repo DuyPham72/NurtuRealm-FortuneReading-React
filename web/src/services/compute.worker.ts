@@ -67,7 +67,7 @@ function compute(req: ComputeRequest): ComputeResult {
   let tv: TuviResult | null = null;
   if (moment.timeKnown) tv = tuvi(moment, { ...req.tuviOptions, forYear: req.forYear });
   else if (req.tuviHour !== undefined) {
-    const withHour = normalizeBirth({ ...moment.input, time: { h: 2 * req.tuviHour, mi: 0 } });
+    const withHour = normalizeBirth({ ...moment.input, time: { h: 2 * req.tuviHour, mi: 0 }, options: { ...moment.input.options, trueSolarTime: false } }); // the pick is already a double-hour
     tv = tuvi(withHour, { ...req.tuviOptions, forYear: req.forYear });
   }
   // Birth time unknown: the chart is drawn for noon, so keep only the Western readings that hold from 00:00 to 23:59.

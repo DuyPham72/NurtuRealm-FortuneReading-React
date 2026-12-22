@@ -60,78 +60,78 @@
   "detail": "NurtuRealm counts the characters in your chart. Fewer of them support the character that stands for you (the day master), so it is called “gentle”. This is not a weakness: you usually do best when you work with others and take enough rest. Elements that bring balance: {elements}."
  },
  "bazi.annual.ten_god.ty_kien": {
-  "title": "This year: Friend (people like you)",
+  "title": "{year}: Friend (people like you)",
   "summary": "A good year to stand on your own and to work with friends and colleagues.",
-  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. This year is Friend, meaning “people like you”. You may want to decide more things yourself and meet many people like you. Try this: work together fairly and split the work clearly. This is a suggestion, not a fixed fate."
+  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. The year {year} is Friend, meaning “people like you”. You may want to decide more things yourself and meet many people like you. Try this: work together fairly and split the work clearly. This is a suggestion, not a fixed fate."
  },
  "bazi.annual.ten_god.kiep_tai": {
-  "title": "This year: Rob Wealth (competition)",
+  "title": "{year}: Rob Wealth (competition)",
   "summary": "A year linked to competition; be clear when you work with others, especially about money.",
-  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. This year is Rob Wealth, meaning “people who compete with you”. You may meet many people aiming for the same thing. Try this: agree on things clearly from the start, even with people you know well. This is a suggestion, not a fixed fate."
+  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. The year {year} is Rob Wealth, meaning “people who compete with you”. You may meet many people aiming for the same thing. Try this: agree on things clearly from the start, even with people you know well. This is a suggestion, not a fixed fate."
  },
  "bazi.annual.ten_god.thuc_than": {
-  "title": "This year: Eating God (enjoyment and creativity)",
+  "title": "{year}: Eating God (enjoyment and creativity)",
   "summary": "A good year for creating, relaxing and showing what you can do.",
-  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. This year is Eating God, linked to ease and creativity. It is a good time to learn a new skill or do what you love. Try this: make time for your hobbies and share what you make. This is a suggestion, not a fixed fate."
+  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. The year {year} is Eating God, linked to ease and creativity. It is a good time to learn a new skill or do what you love. Try this: make time for your hobbies and share what you make. This is a suggestion, not a fixed fate."
  },
  "bazi.annual.ten_god.thuong_quan": {
-  "title": "This year: Hurting Officer (new ideas)",
-  "summary": "This year you want to change things and do them your way; be gentle when you give feedback.",
-  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. This year is Hurting Officer, linked to the wish to break the mould and show yourself. It suits personal projects and new ideas. Try this: give feedback gently so you do not clash with bosses or older people. This is a suggestion, not a fixed fate."
+  "title": "{year}: Hurting Officer (new ideas)",
+  "summary": "In {year} you want to change things and do them your way; be gentle when you give feedback.",
+  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. The year {year} is Hurting Officer, linked to the wish to break the mould and show yourself. It suits personal projects and new ideas. Try this: give feedback gently so you do not clash with bosses or older people. This is a suggestion, not a fixed fate."
  },
  "bazi.annual.ten_god.thien_tai": {
-  "title": "This year: Indirect Wealth (surprise chances)",
+  "title": "{year}: Indirect Wealth (surprise chances)",
   "summary": "A year linked to surprise chances and new people.",
-  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. This year is Indirect Wealth, linked to chances that come fast and not as planned. You may meet many new people. Try this: think carefully before you say yes; you do not have to chase every chance. This is a suggestion, not a fixed fate."
+  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. The year {year} is Indirect Wealth, linked to chances that come fast and not as planned. You may meet many new people. Try this: think carefully before you say yes; you do not have to chase every chance. This is a suggestion, not a fixed fate."
  },
  "bazi.annual.ten_god.chinh_tai": {
-  "title": "This year: Direct Wealth (steady results)",
+  "title": "{year}: Direct Wealth (steady results)",
   "summary": "A good year to work steadily and see results from hard work.",
-  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. This year is Direct Wealth, linked to results that come from steady work. Try this: keep good habits, go step by step and write down what you achieve. This is a suggestion, not a fixed fate."
+  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. The year {year} is Direct Wealth, linked to results that come from steady work. Try this: keep good habits, go step by step and write down what you achieve. This is a suggestion, not a fixed fate."
  },
  "bazi.annual.ten_god.that_sat": {
-  "title": "This year: Seven Killings (pressure that pushes you)",
+  "title": "{year}: Seven Killings (pressure that pushes you)",
   "summary": "A year linked to challenge and firm choices; break goals into small parts and rest enough.",
-  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. This year is Seven Killings, linked to challenges and pressure. This pressure can make you stronger. Try this: break goals into small parts, sleep enough and do not take on too much. This is a suggestion, not a fixed fate."
+  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. The year {year} is Seven Killings, linked to challenges and pressure. This pressure can make you stronger. Try this: break goals into small parts, sleep enough and do not take on too much. This is a suggestion, not a fixed fate."
  },
  "bazi.annual.ten_god.chinh_quan": {
-  "title": "This year: Direct Officer (responsibility)",
+  "title": "{year}: Direct Officer (responsibility)",
   "summary": "A year that values responsibility, good order and your role in a group.",
-  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. This year is Direct Officer, linked to rules, responsibility and being recognised. You may get more work or a new role. Try this: keep your promises and follow the right steps. This is a suggestion, not a fixed fate."
+  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. The year {year} is Direct Officer, linked to rules, responsibility and being recognised. You may get more work or a new role. Try this: keep your promises and follow the right steps. This is a suggestion, not a fixed fate."
  },
  "bazi.annual.ten_god.thien_an": {
-  "title": "This year: Indirect Resource (learning something new)",
+  "title": "{year}: Indirect Resource (learning something new)",
   "summary": "A good year to learn new things, think and see things in a new way.",
-  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. This year is Indirect Resource, linked to learning unusual things and finding out for yourself. Try this: read, start a new subject or spend some time alone to think. This is a suggestion, not a fixed fate."
+  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. The year {year} is Indirect Resource, linked to learning unusual things and finding out for yourself. Try this: read, start a new subject or spend some time alone to think. This is a suggestion, not a fixed fate."
  },
  "bazi.annual.ten_god.chinh_an": {
-  "title": "This year: Direct Resource (support)",
+  "title": "{year}: Direct Resource (support)",
   "summary": "A year linked to support; good for studying and settling down.",
-  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. This year is Direct Resource, linked to support from parents, teachers or people with more experience. Try this: ask questions and learn from people who know more. This is a suggestion, not a fixed fate."
+  "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. The year {year} is Direct Resource, linked to support from parents, teachers or people with more experience. Try this: ask questions and learn from people who know more. This is a suggestion, not a fixed fate."
  },
  "bazi.element.lacking.moc": {
   "title": "No Wood in the chart",
-  "summary": "None of the eight characters in your chart is Wood.",
+  "summary": "Apart from your day master, no character in your chart is Wood.",
   "detail": "BaZi sorts everything into five elements: Metal, Wood, Water, Fire and Earth. Wood stands for growth, making plans and learning. When your chart has none of it, you can add it yourself: spend time learning new things and following long-term plans. This is not a flaw."
  },
  "bazi.element.lacking.hoa": {
   "title": "No Fire in the chart",
-  "summary": "None of the eight characters in your chart is Fire.",
+  "summary": "Apart from your day master, no character in your chart is Fire.",
   "detail": "BaZi sorts everything into five elements: Metal, Wood, Water, Fire and Earth. Fire stands for energy, fun and connecting with people. When your chart has none of it, you can add it yourself: find more joy, meet friends and do things that excite you. This is not a flaw."
  },
  "bazi.element.lacking.tho": {
   "title": "No Earth in the chart",
-  "summary": "None of the eight characters in your chart is Earth.",
+  "summary": "Apart from your day master, no character in your chart is Earth.",
   "detail": "BaZi sorts everything into five elements: Metal, Wood, Water, Fire and Earth. Earth stands for stability and being reliable. When your chart has none of it, you can add it yourself: build regular habits and a solid base for yourself. This is not a flaw."
  },
  "bazi.element.lacking.kim": {
   "title": "No Metal in the chart",
-  "summary": "None of the eight characters in your chart is Metal.",
+  "summary": "Apart from your day master, no character in your chart is Metal.",
   "detail": "BaZi sorts everything into five elements: Metal, Wood, Water, Fire and Earth. Metal stands for rules, clear decisions and being tidy. When your chart has none of it, you can add it yourself: practise making clear decisions, keep things tidy and say “no” when you need to. This is not a flaw."
  },
  "bazi.element.lacking.thuy": {
   "title": "No Water in the chart",
-  "summary": "None of the eight characters in your chart is Water.",
+  "summary": "Apart from your day master, no character in your chart is Water.",
   "detail": "BaZi sorts everything into five elements: Metal, Wood, Water, Fire and Earth. Water stands for wisdom, being flexible and listening. When your chart has none of it, you can add it yourself: take quiet time to read, watch and listen. This is not a flaw."
  },
  "bazi._fallback": {

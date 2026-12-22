@@ -1,20 +1,29 @@
-// Two languages, Vietnamese by default. `?lang=en` (or `vi`) in the address wins over the stored choice, so README
+// Two languages. `?lang=en` (or `vi`) in the address wins, then the stored choice, then a guess from the device, so README
 // screenshots can ask for English. Strings sit where they are used: t('tiếng Việt', 'English').
 // Switching reloads the page (every module reads LANG once), and the last input is restored after the reload.
 export type Lang = 'vi' | 'en';
 const hasWindow = typeof location !== 'undefined';
+/** The language for a first visit, read from the device alone (nothing is asked for or sent): Vietnamese when the device
+ *  lists Vietnamese or its clock is set to Vietnam, else English. Search engines and link previews crawl from abroad and
+ *  get Vietnamese, like the prerendered pages and titles. */
+export function guessLang(languages: readonly string[], timeZone: string | undefined, userAgent: string): Lang {
+  const vi = languages.some((l) => /^vi\b/i.test(l)) || /^Asia\/(Ho_Chi_Minh|Saigon)$/.test(timeZone ?? '') || /bot|crawl|spider|slurp|google-|googleother|facebookexternalhit/i.test(userAgent);
+  return vi ? 'vi' : 'en';
+}
 function pick(): Lang {
   if (!hasWindow) return 'vi'; // prerender (Node): the static pages stay Vietnamese
   const q = new URLSearchParams(location.search).get('lang');
   if (q === 'en' || q === 'vi') return q;
-  try { return localStorage.getItem('laso:lang') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; }
+  try { const s = localStorage.getItem('laso:lang'); if (s === 'en' || s === 'vi') return s; } catch { /* storage unavailable: guess */ }
+  return guessLang(navigator.languages ?? [navigator.language], Intl.DateTimeFormat().resolvedOptions().timeZone, navigator.userAgent);
 }
 export const LANG: Lang = pick();
 export const t = (vi: string, en: string) => (LANG === 'en' ? en : vi);
 if (hasWindow) document.documentElement.lang = LANG;
 
-export function setLang(l: Lang) {
-  try { localStorage.setItem('laso:lang', l); sessionStorage.setItem('laso:resume', '1'); } catch { /* storage unavailable: the address keeps the choice */ }
+/** `keepChart`: a chart is open, so reopen it after the reload. */
+export function setLang(l: Lang, keepChart: boolean) {
+  try { localStorage.setItem('laso:lang', l); if (keepChart) sessionStorage.setItem('laso:resume', '1'); } catch { /* storage unavailable: the address keeps the choice */ }
   const u = new URL(location.href);
   u.searchParams.set('lang', l);
   location.replace(u);
@@ -150,9 +159,9 @@ const ENGINE_EN: [RegExp, (...m: string[]) => string][] = [
 ];
 /** A time-zone label or calendar name from the engine. */
 export const zoneName = (vi: string) => t(vi, words(vi));
-const SUM_EN: Record<string, string> = { 'cá nhân': 'personal', 'xã hội': 'social', ngày: 'day', tháng: 'month', năm: 'year', trời: 'sky', đất: 'earth', nữ: 'female', nam: 'male', 'chữ cái đầu': 'initials', đỉnh: 'pinnacle' };
+const SUM_EN: Record<string, string> = { 'cá nhân': 'personal', 'xã hội': 'social', ngày: 'day', tháng: 'month', năm: 'year', trời: 'sky', đất: 'earth', nữ: 'female', nam: 'male', 'chữ cái đầu': 'initials', đỉnh: 'pinnacle', 'thử thách': 'challenge', 'tổng các phần': 'sum of the parts', 'Đường đời': 'life path', 'Sứ mệnh': 'expression' };
 /** A Destiny Matrix sum ("ngày 21 = 21", "trời(9) + đất(3)") with its words in the chosen language. */
-export const sumText = (vi: string) => t(vi, vi.replace(/chữ cái đầu|đỉnh|cá nhân|xã hội|ngày|tháng|năm|trời|đất|nữ|nam/g, (w) => SUM_EN[w]!));
+export const sumText = (vi: string) => t(vi, vi.replace(/chữ cái đầu|đỉnh|thử thách|tổng các phần|Đường đời|Sứ mệnh|cá nhân|xã hội|ngày|tháng|năm|trời|đất|nữ|nam/g, (w) => SUM_EN[w]!));
 /** An engine sentence in the chosen language. */
 export const engineLine = (vi: string) => {
   if (LANG !== 'en') return vi;

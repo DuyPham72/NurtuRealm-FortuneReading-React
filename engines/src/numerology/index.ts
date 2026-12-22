@@ -34,9 +34,11 @@ const result = (sumExpr: string, total: number, keep: boolean, karmic = true): N
   return { value: r.value, master, compound: total, karmicDebt, display, steps: `${sumExpr} = ${r.chain.join(' → ')}` };
 };
 
-/** Vietnamese name → A–Z: strip diacritics (NFD), đ → d, drop everything else. */
+// Latin letters that NFD does not split into a base letter and a mark.
+const PLAIN: Record<string, string> = { đ: 'd', ð: 'd', ł: 'l', ø: 'o', æ: 'ae', œ: 'oe', þ: 'th' };
+/** Name → A–Z: strip diacritics (NFD), map the letters above, drop everything else. */
 export const normalizeName = (s: string) =>
-  s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toUpperCase().replace(/[^A-Z ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[đðłøæœþ]/g, (c) => PLAIN[c]!).toUpperCase().replace(/[^A-Z ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 export const letterValue = (c: string) => ((c.charCodeAt(0) - 65) % 9) + 1;
 
@@ -132,7 +134,7 @@ export function numerology(raw: NumerologyInput): NumerologyResult {
   const bridges = { lifeExpression: Math.abs(lp1 - ex1), soulPersonality: Math.abs(digit(soulUrge.value) - digit(personality.value)) };
 
   return {
-    system: 'pythagorean', normalizedName: name, ...numbers, personalYear,
+    system: 'pythagorean', normalizedName: name, ...numbers, personalYear, forYear: input.forYear,
     ...(personalMonth ? { personalMonth } : {}), karmicDebts, chart, arrows, nameChart, combinedChart, combinedArrows, nameArrows,
     pinnacles, challenges, karmicLessons, hiddenPassion, balance, bridges, age: input.forYear - b.y, options: o,
   };

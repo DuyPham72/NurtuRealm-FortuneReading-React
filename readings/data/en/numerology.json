@@ -2,47 +2,47 @@
  "numerology.personal_year.1": {
   "title": "Personal year 1: A year of beginnings",
   "summary": "A good time to start new plans and take the lead.",
-  "detail": "Your personal year is your own number for this year, from your birth day, birth month and the current year. The numbers run from 1 to 9 and repeat. It is a good time to start something new and take more initiative."
+  "detail": "Your personal year is your own number for {year}, from your birth day, birth month and that year. The numbers run from 1 to 9 and repeat. It is a good time to start something new and take more initiative."
  },
  "numerology.personal_year.2": {
   "title": "Personal year 2: A year of connection",
   "summary": "A slower pace, good for tending relationships and working together.",
-  "detail": "Your personal year is your own number for this year, from your birth day, birth month and the current year. The numbers run from 1 to 9 and repeat. It is a good time to slow down, tend relationships and work with others."
+  "detail": "Your personal year is your own number for {year}, from your birth day, birth month and that year. The numbers run from 1 to 9 and repeat. It is a good time to slow down, tend relationships and work with others."
  },
  "numerology.personal_year.3": {
   "title": "Personal year 3: A year of expression",
   "summary": "Good for creating, socialising and showing yourself.",
-  "detail": "Your personal year is your own number for this year, from your birth day, birth month and the current year. The numbers run from 1 to 9 and repeat. It is a good time to create, meet people and express yourself."
+  "detail": "Your personal year is your own number for {year}, from your birth day, birth month and that year. The numbers run from 1 to 9 and repeat. It is a good time to create, meet people and express yourself."
  },
  "numerology.personal_year.4": {
   "title": "Personal year 4: A year of foundations",
   "summary": "Good for organising, working to a plan and consolidating.",
-  "detail": "Your personal year is your own number for this year, from your birth day, birth month and the current year. The numbers run from 1 to 9 and repeat. It is a good time to organise, work to a plan and build firm ground."
+  "detail": "Your personal year is your own number for {year}, from your birth day, birth month and that year. The numbers run from 1 to 9 and repeat. It is a good time to organise, work to a plan and build firm ground."
  },
  "numerology.personal_year.5": {
   "title": "Personal year 5: A year of change",
   "summary": "Plenty of movement and new chances; stay flexible.",
-  "detail": "Your personal year is your own number for this year, from your birth day, birth month and the current year. The numbers run from 1 to 9 and repeat. The year brings change and new chances; stay flexible."
+  "detail": "Your personal year is your own number for {year}, from your birth day, birth month and that year. The numbers run from 1 to 9 and repeat. The year brings change and new chances; stay flexible."
  },
  "numerology.personal_year.6": {
   "title": "Personal year 6: A year of responsibility",
   "summary": "Family and commitments ask for more attention.",
-  "detail": "Your personal year is your own number for this year, from your birth day, birth month and the current year. The numbers run from 1 to 9 and repeat. Family and responsibilities will need more of your care."
+  "detail": "Your personal year is your own number for {year}, from your birth day, birth month and that year. The numbers run from 1 to 9 and repeat. Family and responsibilities will need more of your care."
  },
  "numerology.personal_year.7": {
   "title": "Personal year 7: A year of reflection",
   "summary": "Good for learning, resting and looking within.",
-  "detail": "Your personal year is your own number for this year, from your birth day, birth month and the current year. The numbers run from 1 to 9 and repeat. It is a good time to learn, rest and look back at yourself."
+  "detail": "Your personal year is your own number for {year}, from your birth day, birth month and that year. The numbers run from 1 to 9 and repeat. It is a good time to learn, rest and look back at yourself."
  },
  "numerology.personal_year.8": {
   "title": "Personal year 8: A year of harvest",
   "summary": "Good for focusing on goals and concrete results.",
-  "detail": "Your personal year is your own number for this year, from your birth day, birth month and the current year. The numbers run from 1 to 9 and repeat. It is a good time to focus on goals and concrete results."
+  "detail": "Your personal year is your own number for {year}, from your birth day, birth month and that year. The numbers run from 1 to 9 and repeat. It is a good time to focus on goals and concrete results."
  },
  "numerology.personal_year.9": {
   "title": "Personal year 9: A year of closing",
   "summary": "Good for finishing, letting go of what no longer fits and preparing a new cycle.",
-  "detail": "Your personal year is your own number for this year, from your birth day, birth month and the current year. The numbers run from 1 to 9 and repeat. It is a good time to finish what is undone and let go of what no longer fits, ready for a new round."
+  "detail": "Your personal year is your own number for {year}, from your birth day, birth month and that year. The numbers run from 1 to 9 and repeat. It is a good time to finish what is undone and let go of what no longer fits, ready for a new round."
  },
  "numerology.karmic_debt.13": {
   "title": "Karmic debt 13: a lesson in perseverance",
@@ -107,7 +107,7 @@
  "numerology.arrow.empty.1-2-3": {
   "title": "Empty arrow 1-2-3: planning",
   "summary": "Suggests the habit of noting things down and splitting work into steps.",
-  "detail": "When cells 1, 2 and 3 are all empty, it is often a reminder to take time to plan instead of following impulse. (For anyone born from 1800 to 2300 the birth year always has a 1 or a 2, so this arrow almost never appears.)"
+  "detail": "When cells 1, 2 and 3 are all empty, it is often a reminder to take time to plan instead of following impulse. (This arrow usually appears only on the name chart.)"
  },
  "numerology.arrow.empty.4-5-6": {
   "title": "Empty arrow 4-5-6: patience",

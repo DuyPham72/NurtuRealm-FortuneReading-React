@@ -118,7 +118,7 @@ export function MatrixStar({ r, showAges, zone = null, onZone }: { r: MatrixResu
   const along = (t: number, off = 0) => ({ x: d1.x + (c1.x - d1.x) * t - off * 0.7071, y: d1.y + (c1.y - d1.y) * t - off * 0.7071 });
   const lines: [number, string][] = [[315, t('dòng nam', 'male line')], [135, ''], [45, t('dòng nữ', 'female line')], [225, '']];
   return (
-    <svg className="chart-svg" viewBox="0 0 720 720" role="img" style={{ maxWidth: 760 }}
+    <svg className="chart-svg" viewBox="0 0 720 720" role={onZone ? 'group' : 'img'} style={{ maxWidth: 760 }}
       aria-label={`${t('Ma Trận Định Mệnh: trung tâm', 'Destiny Matrix: centre')} ${r.E.value}, A ${r.A.value}, B ${r.B.value}, C ${r.C.value}, D ${r.D.value}`}>
       <circle cx={C} cy={C} r={352} fill="var(--surface)" stroke="var(--line)" className="hair" />
       <g opacity={zone ? 0.22 : 1} className="mx-frame">
@@ -205,7 +205,7 @@ export function MatrixStar({ r, showAges, zone = null, onZone }: { r: MatrixResu
         const shape = seg ? seg(at, along, true).map(([u, w], i) => <polygon key={i} points={band(u, w, 30).map(xy).join(' ')} className="mx-hit" />)
           : <circle cx={C} cy={C} r={42} className="mx-hit" />;
         return (
-          <g key={z.id} role="button" tabIndex={0} aria-pressed={on} aria-label={`${(LANG === 'en' && ZONE_EN[z.id]?.title) || z.title}: ${on ? t('bỏ chọn', 'deselect') : t('xem luận giải', 'show the reading')}`} className={`mx-zone${on ? ' on' : ''}`}
+          <g key={z.id} role="button" tabIndex={0} aria-pressed={on} aria-label={`${(LANG === 'en' && ZONE_EN[z.id]?.title) || z.title}: ${t('xem luận giải', 'show the reading')}`} className={`mx-zone${on ? ' on' : ''}`}
             onClick={pick} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }}>
             <title>{`${(LANG === 'en' && ZONE_EN[z.id]?.title) || z.title}: ${t('bấm để xem chi tiết', 'press for details')}`}</title>
             {shape}

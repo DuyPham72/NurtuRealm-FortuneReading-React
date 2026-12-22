@@ -99,7 +99,7 @@
   {
    "id": "do_sang",
    "term": "Star brightness",
-   "plain": "The small word next to a main star says how strong it is in that place: very strong, strong, fair, average or weak. A weak star is not bad; its nature is just harder to show."
+   "plain": "The small word next to a main star says how strong it is in that place: exalted (very strong), strong, favoured (fair), neutral (average) or weak. A weak star is not bad; its nature is just harder to show."
   },
   {
    "id": "ngu_hanh",
@@ -169,7 +169,7 @@
   {
    "id": "luu_nien",
    "term": "Yearly view",
-   "plain": "A way to read one year at a time. Turn on “Show the year” to see this year’s 10-year and yearly palaces, the yearly stars (marked Y.) and the year’s Four Transformations."
+   "plain": "A way to read one year at a time. Under “Options for practitioners”, turn on “Show the annual chart of …” to see that year’s 10-year and yearly palaces, the yearly stars (marked Y.) and the year’s Four Transformations."
   }
  ],
  "brightness": {

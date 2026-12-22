@@ -66,7 +66,11 @@ export function BirthForm({ initial, onSubmit, onClear }: Props) {
     const off = offset.trim() === '' ? undefined : Number(offset.replace(',', '.'));
     if (off !== undefined && (!Number.isFinite(off) || off < -12 || off > 14)) err.offset = t('Độ lệch UTC cần từ −12 đến +14 giờ.', 'The UTC offset must be between −12 and +14 hours.');
     setErrors(err);
-    if (Object.keys(err).length) requestAnimationFrame(() => form.querySelector('.err')?.closest('.field, fieldset')?.querySelector<HTMLElement>('input:not([name="kind"])')?.focus());
+    if (Object.keys(err).length) requestAnimationFrame(() => {
+      const first = form.querySelector('.err');
+      first?.closest('details')?.setAttribute('open', ''); // a folded field cannot take focus
+      first?.closest('.field, fieldset')?.querySelector<HTMLElement>('input:not([name="kind"])')?.focus();
+    });
     if (Object.keys(err).length || !place || !gender) return;
     const [hh, mi] = time.split(':').map(Number) as [number, number];
     onSubmit({

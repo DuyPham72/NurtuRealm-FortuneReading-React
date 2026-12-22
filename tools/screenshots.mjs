@@ -4,7 +4,7 @@ import { chromium } from '@playwright/test';
 const BASE = 'http://localhost:4173';
 const b = await chromium.launch();
 async function fill(p) {
-  await p.goto(BASE + '/');
+  await p.goto(BASE + '/?lang=vi');
   await p.getByLabel('Họ tên khai sinh').fill('Nguyễn Văn An');
   await p.getByLabel('Ngày', { exact: true }).fill('21'); await p.getByLabel('Tháng', { exact: true }).fill('3'); await p.getByLabel('Năm', { exact: true }).fill('1998');
   await p.getByLabel('Giờ sinh', { exact: true }).fill('09:30'); await p.getByText('Nữ', { exact: true }).click();

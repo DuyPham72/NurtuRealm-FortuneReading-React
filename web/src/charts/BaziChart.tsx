@@ -95,7 +95,7 @@ export function LuckBand({ chart, age, plain }: { chart: BaziResult; age: number
     <ol className="luck" aria-label={t('Đại vận', 'Luck pillars')}>
       {shown.map((p, i) => {
         const next = chart.luck.periods[i + 1]?.startAge ?? p.startAge + 10;
-        const now = age >= p.startAge && age < next;
+        const now = age >= Math.floor(p.startAge) && age < Math.floor(next);
         return <li key={i} className={now ? 'now' : ''} aria-current={now ? 'step' : undefined}><b>{ganzhi(p.name)}</b><span>{Math.floor(p.startAge)}–{Math.floor(next) - 1} {t('tuổi', 'yrs')}</span><span className="hint">{p.startYear}</span></li>;
       })}
     </ol>

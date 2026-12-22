@@ -18,10 +18,10 @@ export const ringOf = (s: SystemId) => {
   return { r1: R_OUT - i * RING_W, r0: R_OUT - (i + 1) * RING_W };
 };
 
-interface Props { themes: ThemeSynthesis[]; selected: Theme; onSelect: (t: Theme) => void; centre: string; centreSub: string; showLabels: boolean }
+interface Props { themes: ThemeSynthesis[]; selected: Theme; onSelect: (t: Theme) => void; centre: string; centreSub: string }
 
 /** Tổng hợp as a Đông Sơn drum face: five system rings × nine theme sectors around one sun. */
-export function DrumFace({ themes, selected, onSelect, centre, centreSub, showLabels }: Props) {
+export function DrumFace({ themes, selected, onSelect, centre, centreSub }: Props) {
   const step = 360 / themes.length;
   return (
     <svg className="chart-svg" viewBox="0 0 720 720" role="group" aria-label={tr('Mặt trống: năm hệ thống theo chín chủ đề', 'The drum: five systems across nine themes')}>
@@ -64,7 +64,6 @@ export function DrumFace({ themes, selected, onSelect, centre, centreSub, showLa
       {/* hairline grid: ring borders and sector spokes */}
       {RING_ORDER.map((s) => <circle key={s} cx={C} cy={C} r={ringOf(s).r1} stroke="var(--surface)" className="hair" />)}
       {themes.map((_, i) => { const p0 = polar(C, C, R_IN, i * step), p1 = polar(C, C, 352, i * step); return <line key={i} x1={p0.x} y1={p0.y} x2={p1.x} y2={p1.y} stroke="var(--surface)" strokeWidth={2} />; })}
-      {showLabels && RING_ORDER.map((s) => { const { r0, r1 } = ringOf(s); const p = polar(C, C, (r0 + r1) / 2, 0); return <text key={s} x={p.x + 4} y={p.y} dominantBaseline="middle" fontSize={11} className="svg-text" fill="var(--surface)" fontWeight={600}>{SYSTEM_META[s].label}</text>; })}
       {/* centre: the lunar birth date, plain text in the hole of the rings */}
       <text x={C} y={C - 2} textAnchor="middle" fontWeight={700} className="svg-text drum-centre">{centre}</text>
       <text x={C} y={C + 20} textAnchor="middle" className="svg-text drum-centre-sub" style={{ fill: 'var(--muted)' }}>{centreSub}</text>

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { destinyMatrix } from '@laso/engines/matrix';
-import { MATRIX_ZONES, matrixZoneRequests, MATRIX_POINT_VALUE, karmicLessonsFor, KARMIC_LESSONS, KARMIC_TAILS, karmicTailOf } from './rules.js';
+import { MATRIX_ZONES, matrixZoneRequests, MATRIX_POINT_VALUE, karmicLessonsFor, KARMIC_LESSONS, KARMIC_TAILS, karmicTailOf, matrixYearRequests } from './rules.js';
 import { read } from './index.js';
 
 it('every matrix zone point reads its own energy text, the two lines share the heart point', () => {
@@ -12,10 +12,11 @@ it('every matrix zone point reads its own energy text, the two lines share the h
   expect(MATRIX_POINT_VALUE.d1(r)).toBe(r.love.past.value);
 });
 
-it('karmic tail lessons match the tail written either way', () => {
+it('karmic tail lessons match the tail written from D inwards only', () => {
   expect(karmicLessonsFor([6, 6, 18]).map((x) => x.name)).toEqual(['yêu mà không giữ chặt']);
-  expect(karmicLessonsFor([15, 5, 8]).map((x) => x.lesson)).toEqual(['Gia đình', 'Đối tác (bạn bè, người xung quanh, bạn đời)']);
+  expect(karmicLessonsFor([8, 5, 15]).map((x) => x.lesson)).toEqual(['Gia đình', 'Đối tác (bạn bè, người xung quanh, bạn đời)']);
   expect(karmicLessonsFor([1, 2, 3])).toEqual([]);
+  expect(karmicLessonsFor([18, 9, 9])).toEqual([]); // not 9-9-18, which is another tail
 });
 
 // The 26 karmic tails as international sources list them (D+E first), e.g. thematrixofdestiny.com/karmic-tails.
@@ -37,4 +38,10 @@ it('all 26 karmic tails have their text, and a chart finds its own', () => {
   expect(Object.keys(KARMIC_TAILS).sort()).toEqual([...KNOWN_TAILS].sort());
   expect(karmicTailOf(destinyMatrix({ birth: { y: 1998, m: 3, d: 21 } }).karmicTail.map((x) => x.value) as [number, number, number])!.name).toBe('Yêu mà không giữ chặt');
   expect(karmicTailOf([4, 16, 12])!.name).toBe('Người dẫn đầu');
+});
+
+it('the age cycle ends at 79: later years have no cell and no reading', () => {
+  const r = destinyMatrix({ birth: { y: 1936, m: 4, d: 19 } });
+  expect(matrixYearRequests(r, 2015, 1936)).toHaveLength(1);
+  expect(matrixYearRequests(r, 2016, 1936)).toEqual([]);
 });

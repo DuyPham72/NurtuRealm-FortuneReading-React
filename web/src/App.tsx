@@ -64,20 +64,20 @@ export function App() {
               {input.name && <b>{input.name}</b>}
               <span>{m ? `${m.civil.d}/${m.civil.m}/${m.civil.y}` : `${input.date.d}/${input.date.m}/${input.date.y}${input.date.kind === 'lunar' ? t(' (âm)', ' (lunar)') : ''}`}{input.time ? ` · ${String(input.time.h).padStart(2, '0')}:${String(input.time.mi).padStart(2, '0')}` : t(' · không rõ giờ', ' · time unknown')}</span>
               <span>{m ? `${t('Âm lịch', 'Lunar')} ${m.lunar.day}/${m.lunar.month}${m.lunar.leap ? t(' nhuận', ' leap') : ''}/${m.lunar.year}` : t('Âm lịch …', 'Lunar …')}</span>
-              <span>{input.place.name}{m ? ` · UTC${m.utcOffsetMinutes >= 0 ? '+' : '−'}${Math.abs(m.utcOffsetMinutes) / 60}` : ''}</span>
+              <span>{input.place.name}{m ? ` · UTC${utcText(m.utcOffsetMinutes)}` : ''}</span>
             </div>
           )}
           <div className="top-actions">
             {route === 'app' && !editing && input && <button type="button" className="btn on-shell" onClick={edit}>{t('Sửa thông tin', 'Edit')}</button>}
-            <button type="button" className="btn on-shell lang-btn" onClick={() => setLang(LANG === 'vi' ? 'en' : 'vi')} aria-label={t('Chuyển sang tiếng Anh', 'Switch to Vietnamese')} title={t('English', 'Tiếng Việt')}>{LANG === 'vi' ? 'EN' : 'VI'}</button>
+            <button type="button" className="btn on-shell lang-btn" onClick={() => setLang(LANG === 'vi' ? 'en' : 'vi', !editing)} aria-label={t('Chuyển sang tiếng Anh', 'Switch to Vietnamese')} title={t('English', 'Tiếng Việt')}>{LANG === 'vi' ? 'EN' : 'VI'}</button>
             <ThemeToggle />
           </div>
         </div>
       </header>
       {route !== 'app' && <ContentPage key={route} route={route} />}
-      {route === 'app' && (editing || !input
-        ? <main className="page"><BirthForm key={formKey} initial={input ?? loadLast()} onSubmit={submit} onClear={clear} /></main>
-        : state.status === 'error' ? <main className="page"><div className="form-wrap"><h1>{t('Không lập được lá số', 'The chart could not be drawn')}</h1><p className="callout warn" role="alert">{inputError(state.error)}</p><button className="btn primary" onClick={edit}>{t('Sửa thông tin', 'Edit')}</button></div></main>
+      {/* stays mounted behind a text page, so a half-filled form is still there on the way back */}
+      {(editing || !input) && <main className="page" hidden={route !== 'app'}><BirthForm key={formKey} initial={input ?? loadLast()} onSubmit={submit} onClear={clear} /></main>}
+      {route === 'app' && !editing && input && (state.status === 'error' ? <main className="page"><div className="form-wrap"><h1>{t('Không lập được lá số', 'The chart could not be drawn')}</h1><p className="callout warn" role="alert">{inputError(state.error)}</p><button className="btn primary" onClick={edit}>{t('Sửa thông tin', 'Edit')}</button></div></main>
         : r && Results ? <Results result={r} tab={tab} onTab={setTab} opts={opts} onOpts={setOpts} onEdit={edit} />
         : <ResultsSkeleton tab={tab} />)}
 
@@ -92,6 +92,9 @@ export function App() {
     </>
   );
 }
+
+/** +7, −3:30; old local times are uneven (Paris 1900: +0:09). */
+const utcText = (min: number) => { const a = Math.round(Math.abs(min)); return `${min < 0 ? '−' : '+'}${Math.floor(a / 60)}${a % 60 ? `:${String(a % 60).padStart(2, '0')}` : ''}`; };
 
 function ThemeToggle() {
   const [t, setT] = useState<string>(() => {

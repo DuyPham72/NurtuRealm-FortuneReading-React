@@ -13,7 +13,7 @@ function MethodPageVi() {
     <main className="page">
       <article className="prose">
         <h1>Phương pháp</h1>
-        <p>NurtuRealm tính mọi thứ ngay trên trình duyệt, bằng các quy tắc cố định: cùng một thông tin sinh luôn cho cùng một kết quả. Mỗi tab kết quả có hộp “Cách tính” ghi rõ quy tắc đã dùng cho lá số của bạn.</p>
+        <p>NurtuRealm tính mọi thứ ngay trên trình duyệt, bằng các quy tắc cố định: cùng một thông tin sinh luôn cho cùng một kết quả. Tab của mỗi hệ thống có hộp “Cách tính” ghi rõ quy tắc đã dùng cho lá số của bạn.</p>
 
         <h2>Thời gian và âm lịch</h2>
         <p>Âm lịch theo quy tắc của Hồ Ngọc Đức. Giờ sinh theo múi giờ của Việt Nam ở từng thời kỳ.</p>
@@ -97,6 +97,7 @@ function MethodPageVi() {
           <li>Thuật toán âm lịch: Hồ Ngọc Đức. Thiên văn: astronomy-engine (Don Cross, MIT).</li>
           <li>Kiểm thử: Swiss Ephemeris (chỉ dùng khi phát triển, không phân phối), lunar-javascript (6tail, MIT), iztro (MIT), lasotuvi (doanguyen, MIT); lá số tham khảo từ tuvi.cohoc.net và bandosao.me (ngày sinh giả định).</li>
           <li>Địa danh: GeoNames, CC BY 4.0. Múi giờ: IANA tz database.</li>
+          <li><a href="https://nurturealm.vercel.app/third-party-notices.txt" target="_blank" rel="noopener noreferrer">Toàn văn giấy phép của mã nguồn, phông chữ và hình ảnh được dùng</a>.</li>
         </ul>
       </article>
     </main>

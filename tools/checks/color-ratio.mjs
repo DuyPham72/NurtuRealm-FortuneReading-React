@@ -8,7 +8,7 @@ const b = await chromium.launch();
 const pages = [];
 for (const [vpName, vp, scheme] of [['desk', { width: 1440, height: 900 }, 'light'], ['phone', { width: 390, height: 844 }, 'light'], ['desk-dark', { width: 1440, height: 900 }, 'dark']]) {
   const p = await b.newPage({ viewport: vp, colorScheme: scheme, isMobile: vp.width < 500 });
-  await p.goto('http://localhost:4173/'); await p.evaluate(() => localStorage.clear()); await p.goto('http://localhost:4173/');
+  await p.goto('http://localhost:4173/'); await p.evaluate(() => localStorage.clear()); await p.goto('http://localhost:4173/?lang=vi');
   await p.screenshot({ path: `${T}/r-${vpName}-form.png` }); pages.push(`${vpName}-form`);
   await p.getByLabel('Họ tên khai sinh').fill('Lý Xuân An');
   await p.getByLabel('Ngày', { exact: true }).fill('1'); await p.getByLabel('Tháng', { exact: true }).fill('6'); await p.getByLabel('Năm', { exact: true }).fill('2006');

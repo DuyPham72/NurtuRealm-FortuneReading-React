@@ -8,7 +8,7 @@ export function MethodPageEn() {
     <main className="page">
       <article className="prose">
         <h1>Method</h1>
-        <p>NurtuRealm calculates everything in your browser by fixed rules: the same birth details always give the same result. Each result tab has a “How it is calculated” box naming the rules used for your chart.</p>
+        <p>NurtuRealm calculates everything in your browser by fixed rules: the same birth details always give the same result. Each system’s tab has a “How it is calculated” box naming the rules used for your chart.</p>
 
         <h2>Time and the lunar calendar</h2>
         <p>The lunar calendar follows Hồ Ngọc Đức’s rules. Birth times use the time zone Vietnam had in each period.</p>
@@ -92,6 +92,7 @@ export function MethodPageEn() {
           <li>Lunar calendar algorithm: Hồ Ngọc Đức. Astronomy: astronomy-engine (Don Cross, MIT).</li>
           <li>Testing: Swiss Ephemeris (development only, not distributed), lunar-javascript (6tail, MIT), iztro (MIT), lasotuvi (doanguyen, MIT); reference charts from tuvi.cohoc.net and bandosao.me (made-up birth dates).</li>
           <li>Place names: GeoNames, CC BY 4.0. Time zones: the IANA tz database.</li>
+          <li><a href="https://nurturealm.vercel.app/third-party-notices.txt" target="_blank" rel="noopener noreferrer">Full licence texts of the code, fonts and pictures used</a>.</li>
         </ul>
       </article>
     </main>

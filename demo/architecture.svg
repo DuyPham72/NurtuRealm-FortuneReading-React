@@ -78,7 +78,7 @@
   <!-- storage -->
   <rect class="box" x="52" y="452" width="160" height="72" rx="10"/>
   <text class="t" x="132" y="482" text-anchor="middle">localStorage</text>
-  <text class="s" x="132" y="504" text-anchor="middle">last input only</text>
+  <text class="s" x="132" y="504" text-anchor="middle">last input, display choices</text>
 
   <!-- connectors -->
   <path class="line" d="M212 326 H242" marker-end="url(#a)"/>

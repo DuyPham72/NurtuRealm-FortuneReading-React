@@ -5,7 +5,7 @@
 // The client app replaces this markup on load (no hydration needed: the pages are static prose).
 import { createServer } from 'vite';
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderToString } from 'react-dom/server';
@@ -56,7 +56,10 @@ try {
   await vite.close();
 }
 
-// Code, styles and the Vietnamese and basic Latin fonts; other files (tarot pictures, rare accents) are kept once seen.
+// The licences of the bundled code, fonts and data go with every copy (site and apps).
+copyFileSync(join(dist, '../../THIRD_PARTY_NOTICES.md'), join(dist, 'third-party-notices.txt'));
+
+// Code, styles and the Vietnamese and basic Latin fonts; other files (the tarot picture, rare accents) are kept once seen.
 const assets = readdirSync(join(dist, 'assets')).filter((f) => /\.(js|css)$/.test(f) || /^(han|be-vietnam-pro-(vietnamese|latin)-\d).*\.woff2$/.test(f)).map((f) => `/assets/${f}`);
 const sw = readFileSync(join(dist, 'sw.js'), 'utf8');
 const version = createHash('sha256').update(assets.join() + readFileSync(join(dist, 'index.html'))).digest('hex').slice(0, 10);

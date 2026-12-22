@@ -7,7 +7,7 @@ const issues = [];
 const EN = process.argv.includes('--en');
 const L = EN
   ? { url: '/?lang=en', name: 'Full birth name', d: 'Day', m: 'Month', y: 'Year', t: 'Birth time', place: 'Birthplace', hints: 'Birthplace suggestions', go: /^Draw (the|your) chart$/, tabs: ['Overview', 'Purple Star', 'Natal Chart', 'Numerology', 'Destiny Matrix', 'BaZi'], g: { Nữ: 'Female', Nam: 'Male' }, layers: [/Show the year|annual/i, /glyph|Symbols/i, /Chinese|Han/i] }
-  : { url: '/', name: 'Họ tên khai sinh', d: 'Ngày', m: 'Tháng', y: 'Năm', t: 'Giờ sinh', place: 'Nơi sinh', hints: 'Gợi ý nơi sinh', go: 'Lập lá số', tabs: ['Tổng hợp', 'Tử Vi', 'Bản đồ sao', 'Thần số học', 'Ma Trận Định Mệnh', 'Bát Tự'], g: { Nữ: 'Nữ', Nam: 'Nam' }, layers: [/Hiện lưu niên/, /Ký hiệu và độ/, /Hiện chữ Hán/] };
+  : { url: '/?lang=vi', name: 'Họ tên khai sinh', d: 'Ngày', m: 'Tháng', y: 'Năm', t: 'Giờ sinh', place: 'Nơi sinh', hints: 'Gợi ý nơi sinh', go: 'Lập lá số', tabs: ['Tổng hợp', 'Tử Vi', 'Bản đồ sao', 'Thần số học', 'Ma Trận Định Mệnh', 'Bát Tự'], g: { Nữ: 'Nữ', Nam: 'Nam' }, layers: [/Hiện lưu niên/, /Ký hiệu và độ/, /Hiện chữ Hán/] };
 const TABS = L.tabs;
 const people = [['Lý Xuân An', '1', '6', '2006', '10:00', 'Nữ'], ['Nguyễn Văn An', '21', '3', '1998', '09:30', 'Nam']];
 // Vietnamese words the English mode keeps on purpose: people and places, the system names and sources.
@@ -72,7 +72,7 @@ for (const [vpName, vp] of [['desk', { width: 1440, height: 900 }], ['phone', { 
 for (const scheme of ['light', 'dark']) {
   const p = await b.newPage({ colorScheme: scheme });
   p.on('console', (msg) => { if (msg.type() === 'error') issues.push(`${scheme} content console: ${msg.text()}`); });
-  for (const u of ['/phuong-phap', '/do-tin-cay', '/quyen-rieng-tu']) { const res = await p.goto('http://localhost:4173' + u); if (!res.ok()) issues.push(`${u} ${res.status()}`); }
+  for (const u of ['/phuong-phap', '/do-tin-cay', '/quyen-rieng-tu']) { const res = await p.goto('http://localhost:4173' + u + (EN ? '?lang=en' : '?lang=vi')); if (!res.ok()) issues.push(`${u} ${res.status()}`); }
   await p.close();
 }
 await b.close();

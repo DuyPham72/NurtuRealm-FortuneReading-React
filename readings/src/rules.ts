@@ -61,7 +61,7 @@ export function numerologyRequests(r: NumerologyResult): Request[] {
   // chain falls back to the general text for <n> and the position is shown as context.
   const n = (key: string, label: string, theme: Theme, num: { value: number; display: string }): Request => {
     const v = num.value;
-    return { system: 'numerology', key: key === 'personal_year' ? `numerology.personal_year.${v}` : `numerology.number.${v}.${key}`, themes: [theme], context: `${label} ${num.display}`, contextEn: `${NUM_EN[label] ?? label} ${num.display}`, vars: { value: v, label } };
+    return { system: 'numerology', key: key === 'personal_year' ? `numerology.personal_year.${v}` : `numerology.number.${v}.${key}`, themes: [theme], context: `${label} ${num.display}`, contextEn: `${NUM_EN[label] ?? label} ${num.display}`, vars: { value: v, label, year: r.forYear } };
   };
   const out = [
     n('life_path', 'Số Đường đời', 'core', r.lifePath),
@@ -167,12 +167,16 @@ export function baziPillarRequests(r: BaziResult): Record<string, Request[]> {
   return out;
 }
 
+/** The cell of the age cycle for the year viewed. The cycle covers ages 0 to 79, so there is none outside them. */
+export function matrixStage(r: MatrixResult, year: number, birthYear: number) {
+  const age = year - birthYear;
+  return age < 0 || age >= 80 ? undefined : [...r.ageCycle].sort((a, b) => a.age - b.age).filter((a) => a.age <= age + 0.5).pop();
+}
 /** The energy of the age-cycle period the person is in during the year viewed. */
 export function matrixYearRequests(r: MatrixResult, year: number, birthYear: number): Request[] {
-  const age = year - birthYear;
-  const cur = [...r.ageCycle].sort((a, b) => a.age - b.age).filter((a) => a.age <= age + 0.5).pop();
-  if (!cur || age < 0) return [];
-  return [{ system: 'matrix', key: `matrix.energy.${cur.value}.year`, themes: ['now'], context: `Năm ${year} (khoảng ${age} tuổi): năng lượng ${cur.value}`, contextEn: `${year} (about age ${age}): energy ${cur.value}`, vars: { value: cur.value } }];
+  const age = year - birthYear, cur = matrixStage(r, year, birthYear);
+  if (!cur) return [];
+  return [{ system: 'matrix', key: `matrix.energy.${cur.value}.year`, themes: ['now'], context: `khoảng ${age} tuổi`, contextEn: `about age ${age}`, vars: { value: cur.value, year } }];
 }
 const GODS = Object.keys(TEN_GOD_SLUG);
 function tenGodName(dm: number, other: number) {
@@ -370,7 +374,7 @@ export const MATRIX_ZONES: MatrixZone[] = [
 
 /** "Vì sao linh hồn bạn chọn cuộc sống này?": the four soul lessons of the karmic tail, with the tails each is known
  *  for. Tails are written from D (the bottom point) inwards: D, D+(D+E), D+E. International lists write the same 26
- *  tails the other way round (18-6-6 for our 6-6-18); a tail is matched both ways. */
+ *  tails the other way round (18-6-6 for our 6-6-18). 18-9-9 and 9-9-18 are two tails, so the order matters. */
 export const KARMIC_LESSONS: { title: string; text: string; tails: [string, string][] }[] = [
   { title: 'Quốc gia', text: 'Theo phương pháp gốc, nơi bạn sinh ra và lớn lên cũng là một phần của bài học. Bạn có thể tự hỏi: quê hương đã dạy mình điều gì?',
     tails: [['13-7-21', 'sức mạnh để bảo vệ'], ['7-19-12', 'người chiến binh'], ['21-3-9', 'giúp đỡ không tính công']] },
@@ -381,10 +385,10 @@ export const KARMIC_LESSONS: { title: string; text: string; tails: [string, stri
   { title: 'Vẻ bề ngoài, hình tượng bản thân', text: 'Theo phương pháp gốc, cách ta nhìn và thể hiện mình cũng là một bài học. Bạn có thể tự hỏi: mình muốn người khác thấy điều gì ở mình?',
     tails: [['17-5-6', 'kiêu hãnh'], ['11-17-6', 'tài năng chờ được thể hiện'], ['9-9-18', 'chia sẻ hiểu biết']] },
 ];
-/** The lessons whose tail list contains this tail (given outer to inner: D, D+(D+E), D+E), read either way. */
+/** The lessons whose tail list contains this tail (given outer to inner: D, D+(D+E), D+E). */
 export function karmicLessonsFor(tail: [number, number, number]) {
-  const a = tail.join('-'), b = [...tail].reverse().join('-');
-  return KARMIC_LESSONS.flatMap((l) => l.tails.filter(([t]) => t === a || t === b).map(([t, name]) => ({ lesson: l.title, tail: t, name })));
+  const a = tail.join('-');
+  return KARMIC_LESSONS.flatMap((l) => l.tails.filter(([t]) => t === a).map(([t, name]) => ({ lesson: l.title, tail: t, name })));
 }
 /** Requests for one zone: the energy of each point, its role as the context line. */
 export function matrixZoneRequests(r: MatrixResult, z: MatrixZone): Request[] {

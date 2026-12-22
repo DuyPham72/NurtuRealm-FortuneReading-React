@@ -49,6 +49,8 @@ export interface NumerologyResult {
   /** Số Trưởng thành: Đường đời + Sứ mệnh. */
   maturity: NumberResult,
   personalYear: NumberResult,
+  /** The year personalYear is for. */
+  forYear: number,
   personalMonth?: NumberResult,
   /** Numbers that carry a karmic debt (Số nợ nghiệp). */
   karmicDebts: Array<{ number: (typeof NUMBER_KEYS)[number], debt: number }>,

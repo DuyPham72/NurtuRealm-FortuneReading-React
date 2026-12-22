@@ -59,9 +59,9 @@ export type ZoneSpec =
 
 export const zoneLabel = (z: ZoneSpec) =>
   z.kind === 'vn' ? (z.region === 'north' ? 'tzdb Asia/Hanoi (miền Bắc)' : 'tzdb Asia/Ho_Chi_Minh (miền Nam)')
-    : z.kind === 'iana' ? `IANA ${z.zone}` : `UTC${z.offsetMinutes >= 0 ? '+' : '−'}${fmtHm(Math.abs(z.offsetMinutes))} (nhập tay)`;
+    : z.kind === 'iana' ? `IANA ${z.zone}` : `UTC${signed(z.offsetMinutes)} (nhập tay)`;
 
-const fmtHm = (min: number) => `${Math.floor(min / 60)}:${String(Math.round(min % 60)).padStart(2, '0')}`;
+const signed = (min: number) => { const a = Math.round(Math.abs(min)); return `${min < 0 ? '−' : '+'}${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`; };
 
 export function offsetFn(z: ZoneSpec): (utcMs: number) => number {
   if (z.kind === 'vn') return tableOffset(z.region === 'north' ? NORTH : SOUTH);
@@ -79,14 +79,14 @@ export function wallToUtc(wallMs: number, z: ZoneSpec): Resolved {
   if (valid.length === 1) return { utcMs: wallMs - valid[0]! * 60e3, offsetMinutes: valid[0]!, warnings: [] };
   if (valid.length > 1) {
     const o = Math.max(...valid); // earlier instant = larger offset
-    return { utcMs: wallMs - o * 60e3, offsetMinutes: o, warnings: [{ code: 'tz.ambiguous', message: `Giờ này xảy ra hai lần do đổi giờ (UTC${sign(valid)}). Đã chọn lần đầu (UTC+${fmtHm(o)}); hãy nhập độ lệch UTC nếu cần.` }] };
+    return { utcMs: wallMs - o * 60e3, offsetMinutes: o, warnings: [{ code: 'tz.ambiguous', message: `Giờ này xảy ra hai lần do đổi giờ (UTC${valid.map(signed).join(' / ')}). Đã chọn lần đầu (UTC${signed(o)}); hãy nhập độ lệch UTC nếu cần.` }] };
   }
   const before = off(wallMs - 14 * 36e5);
-  return { utcMs: wallMs - before * 60e3, offsetMinutes: before, warnings: [{ code: 'tz.gap', message: `Giờ này không tồn tại do đồng hồ được chỉnh nhảy tới. Đã tính theo độ lệch trước khi đổi (UTC+${fmtHm(before)}).` }] };
+  return { utcMs: wallMs - before * 60e3, offsetMinutes: before, warnings: [{ code: 'tz.gap', message: `Giờ này không tồn tại do đồng hồ được chỉnh nhảy tới. Đã tính theo độ lệch trước khi đổi (UTC${signed(before)}).` }] };
 }
-const sign = (v: number[]) => v.map((o) => `+${fmtHm(o)}`).join(' / ');
 
-/** Bến Hải river (17th parallel) ≈ 17.0°N; ±0.15° is treated as the border zone 1954–1975. */
+/** Bến Hải river (17th parallel) ≈ 17.0°N; 16.85–17.25°N is treated as the border zone 1954–1975
+ *  (up to 17.25 because the centre of today's Quảng Trị province, old Quảng Bình included, lies at 17.245). */
 export const DMZ_LAT = 17.0;
 export const regionOfLat = (lat: number): VnRegion => (lat >= DMZ_LAT ? 'north' : 'south');
-export const nearDmz = (lat: number) => Math.abs(lat - DMZ_LAT) < 0.15;
+export const nearDmz = (lat: number) => lat > 16.85 && lat < 17.25;

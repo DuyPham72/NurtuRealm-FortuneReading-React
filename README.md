@@ -23,7 +23,7 @@ they disagree, with plain-language readings written for people who know nothing 
 8. **Vietnamese Numerology** – Vietnamese vowels (Y included), every step shown.
 9. **Private and Offline** – Runs in the browser: no server, no login, installable.
 10. **Transparent and Safe** – Method pages; no health, money or death predictions.
-11. **Vietnamese and English** – Vietnamese by default, with an English mode.
+11. **Vietnamese and English** – Vietnamese when the device uses Vietnamese or Vietnam's time zone, English elsewhere; one button switches. No location is read.
 
 ---
 
@@ -254,8 +254,8 @@ Reference charts were fetched with made-up birth dates only (`tools/reference-ch
 
 | Check | Result |
 |---|---|
-| Unit, golden and property tests | 1,640 passing |
-| End-to-end tests (desktop + phone, real CSP, offline) | 66 passing |
+| Unit, golden and property tests | 1,649 passing |
+| End-to-end tests (desktop + phone, real CSP, offline) | 74 passing |
 | Reading coverage | 628 texts cover 1,675 / 1,675 possible results, none by a placeholder |
 | Tử Vi vs tuvi.cohoc.net | 40 / 40 charts match on every star position |
 | Thần số học vs hand-worked worksheets | 3 / 3 people match on all 7 numbers |
@@ -276,7 +276,7 @@ npm run dev          # http://localhost:5173
 ---
 
 ## Usage
-1. Install dependencies (Node 22 or newer)
+1. Install dependencies (Node 24 or newer)
    ```bash
    npm install
    ```
@@ -302,8 +302,7 @@ npm run dev          # http://localhost:5173
    ```
    In Android Studio: Run ▶ to try it on a phone or emulator, *Build → Generate Signed App Bundle* for Google Play.
 6. iOS app, without a Mac: the `web/ios` project is built on Codemagic (`codemagic.yaml`), signed with an
-   App Store Connect API key and sent to TestFlight. Needs an Apple Developer account. After changing the
-   web app, `cd web && npm run ios` refreshes the iOS copy before committing.
+   App Store Connect API key and sent to TestFlight. Needs an Apple Developer account.
 
 ---
 
