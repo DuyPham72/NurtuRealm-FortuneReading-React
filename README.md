@@ -27,7 +27,7 @@ they disagree, with plain-language readings written for people who know nothing 
 
 ---
 
-## Design Philosophy: Reflection, Not Prediction
+## Design Philosophy
 NurtuRealm uses a birth chart to help people think about themselves, not to tell them what will happen. No chart has been
 shown to foresee illness, loss or a "bad year", and saying so can still cause worry, so the app never does. This is an
 ethical choice informed by psychology, not something science has proved.
