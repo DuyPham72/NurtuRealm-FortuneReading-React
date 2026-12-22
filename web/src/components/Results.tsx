@@ -15,7 +15,7 @@ import { Pillars, ElementRing, ElementLegend, LuckBand, Relations, PillarCard, t
 import { NumberDrum, BirthGrid, MatrixStar, CHAKRA } from '../charts/NumberCharts';
 import { Readings, HowBox } from './Readings';
 import { GUIDES } from '../services/guides';
-import { CHAKRA_ABOUT, CHAKRA_COLS, ELEMENT_ABOUT, HOUSES, MATRIX_POINT_ABOUT } from '../services/explain';
+import { CHAKRA_ABOUT, CHAKRA_COLS, CHAKRA_ORIGIN, ELEMENT_ABOUT, HOUSES, MATRIX_POINT_ABOUT } from '../services/explain';
 import { MATRIX_ZONES, KARMIC_LESSONS, KARMIC_TAILS, KARMIC_LESSONS_EN, KARMIC_TAILS_EN, ZONE_EN, karmicLessonsFor, karmicTailOf } from '@laso/readings/rules';
 // Matrix zone and karmic texts in the chosen language (the English sets mirror the Vietnamese ones key for key, lesson for lesson).
 const zoneText = (z: { id: string; title: string; about: string }) => (LANG === 'en' && ZONE_EN[z.id]) || z;
@@ -715,7 +715,7 @@ function ChakraTable({ m, energy }: { m: Matrix; energy: Plain[] }) {
   const rows = [...m.health.rows, { chakra: '', ...m.health.total }];
   return (
     <>
-      <p className="hint" style={{ marginBottom: 8 }}>{tr('Luân xa là khái niệm của yoga Ấn Độ: bảy điểm dọc cơ thể, mỗi điểm gắn với một mảng đời sống tinh thần. Mỗi số trong bảng là một trong 22 năng lượng. Bấm vào một hàng để đọc.', 'Chakras come from Indian yoga: seven points along the body, each tied to one side of your inner life. Each number in the table is one of the 22 energies. Press a row to read it.')}</p>
+      <p className="hint" style={{ marginBottom: 8 }}>{tr('Luân xa bắt nguồn từ Mật tông và yoga Ấn Độ: ở đây là bảy điểm dọc cơ thể. Ý nghĩa của từng điểm theo cách hiểu hiện đại. Mỗi số trong bảng là một trong 22 năng lượng. Bấm vào một hàng để đọc.', 'Chakras come from Indian tantra and yoga: here, seven points along the body. The meaning given to each point is the modern one. Each number in the table is one of the 22 energies. Press a row to read it.')}</p>
       <table className="data chakra-table"><thead><tr><th scope="col">{tr('Luân xa', 'Chakra')}</th><th scope="col" className="num">{tr('Thể chất', 'Physical')}</th><th scope="col" className="num">{tr('Năng lượng', 'Energy')}</th><th scope="col" className="num">{tr('Cảm xúc', 'Emotional')}</th></tr></thead><tbody>
         {rows.map((x, i) => {
           const on = open === i, c = CHAKRA_ABOUT[i]!, last = i === 7;
@@ -726,7 +726,7 @@ function ChakraTable({ m, energy }: { m: Matrix; energy: Plain[] }) {
             </tr>,
             on && (
               <tr key={`${i}-about`} className="chakra-about"><td colSpan={4}>
-                <p>{c.about}</p>
+                <p>{c.about}{c.word && <span className="cell-note">{x.chakra}: {tr('tiếng Phạn, nghĩa là', 'Sanskrit for')} “{c.word}”.</span>}</p>
                 <dl className="glossary">{([[tr('Thể chất', 'Physical'), x.physics, CHAKRA_COLS.physics], [tr('Năng lượng', 'Energy'), x.energy, CHAKRA_COLS.energy], [tr('Cảm xúc', 'Emotional'), x.emotions, CHAKRA_COLS.emotions]] as const).map(([k, v, about]) =>
                   <div key={k}><dt>{k} {v} · {energy[v - 1]?.name}</dt><dd>{energy[v - 1]?.text} <span className="cell-note">{tr('Cột này:', 'This column:')} {about}.</span></dd></div>)}</dl>
               </td></tr>
@@ -773,7 +773,8 @@ function MatrixTab({ result, year }: { result: ComputeResult; year: number }) {
         <section className="card" aria-labelledby="chakra-h">
         <h3 className="card-title" id="chakra-h">{tr('Bảng năng lượng 7 luân xa', 'The seven chakras')} <span className="card-sub">{tr('cùng màu với các điểm trên hình', 'same colours as the points above')}</span></h3>
         <ChakraTable m={m} energy={energy} />
-        <p className="hint" style={{ marginTop: 8 }}>{tr('Cột thể chất lấy số từ trục ngang (A rồi C), cột năng lượng lấy từ trục dọc (B rồi D). Bảng chỉ là cách sắp xếp các con số theo trục cơ thể của phương pháp gốc, không nói gì về sức khoẻ.', 'The physical column takes the horizontal axis (A, then C), the energy column the vertical one (B, then D). The table only arranges the numbers along the body axis of the original method; it says nothing about health.')}</p>
+        <p className="hint" style={{ marginTop: 8 }}>{tr('Cột thể chất lấy số từ trục ngang (A rồi C), cột năng lượng lấy từ trục dọc (B rồi D). Phương pháp gốc dùng bảng này để nói về sức khoẻ, nhưng chưa có bằng chứng khoa học cho việc đó. Ở đây bảng chỉ để bạn suy ngẫm về bản thân.', 'The physical column takes the horizontal axis (A, then C), the energy column the vertical one (B, then D). The original method uses this table to talk about health, but there is no scientific proof for that. Here it is only for thinking about yourself.')}</p>
+        <Meanings title={tr('Luân xa và bảng này từ đâu mà có?', 'Where do chakras and this table come from?')} items={CHAKRA_ORIGIN} />
         </section>
         <GuideBox id="matrix" {...GUIDES.matrix} />
         <details className="guide">
@@ -850,7 +851,7 @@ function MatrixTab({ result, year }: { result: ComputeResult; year: number }) {
         <p className="hint">{tr('Mỗi cạnh của hình bát giác là 10 năm, chia đôi ba lần. Số in đậm là điểm chính của mỗi cạnh.', 'Each side of the octagon is 10 years, halved three times. The bold number is the main point of each side.')}</p></section>
         </>}
         {!expert && <p className="hint" style={{ marginTop: 16 }}>{tr('Bảng các điểm, đường tình cảm và tài chính, và chu kỳ tuổi có ở chế độ Chuyên sâu.', 'The points table, the love and money lines and the age cycle are in the In-depth view.')}</p>}
-        <HowBox lines={[tr('Đường tình cảm, tài chính, bảng luân xa và chu kỳ tuổi: công thức đối chiếu với 13 lá số của bandosao.me.', 'Love and money lines, chakra table and age cycle: formulas checked against 13 charts from bandosao.me.')]} />
+        <HowBox lines={[tr('Đường tình cảm, tài chính, bảng luân xa và chu kỳ tuổi: công thức đối chiếu với 13 lá số của bandosao.me.', 'Love and money lines, chakra table and age cycle: formulas checked against 13 charts from bandosao.me.'), tr('Hàng Tổng của bảng luân xa: cộng riêng bảy số của từng cột. Vài trang khác lấy tổng cột Thể chất cộng tổng cột Năng lượng cho ô cuối, nên có thể ra số khác.', 'Total row of the chakra table: the seven numbers of each column added on their own. Some sites add the Physical and Energy totals for the last cell, so their number can differ.')]} />
       </section>
       </div>
     </div>

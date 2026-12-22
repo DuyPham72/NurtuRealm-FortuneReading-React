@@ -3,22 +3,29 @@
 import { t } from './i18n';
 
 /** The seven chakras, crown to root (the order of the matrix table), then the table's total row. */
-export const CHAKRA_ABOUT: { name: string; about: string }[] = [
-  { name: t('Đỉnh đầu', 'Crown'), about: t('Ý nghĩa sống: điều bạn tin, và cảm giác mình thuộc về một điều lớn hơn.', 'Meaning: what you believe in, and the feeling of being part of something bigger.') },
-  { name: t('Con mắt thứ ba', 'Third eye'), about: t('Cái nhìn bên trong: trực giác, trí tưởng tượng và khả năng thấy bức tranh chung.', 'Inner sight: intuition, imagination and seeing the big picture.') },
-  { name: t('Cổ họng', 'Throat'), about: t('Tiếng nói: cách bạn nói ra điều mình nghĩ, lắng nghe và thể hiện bản thân.', 'Your voice: how you say what you think, listen and express yourself.') },
-  { name: t('Trái tim', 'Heart'), about: t('Yêu thương: cách bạn cho đi, đón nhận và đồng cảm với người khác.', 'Love: how you give, receive and feel for others.') },
-  { name: t('Bụng trên', 'Solar plexus'), about: t('Ý chí: sự tự tin, khả năng quyết định và đi đến cùng một việc.', 'Will: confidence, making decisions and finishing what you start.') },
-  { name: t('Bụng dưới', 'Sacral'), about: t('Niềm vui: cảm xúc, sự sáng tạo và những điều khiến bạn thấy sống động.', 'Joy: feelings, creativity and the things that make you feel alive.') },
-  { name: t('Gốc', 'Root'), about: t('Nền móng: cảm giác an toàn, sự vững vàng và nếp sống hằng ngày.', 'Foundation: feeling safe, being steady and your daily routine.') },
-  { name: t('Tổng', 'Total'), about: t('Cộng cả cột rồi rút về số từ 1 đến 22: màu sắc chung của cả bảy hàng.', 'Each column added up and reduced to 1–22: the overall colour of the seven rows.') },
+export const CHAKRA_ABOUT: { name: string; about: string; word?: string }[] = [
+  { name: t('Đỉnh đầu', 'Crown'), about: t('Ý nghĩa sống: điều bạn tin, và cảm giác mình thuộc về một điều lớn hơn.', 'Meaning: what you believe in, and the feeling of being part of something bigger.'), word: t('nghìn cánh sen', 'thousand petals') },
+  { name: t('Con mắt thứ ba', 'Third eye'), about: t('Cái nhìn bên trong: trực giác, trí tưởng tượng và khả năng thấy bức tranh chung.', 'Inner sight: intuition, imagination and seeing the big picture.'), word: t('mệnh lệnh, lời chỉ dạy của người thầy', 'command, the word of the teacher') },
+  { name: t('Cổ họng', 'Throat'), about: t('Tiếng nói: cách bạn nói ra điều mình nghĩ, lắng nghe và thể hiện bản thân.', 'Your voice: how you say what you think, listen and express yourself.'), word: t('thanh khiết', 'very pure') },
+  { name: t('Trái tim', 'Heart'), about: t('Yêu thương: cách bạn cho đi, đón nhận và đồng cảm với người khác.', 'Love: how you give, receive and feel for others.'), word: t('âm thanh không do va chạm mà có', 'sound made without striking') },
+  { name: t('Bụng trên', 'Solar plexus'), about: t('Ý chí: sự tự tin, khả năng quyết định và đi đến cùng một việc. Hai số đầu của hàng này luôn bằng nhau, vì đây là chỗ hai trục của ma trận cắt nhau.', 'Will: confidence, making decisions and finishing what you start. The first two numbers of this row are always the same, because the two axes of the matrix cross here.'), word: t('thành phố ngọc', 'city of jewels') },
+  { name: t('Bụng dưới', 'Sacral'), about: t('Niềm vui: cảm xúc, sự sáng tạo và những điều khiến bạn thấy sống động.', 'Joy: feelings, creativity and the things that make you feel alive.'), word: t('nơi ở của chính mình', 'one’s own place') },
+  { name: t('Gốc', 'Root'), about: t('Nền móng: cảm giác an toàn, sự vững vàng và niềm tin rằng mình có chỗ dựa.', 'Foundation: feeling safe, being steady and trusting that you have solid ground under you.'), word: t('gốc rễ nâng đỡ', 'root support') },
+  { name: t('Tổng', 'Total'), about: t('Cộng riêng từng cột rồi rút về số từ 1 đến 22. Ba số này tóm tắt chung cả bảy hàng.', 'Each column is added up on its own and reduced to 1–22. These three numbers sum up all seven rows.') },
 ];
 /** The three columns of the chakra table. */
 export const CHAKRA_COLS = {
-  physics: t('phần thể hiện ra ngoài, trong việc bạn làm', 'what shows on the outside, in what you do'),
-  energy: t('động lực bên trong thúc đẩy bạn', 'the inner drive that moves you'),
+  physics: t('mặt bên ngoài, gồm cơ thể và những việc bạn làm', 'the outer side: your body and what you do'),
+  energy: t('mặt bên trong, gồm niềm tin, suy nghĩ và điều tiếp sức cho bạn', 'the inner side: your beliefs, your thoughts and what gives you strength'),
   emotions: t('cảm xúc khi hai mặt trên gặp nhau (tổng của hai số)', 'the feeling when the two meet (the sum of both numbers)'),
 };
+
+/** Where the chakras, their meanings and the three columns come from (sources: README, "Where the Chakra Table Comes From"). */
+export const CHAKRA_ORIGIN: [string, string][] = [
+  [t('Luân xa', 'The chakras'), t('Tiếng Phạn là cakra, nghĩa là bánh xe. Luân xa bắt nguồn từ Mật tông và yoga Ấn Độ, dùng khi thiền và tụng chú. Sách cổ đếm bốn, năm, sáu hay nhiều hơn, tuỳ truyền thống; bộ bảy là bộ được biết đến nhiều nhất.', 'The Sanskrit word cakra means wheel. Chakras come from Indian tantra and yoga, where they were used in meditation and chanting. Old texts count four, five, six or more, depending on the tradition; the set of seven is the best known.')],
+  [t('Ý nghĩa của từng luân xa', 'The meaning of each one'), t('Sách cổ cũng gắn phẩm chất cho luân xa, nhưng khác bây giờ. Những chủ đề như an toàn, yêu thương, tiếng nói chủ yếu hình thành ở phương Tây vào thế kỷ 20, có phần đóng góp của các bậc thầy Ấn Độ.', 'Old texts also link qualities to the chakras, but not the ones used now. Themes such as safety, love and voice were put together mostly in the West in the 20th century, partly from Indian teachers.')],
+  [t('Ba cột số', 'The three columns'), t('Đây là phần riêng của Ma Trận Định Mệnh, một phương pháp hiện đại từ nước Nga, không có trong sách cổ về luân xa. Các trường phái giải thích ba cột hơi khác nhau; NurtuRealm chọn cách hiểu chung nhất.', 'They belong to the Destiny Matrix, a modern method from Russia, and are not in the old chakra texts. Schools explain the columns a little differently; NurtuRealm uses the reading most of them share.')],
+];
 
 /** What each row of the matrix points table and of the love/money table stands for. */
 export const MATRIX_POINT_ABOUT = {

@@ -20,6 +20,14 @@ describe('reference chart: bandosao.me/matrix-ca-nhan, "Nguyễn Văn A", 21/03/
   it('C = 1+9+9+8 = 27 → 9, with steps', () => expect(r.C.steps).toBe('năm 1998: 1+9+9+8 = 27 → 9'));
 });
 
+// The author's own worked example (N. Ladini), as reported by ru.mind.university/matritsa-sudby/metod-ladini.
+it('chakra table: the book example 1/5/1969', () => {
+  const { rows, total } = destinyMatrix({ birth: { y: 1969, m: 5, d: 1 } }).health;
+  expect(rows.map((x) => x.energy)).toEqual([5, 18, 13, 21, 8, 21, 13]);
+  expect(rows.map((x) => x.physics)).toEqual([1, 10, 9, 17, 8, 15, 7]);
+  expect([total.energy, total.physics, total.emotions]).toEqual([18, 13, 13]);
+});
+
 describe('properties', () => {
   it('every point is in 1–22 for any date 1800–2300', () => {
     fc.assert(fc.property(fc.integer({ min: 1800, max: 2300 }), fc.integer({ min: 1, max: 12 }), fc.integer({ min: 1, max: 28 }), (y, m, d) => {

@@ -211,6 +211,27 @@ Every engine is checked by golden tests against an independent source.
 
 Reference charts were fetched with made-up birth dates only (`tools/reference-charts/`).
 
+<details>
+<summary>Where the chakra table comes from</summary>
+
+- **The chakras** come from Indian tantra and yoga. Old texts count four, five, six or more; the set of seven is the best known
+  ([Encyclopedia of Religion](https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/cakras),
+  [Ṣaṭ-cakra-nirūpaṇa](https://www.wisdomlib.org/hinduism/book/shat-cakra-nirupana-english/d/doc1144813.html),
+  [C. Wallis](https://hareesh.org/blog/2016/2/5/the-real-story-on-the-chakras)).
+- **Their life themes** (safety, love, voice…) are modern, put together mostly in the West in the 20th century, partly from
+  Indian teachers ([K. Leland](https://www.theosophical.org/publications/quest-magazine/the-rainbow-body-how-the-western-chakra-system-came-to-be),
+  [A. Judith](https://www.goodreads.com/author_blog_posts/9890823-chakras-ancient-and-modern-how-do-we-know-what-s-real)).
+- **The three columns and the total** belong to the Destiny Matrix only. The formula agrees with the example reported from
+  N. Ladini's book ([Russian](https://ru.mind.university/matritsa-sudby/metod-ladini)) and with
+  [Polish](https://kalkula.pl/ezoteryka/matryca-przeznaczenia/) and [Italian](https://matricedeldestino.it/matrice/22-02-1999)
+  calculators. Schools read the columns differently
+  ([1](https://ru.mind.university/matritsa-sudby/karta-zdorovya), [2](https://numeria.ru/blog/karta-zdorovya-v-matrice-sudby/),
+  [3](https://www.kseniyadeych.com/raschet-chakr-i-missii-v-matrice-sudby-instrukciya/)); the app uses what most of them share.
+- We could not read the book's own chapter on this table, and found no scientific evidence for chakras or for the table. The
+  original method uses it for health; NurtuRealm does not.
+
+</details>
+
 ---
 
 ## System Architecture
@@ -233,7 +254,7 @@ Reference charts were fetched with made-up birth dates only (`tools/reference-ch
 
 | Check | Result |
 |---|---|
-| Unit, golden and property tests | 1,638 passing |
+| Unit, golden and property tests | 1,639 passing |
 | End-to-end tests (desktop + phone, real CSP, offline) | 60 passing |
 | Reading coverage | 628 texts cover 1,675 / 1,675 possible results, none by a placeholder |
 | Tử Vi vs tuvi.cohoc.net | 40 / 40 charts match on every star position |

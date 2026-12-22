@@ -66,7 +66,7 @@ const GUIDES_VI: Record<'western' | 'bazi' | 'numerology' | 'matrix', Guide> = {
       { term: 'Đường tình cảm và tài chính', plain: 'Các điểm trên đoạn chéo nhỏ giữa góc D và góc C: một đầu là cách bạn kết nối với người khác, đầu kia là cách bạn làm việc với tiền bạc. Bảng “Đường tình cảm và đường tài chính” ghi đủ từng điểm.' },
       { term: 'Ba mục đích', plain: 'Mục đích cá nhân (cho bản thân), xã hội (với người xung quanh) và tinh thần (điều bạn hướng tới lâu dài), cộng từ các điểm trên hình.' },
       { term: 'Chu kỳ tuổi', plain: 'Vòng số quanh hình: mỗi cạnh là mười năm, bắt đầu từ 0 tuổi ở góc A rồi đi theo chiều kim đồng hồ.' },
-      { term: 'Bảng luân xa', plain: 'Cách phương pháp gốc xếp các con số theo bảy điểm trên cơ thể. Bảng chỉ là cách sắp xếp, không nói gì về sức khoẻ.' },
+      { term: 'Bảng luân xa', plain: 'Cách phương pháp gốc xếp các con số theo bảy luân xa, mỗi luân xa một chủ đề. Bấm vào từng hàng để đọc. NurtuRealm không dùng bảng này để nói về sức khoẻ.' },
     ],
   },
 };
@@ -134,7 +134,7 @@ const GUIDES_EN: Record<'western' | 'bazi' | 'numerology' | 'matrix', Guide> = {
       { term: 'Love and money lines', plain: 'The points on the short diagonal between corners D and C: one end is how you connect with others, the other how you work with money. The love and money table lists every point.' },
       { term: 'Three purposes', plain: 'The personal purpose (for yourself), the social one (with the people around you) and the spiritual one (what you aim for in the long run), added from the points of the figure.' },
       { term: 'Age cycle', plain: 'The ring of numbers around the figure: each side is ten years, starting at age 0 at corner A and going clockwise.' },
-      { term: 'Chakra table', plain: 'How the method arranges the numbers along seven points of the body. It is only an arrangement and says nothing about health.' },
+      { term: 'Chakra table', plain: 'How the method arranges the numbers along the seven chakras, each with its own theme. Press a row to read it. NurtuRealm does not use this table to talk about health.' },
     ],
   },
 };
