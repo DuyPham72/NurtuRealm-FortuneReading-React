@@ -48,7 +48,7 @@ export function readingMark(key: string): ReadingMark {
       if (p[1] === 'lilith') { const s = SIGN[p[2]!]; return s ? { kind: 'glyph', badge: '⚸', mark: `${s}${T}` } : LOGO; }
       if (p[1] === 'mc') { const s = SIGN[p[2]!]; return s ? { kind: 'glyph', badge: 'MC', mark: `${s}${T}` } : LOGO; }
       if (p[1] === 'house') { const g = PLANET[p[2]!]; return g ? { kind: 'glyph', badge: g, mark: p[3]! } : LOGO; }
-      if (p[1] === 'aspect') { const a = PLANET[p[2]!], b = PLANET[p[3]!], x = ASPECT[p[4]!]; return a && b && x ? { kind: 'glyph', badge: x, mark: `${a}${x}${b}` } : LOGO; }
+      if (p[1] === 'aspect') { const a = PLANET[p[2]!], b = PLANET[p[3]!], x = ASPECT[p[4]!]; return a && b && x ? { kind: 'glyph', badge: a, mark: `${a}${x}${b}` } : LOGO; }
       return LOGO;
     case 'tuvi':
       // the palace as the badge; for a star, the star's phase behind the card

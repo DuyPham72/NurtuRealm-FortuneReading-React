@@ -91,7 +91,7 @@ export function LuckBand({ chart, age, plain }: { chart: BaziResult; age: number
   const { start, forward } = chart.luck, shown = chart.luck.periods.slice(0, 9);
   return (
     <>
-    <p className="hint">{t('Mỗi ô là một giai đoạn 10 năm, đặt tên bằng một cặp can chi; ô tô đậm là giai đoạn của bạn hiện nay.', 'Each box is a 10-year period named by a stem and a branch; the marked one is where you are now.')} {t(`Giai đoạn đầu bắt đầu khi bạn ${start.years} tuổi ${start.months} tháng. “${forward ? 'Thuận' : 'Nghịch'}” là chiều đếm các cặp can chi, không phải tốt hay xấu.`, `The first one starts at age ${start.years} and ${start.months} month${start.months === 1 ? '' : 's'}. “${forward ? 'Forward' : 'Backward'}” is only the direction of counting, neither good nor bad.`)}</p>
+    <p className="card-lead">{t('Ô tô đậm là giai đoạn hiện nay của bạn.', 'The marked box is where you are now.')}</p>
     <ol className="luck" aria-label={t('Đại vận', 'Luck pillars')}>
       {shown.map((p, i) => {
         const next = chart.luck.periods[i + 1]?.startAge ?? p.startAge + 10;
@@ -101,6 +101,7 @@ export function LuckBand({ chart, age, plain }: { chart: BaziResult; age: number
     </ol>
     <details className="mean">
       <summary>{t('Từng giai đoạn nói về điều gì?', 'What is each period about?')}</summary>
+      <p className="hint">{t('Mỗi ô là 10 năm, đặt tên bằng một cặp can chi.', 'Each box is 10 years, named by a stem and a branch.')} {t(`Giai đoạn đầu bắt đầu khi bạn ${start.years} tuổi ${start.months} tháng. “${forward ? 'Thuận' : 'Nghịch'}” là chiều đếm các cặp can chi, không phải tốt hay xấu.`, `The first one starts at age ${start.years} and ${start.months} month${start.months === 1 ? '' : 's'}. “${forward ? 'Forward' : 'Backward'}” is only the direction of counting, neither good nor bad.`)}</p>
       <dl className="glossary">{shown.map((p, i) => <div key={i}><dt>{ganzhi(p.name)} · {t(`từ ${Math.floor(p.startAge)} tuổi`, `from age ${Math.floor(p.startAge)}`)}</dt><dd>{plain[i]?.text}</dd></div>)}</dl>
     </details>
     </>

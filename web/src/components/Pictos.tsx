@@ -29,6 +29,10 @@ const P: Record<string, string> = {
   spark: 'M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8Z',
   strong: 'M4 20h16M7 20v-5M12 20v-9M17 20V7',
   gentle: 'M4 20h16M7 20V9M12 20v-6M17 20v-3',
+  // reliability page: words, waiting, a year
+  loi: 'M4 5h16v11h-9l-4 4v-4H4ZM8 9h8M8 12h5',
+  gio: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7.5V12l3 2',
+  lich: 'M4 6h16v14H4ZM4 10h16M8 3.5V7M16 3.5V7',
 };
 
 export const hasPicto = (name: string) => name in P;

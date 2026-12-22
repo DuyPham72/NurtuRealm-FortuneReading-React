@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { LABELS } from '@laso/readings/vocab';
 import { t, label, LANG } from '../services/i18n';
 import type { Reading } from '@laso/readings';
@@ -56,42 +56,61 @@ const Sprout = () => (
   </svg>
 );
 
-/** Reading list: each reading is a band tinted with its system's hue. The plain-language summary is the heading;
- *  the technical name (star, number, energy…) sits on the line under it for those who know the terms; the
- *  takeaway stands out, and the longer explanation opens on demand. */
-export function Readings({ items, showSystem = false }: { items: Reading[]; showSystem?: boolean }) {
+/** Reading list. The first reading is a full card: plain summary as the heading, the technical name under it, the
+ *  advice, and the explanation on demand. The others are one-line rows: the whole summary stays readable, a tap
+ *  opens the rest. `lead={false}` makes every item a row (lists that follow a table or a fact list). */
+export function Readings({ items, showSystem = false, lead = true }: { items: Reading[]; showSystem?: boolean; lead?: boolean }) {
   if (!items.length) return <p className="hint">{t('Chưa có luận giải cho phần này.', 'No reading for this part yet.')}</p>;
   return (
     <ul className="readings">
       {items.map((r, i) => {
         const { explain, takeaway } = splitDetail(r.detail);
-        const term = termLine(r.title, LANG === 'en' ? (r.contextEn ?? '') : r.context);
+        const full = lead && i === 0;
         const mk = readingMark(r.requestedKey);
-        return (
-          <li className={`reading mk-${mk.kind}${i === 0 ? ' first' : ''}`} key={`${r.requestedKey}-${i}`} style={{ '--sys': SYSTEM_META[r.system].color } as CSSProperties}>
-            {/* the reading's symbol: a large faint mark behind the card, a small badge beside the heading */}
-            <span className="reading-mark" aria-hidden="true">{markBig(mk)}</span>
-            <h3><span className="reading-badge" aria-hidden="true">{markSmall(mk)}</span><span>{r.summary}</span></h3>
-            <div className="ctx">{showSystem && <span className="ctx-sys">{SYSTEM_META[r.system].label}</span>}<span className="ctx-term">{term}</span></div>
+        const heading = <h3><span className="reading-badge" aria-hidden="true">{markSmall(mk)}</span><span>{r.summary}</span></h3>;
+        const rest = (
+          <>
+            <div className="ctx"><span className="ctx-term">{termLine(r.title, LANG === 'en' ? (r.contextEn ?? '') : r.context)}</span></div>
             {r.fallback ? <p className="pending">{t('Phần luận giải chi tiết đang được soạn.', 'The full reading is being written.')}</p> : (
               <>
                 {takeaway && <p className="takeaway"><Sprout /><span><b>{t('Lời khuyên', 'Advice')}</b>{takeaway}</span></p>}
-                {explain && (
+                {explain && (full ? (
                   <details className="reading-more">
                     <summary>{t('Giải thích', 'Explanation')}</summary>
                     <p>{explain}</p>
                   </details>
-                )}
+                ) : <p className="row-explain">{explain}</p>)}
               </>
             )}
             {showSystem && r.entry.labels.length > 0 && (
               <div className="reading-labels">{r.entry.labels.map((l) => <span className="label" key={l}>{label(l, LABELS[l])}</span>)}</div>
             )}
+          </>
+        );
+        return (
+          <li className={`reading mk-${mk.kind} ${full ? 'first' : 'reading-row'}`} key={`${r.requestedKey}-${i}`} style={{ '--sys': SYSTEM_META[r.system].color } as CSSProperties}>
+            {full ? (
+              <>
+                {/* the reading's symbol: a large faint mark behind the card, a small badge beside the heading */}
+                <span className="reading-mark" aria-hidden="true">{markBig(mk)}</span>
+                {heading}{rest}
+              </>
+            ) : <details><summary>{heading}</summary><div className="row-body">{rest}</div></details>}
           </li>
         );
       })}
     </ul>
   );
+}
+
+/** A folded note under the chart, table or list it explains. */
+export function Fold({ title, open, children }: { title: string; open?: boolean; children: ReactNode }) {
+  return <details className="mean" open={open}><summary>{title}</summary>{children}</details>;
+}
+
+/** "… nghĩa là gì?": a folded list of short meanings. */
+export function Meanings({ title, items }: { title: string; items: [string, string][] }) {
+  return <Fold title={title}><dl className="glossary">{items.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></Fold>;
 }
 
 /** "Cách tính" box: the method lines behind a chart. */

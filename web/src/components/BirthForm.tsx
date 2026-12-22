@@ -95,8 +95,8 @@ export function BirthForm({ initial, onSubmit, onClear }: Props) {
         <div className="hero-drum" aria-hidden="true"><DrumMark detail="full" /></div>
       </header>
 
-      {/* What each system is, in one line: open beside the form on wide screens, folded on phones. */}
-      <details className="sys-intro" open={typeof matchMedia === 'function' && matchMedia('(min-width: 981px)').matches}>
+      {/* What each system is, in one line: folded, so the form itself is on the first screen. */}
+      <details className="sys-intro">
         <summary>{t('Năm hệ thống này là gì?', 'What are these five systems?')}</summary>
         <dl>{RING_ORDER.map((sys) => <div key={sys}><dt><span className="dot" aria-hidden="true" />{SYSTEM_META[sys].label}</dt><dd>{SYSTEM_ABOUT[sys]}</dd></div>)}</dl>
       </details>

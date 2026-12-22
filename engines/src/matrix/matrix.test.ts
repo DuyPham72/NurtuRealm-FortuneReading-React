@@ -28,6 +28,12 @@ it('chakra table: the book example 1/5/1969', () => {
   expect([total.energy, total.physics, total.emotions]).toEqual([18, 13, 13]);
 });
 
+it('chakra rows: physical + energy, reduced, is the emotional number (drawn as a sum in the app)', () => {
+  fc.assert(fc.property(fc.integer({ min: 1900, max: 2100 }), fc.integer({ min: 1, max: 12 }), fc.integer({ min: 1, max: 28 }), (y, m, d) => {
+    for (const r of destinyMatrix({ birth: { y, m, d } }).health.rows) expect(r.emotions).toBe(reduce22(r.physics + r.energy).value);
+  }));
+});
+
 describe('properties', () => {
   it('every point is in 1–22 for any date 1800–2300', () => {
     fc.assert(fc.property(fc.integer({ min: 1800, max: 2300 }), fc.integer({ min: 1, max: 12 }), fc.integer({ min: 1, max: 28 }), (y, m, d) => {

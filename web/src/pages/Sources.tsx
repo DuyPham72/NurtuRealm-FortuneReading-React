@@ -1,8 +1,9 @@
 import { t } from '../services/i18n';
+import { Fold } from '../components/Readings';
 
 /** References of the reliability page, shared by the Vietnamese and English versions. */
 export const Sources = () => (
-  <>
+  <Fold title={t('Mở danh sách tài liệu', 'Open the list of references')}>
     <h3>{t('Chiêm tinh và lời đoán', 'Astrology and predictions')}</h3>
     <ul className="src">
       <li>Carlson, S. (1985). A double-blind test of astrology. <i>Nature</i>, 318, 419–425.</li>
@@ -42,5 +43,5 @@ export const Sources = () => (
       <li>Phelps, E. A. et al. (2001). Activation of the left amygdala to a cognitive representation of fear. <i>Nature Neuroscience</i>, 4(4), 437–441. <a href="https://doi.org/10.1038/86110" target="_blank" rel="noopener noreferrer">doi</a></li>
       <li>Poldrack, R. A. (2006). Can cognitive processes be inferred from neuroimaging data? <i>Trends in Cognitive Sciences</i>, 10(2), 59–63. <a href="https://doi.org/10.1016/j.tics.2005.12.004" target="_blank" rel="noopener noreferrer">doi</a></li>
     </ul>
-  </>
+  </Fold>
 );

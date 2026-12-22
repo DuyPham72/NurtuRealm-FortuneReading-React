@@ -11,7 +11,7 @@ export const CHAKRA_ABOUT: { name: string; about: string; word?: string }[] = [
   { name: t('Bụng trên', 'Solar plexus'), about: t('Ý chí: sự tự tin, khả năng quyết định và đi đến cùng một việc. Hai số đầu của hàng này luôn bằng nhau, vì đây là chỗ hai trục của ma trận cắt nhau.', 'Will: confidence, making decisions and finishing what you start. The first two numbers of this row are always the same, because the two axes of the matrix cross here.'), word: t('thành phố ngọc', 'city of jewels') },
   { name: t('Bụng dưới', 'Sacral'), about: t('Niềm vui: cảm xúc, sự sáng tạo và những điều khiến bạn thấy sống động.', 'Joy: feelings, creativity and the things that make you feel alive.'), word: t('nơi ở của chính mình', 'one’s own place') },
   { name: t('Gốc', 'Root'), about: t('Nền móng: cảm giác an toàn, sự vững vàng và niềm tin rằng mình có chỗ dựa.', 'Foundation: feeling safe, being steady and trusting that you have solid ground under you.'), word: t('gốc rễ nâng đỡ', 'root support') },
-  { name: t('Tổng', 'Total'), about: t('Cộng riêng từng cột rồi rút về số từ 1 đến 22. Ba số này tóm tắt chung cả bảy hàng.', 'Each column is added up on its own and reduced to 1–22. These three numbers sum up all seven rows.') },
+  { name: t('Tổng (rút gọn)', 'Total (reduced)'), about: t('Cộng riêng từng cột rồi rút về số từ 1 đến 22. Ba số này tóm tắt chung cả bảy hàng.', 'Each column is added up on its own and reduced to 1–22. These three numbers sum up all seven rows.') },
 ];
 /** The three columns of the chakra table. */
 export const CHAKRA_COLS = {

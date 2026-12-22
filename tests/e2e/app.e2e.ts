@@ -202,6 +202,21 @@ test('phone: guides start folded; Tử Vi palace names pinned while reading, a t
   expect(problems).toEqual([]);
 });
 
+test('Tổng hợp: one full card, the other readings are rows that open; the end leads to the next tab', async ({ page }) => {
+  const problems = guard(page);
+  await open(page);
+  await expect(page.locator('li.reading.first')).toHaveCount(1);
+  const row = page.locator('li.reading-row').first();
+  await expect(row.locator('.row-explain')).toBeHidden();
+  await row.locator('summary').click();
+  await expect(row.locator('.row-explain')).toBeVisible();
+  await expect(page.getByText('Cùng hướng không phải bằng chứng', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: /^Tiếp theo: Tử Vi/ }).click();
+  await expect(page.getByRole('tab', { name: 'Tử Vi' })).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  expect(problems).toEqual([]);
+});
+
 test('phone: Tổng hợp theme chips stay pinned while reading and jump to the new theme', async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 1000) > 640, 'phone layout only');
   const problems = guard(page);

@@ -254,8 +254,8 @@ Reference charts were fetched with made-up birth dates only (`tools/reference-ch
 
 | Check | Result |
 |---|---|
-| Unit, golden and property tests | 1,639 passing |
-| End-to-end tests (desktop + phone, real CSP, offline) | 60 passing |
+| Unit, golden and property tests | 1,640 passing |
+| End-to-end tests (desktop + phone, real CSP, offline) | 62 passing |
 | Reading coverage | 628 texts cover 1,675 / 1,675 possible results, none by a placeholder |
 | Tử Vi vs tuvi.cohoc.net | 40 / 40 charts match on every star position |
 | Thần số học vs hand-worked worksheets | 3 / 3 people match on all 7 numbers |
