@@ -148,8 +148,8 @@ SOFTWARE.
 ## Fonts: Be Vietnam Pro and Noto Serif TC
 
 Be Vietnam Pro: Copyright 2021 The Be Vietnam Pro Project Authors (<https://github.com/bettergui/BeVietnamPro>).
-Noto Serif TC: Copyright Google Inc. Both are bundled through Fontsource and licensed under the SIL Open
-Font License 1.1:
+Noto Serif TC: Copyright 2017-2024 Adobe (<http://www.adobe.com/>); cut down to the characters the app shows
+(`tools/data/build-han-font.py`). Both come through Fontsource and are licensed under the SIL Open Font License 1.1:
 
 ```
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

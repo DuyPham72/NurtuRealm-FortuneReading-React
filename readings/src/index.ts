@@ -1,21 +1,18 @@
 // Knowledge base: entries, key resolution, readings and the cross-system synthesis.
-import { KbFile, LABELS, OPPOSITES, SYSTEMS, THEMES, type KbEntry, type Label, type Reading, type SystemId, type Theme } from './schema.js';
+import { LABELS, OPPOSITES, SYSTEMS, THEMES, type KbEntry, type Label, type Reading, type SystemId, type Theme } from './schema.js';
 import { type Request, NUM_EN } from './rules.js';
+import type { EnText } from './en-texts.js';
 import numerology from '../data/numerology.json' with { type: 'json' };
 import matrix from '../data/matrix.json' with { type: 'json' };
 import bazi from '../data/bazi.json' with { type: 'json' };
 import western from '../data/western.json' with { type: 'json' };
 import tuvi from '../data/tuvi.json' with { type: 'json' };
-import enNumerology from '../data/en/numerology.json' with { type: 'json' };
-import enMatrix from '../data/en/matrix.json' with { type: 'json' };
-import enBazi from '../data/en/bazi.json' with { type: 'json' };
-import enWestern from '../data/en/western.json' with { type: 'json' };
-import enTuvi from '../data/en/tuvi.json' with { type: 'json' };
 
 export * from './schema.js';
 export * from './rules.js';
 
-export const ENTRIES: KbEntry[] = [numerology, matrix, bazi, western, tuvi].flatMap((f) => KbFile.parse(f).entries);
+/** Checked against the schema in coverage.test.ts, not again on every visit. */
+export const ENTRIES = [numerology, matrix, bazi, western, tuvi].flatMap((f) => f.entries as KbEntry[]);
 const BY_KEY = new Map(ENTRIES.map((e) => [e.key, e]));
 
 /** Lookup chain: exact key, then shorter prefixes, then "<prefix>._fallback" from longest to shortest. */
@@ -29,9 +26,9 @@ export function resolve(key: string): KbEntry | undefined {
 
 const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
 
-/** English texts by entry key (readings/data/en), the same title/summary/detail an entry has in Vietnamese. */
-export type EnText = { title: string; summary: string; detail: string };
-export const EN: Record<string, EnText> = { ...enNumerology, ...enMatrix, ...enBazi, ...enWestern, ...enTuvi } as Record<string, EnText>;
+/** English texts load on request (they are a third of the text): call before `read(…, 'en')`. */
+let EN: Record<string, EnText> | undefined;
+export const loadEn = async () => { EN ??= (await import('./en-texts.js')).EN; };
 /** Values filled into templates come from the engines in Vietnamese; their English names for the English texts. */
 const VAR_EN: Record<string, string> = {
   Mộc: 'Wood', Hỏa: 'Fire', Hoả: 'Fire', Thổ: 'Earth', Kim: 'Metal', Thủy: 'Water', Thuỷ: 'Water', 'Mộc, Hỏa': 'Wood, Fire',
@@ -47,10 +44,11 @@ const VAR_EN: Record<string, string> = {
 const enVars = (vars: Record<string, string | number>) => Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, typeof v === 'number' ? v : NUM_EN[String(v)] ?? String(v).split(', ').map((x) => VAR_EN[x] ?? x).join(', ')]));
 
 export function read(requests: Request[], lang: 'vi' | 'en' = 'vi'): Reading[] {
+  if (lang === 'en' && !EN) throw new Error('kb: loadEn() first');
   return requests.map((r) => {
     const entry = resolve(r.key);
     if (!entry) throw new Error(`kb: no entry or fallback for ${r.key}`);
-    const en = lang === 'en' ? EN[entry.key] : undefined, vars = en ? enVars(r.vars) : r.vars, text = en ?? entry;
+    const en = lang === 'en' ? EN![entry.key] : undefined, vars = en ? enVars(r.vars) : r.vars, text = en ?? entry;
     return {
       system: r.system, requestedKey: r.key, entry, fallback: entry.key.endsWith('._fallback'), themes: r.themes, context: r.context,
       ...(r.contextEn ? { contextEn: r.contextEn } : {}),

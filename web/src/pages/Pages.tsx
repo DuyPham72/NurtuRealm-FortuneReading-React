@@ -1,5 +1,6 @@
 import { LANG } from '../services/i18n';
 import { MethodPageEn, ReliabilityPageEn } from './PagesEn';
+export { PrivacyPage } from './Privacy';
 import { Sources } from './Sources';
 
 export const MethodPage = () => (LANG === 'en' ? <MethodPageEn /> : <MethodPageVi />);

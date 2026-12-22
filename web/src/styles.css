@@ -1,9 +1,3 @@
-@import '@fontsource/be-vietnam-pro/400.css';
-@import '@fontsource/be-vietnam-pro/500.css';
-@import '@fontsource/be-vietnam-pro/600.css';
-@import '@fontsource/be-vietnam-pro/700.css';
-@import '@fontsource/be-vietnam-pro/800.css';
-
 /* Bronze palette, 60-30-10: 60% pale bronze tints (ground, surfaces), 30% deep bronze shell (top bar, tabs, view bar,
    headers, footer, selected states), 10% bright bronze for action and agreement. Semantic colours for
    state only. Element / ngũ hành and chakra colours appear only inside the charts that encode them. */
@@ -522,6 +516,14 @@ td.dig { font-weight: 600; color: var(--ink); }
 .theme-sticky .theme-list::-webkit-scrollbar { display: none; }
 .theme-sticky .theme-list li { flex: none; }
 .synth-read { scroll-margin-top: 0; min-width: 0; }
+/* Thần số học on phones: numbers or one of the 3×3 charts, always one tap away; the strip of numbers sits below it */
+.num-view { position: sticky; top: 0; z-index: 6; margin: 0 -16px 8px; padding: 8px 16px; background: var(--ground); }
+.num-view .seg { display: flex; }
+.num-view .seg label { flex: 1 1 auto; padding: 0 6px; line-height: 40px; text-align: center; white-space: nowrap; }
+@media (max-width: 640px) {
+  .num-body, .num-body .synth-read { scroll-margin-top: 58px; }
+  .num-body .theme-sticky { top: 57px; }
+}
 
 /* Clickable charts: a bronze ring on hover/focus. */
 .num-node, .num-centre { cursor: pointer; outline: none; }

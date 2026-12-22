@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { BirthInput } from '@laso/engines/time';
 import { BirthForm } from './components/BirthForm';
-import { Results, ResultsSkeleton, type ChartOptions } from './components/Results';
-import { MethodPage, ReliabilityPage } from './pages/Pages';
-import { PrivacyPage } from './pages/Privacy';
+import type { ChartOptions } from './components/Results';
+import { ResultsSkeleton } from './components/ResultsSkeleton';
+import { ContentPage } from './pages/ContentPage';
 import { useCompute } from './services/useCompute';
 import { loadLast, saveLast, clearAll } from './services/storage';
 import { DrumMark } from './charts/DrumMark';
@@ -12,7 +12,7 @@ import { t, t as tr, LANG, setLang, resumeAfterSwitch, inputError } from './serv
 
 const PAGES = ['phuong-phap', 'do-tin-cay', 'quyen-rieng-tu'] as const;
 type Route = 'app' | (typeof PAGES)[number];
-const routeOf = (p: string): Route => PAGES.find((x) => p.startsWith(`/${x}`)) ?? 'app';
+export const routeOf = (p: string): Route => PAGES.find((x) => p.startsWith(`/${x}`)) ?? 'app';
 
 export function App() {
   const [route, setRoute] = useState<Route>(routeOf(location.pathname));
@@ -39,7 +39,7 @@ export function App() {
     tuviOptions: { tuHoa: opts.tuHoa, khoiViet: opts.khoiViet, leapMonth: opts.leapMonth }, ...(opts.tuviHour !== undefined ? { tuviHour: opts.tuviHour } : {}),
     numerologyOptions: { lifePath: opts.numLifePath, y: opts.numY, keepMasters: true },
   } : null), [input, editing, opts]);
-  const state = useCompute(req);
+  const state = useCompute(req, route === 'app');
 
   // The hour picked for Tử Vi and the year viewed belong to one person: another birth date starts afresh.
   const freshOpts = () => setOpts(({ tuviHour: _hour, ...o }) => ({ ...o, year: new Date().getFullYear() }));
@@ -49,7 +49,7 @@ export function App() {
   };
   const clear = () => { clearAll(); freshOpts(); if (route === 'app') history.replaceState(null, ''); setFormKey((k) => k + 1); setInput(null); setEditing(true); };
 
-  const r = state.status === 'done' ? state.result : null;
+  const r = state.status === 'done' ? state.result : null, Results = state.status === 'done' ? state.View : null;
   const m = r?.moment;
   return (
     <>
@@ -74,13 +74,11 @@ export function App() {
           </div>
         </div>
       </header>
-      {route === 'phuong-phap' && <MethodPage />}
-      {route === 'do-tin-cay' && <ReliabilityPage />}
-      {route === 'quyen-rieng-tu' && <PrivacyPage />}
+      {route !== 'app' && <ContentPage key={route} route={route} />}
       {route === 'app' && (editing || !input
         ? <main className="page"><BirthForm key={formKey} initial={input ?? loadLast()} onSubmit={submit} onClear={clear} /></main>
         : state.status === 'error' ? <main className="page"><div className="form-wrap"><h1>{t('Không lập được lá số', 'The chart could not be drawn')}</h1><p className="callout warn" role="alert">{inputError(state.error)}</p><button className="btn primary" onClick={edit}>{t('Sửa thông tin', 'Edit')}</button></div></main>
-        : r ? <Results result={r} tab={tab} onTab={setTab} opts={opts} onOpts={setOpts} onEdit={edit} />
+        : r && Results ? <Results result={r} tab={tab} onTab={setTab} opts={opts} onOpts={setOpts} onEdit={edit} />
         : <ResultsSkeleton tab={tab} />)}
 
       <footer className="footer">

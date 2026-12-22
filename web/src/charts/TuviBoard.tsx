@@ -1,4 +1,5 @@
-import { t, el, el as elName, palace, bright, relation, branchName, ganzhi, starName, nayin } from '../services/i18n';
+import { t, el, el as elName, palace, bright, relation, branchName, ganzhi, nayin } from '../services/i18n';
+import { starName } from '../services/stars';
 import type { TuviResult } from '@laso/engines/tuvi';
 import { DrumMark } from './DrumMark';
 

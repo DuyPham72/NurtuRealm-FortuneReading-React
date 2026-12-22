@@ -1,11 +1,11 @@
 // NurtuRealm service worker: offline after the first visit. No birth data ever passes through here
 // (it stays in the page and in localStorage).
-// shortcut: runtime caching only (no precache list); a build-generated precache manifest would make
-// the very first offline load complete even for chunks the visitor has not opened yet.
-const CACHE = 'laso-v2';
+// scripts/prerender.mjs fills in both lines after each build. A new build gets a new cache and the old one is deleted.
+const CACHE = 'laso-dev';
+const ASSETS = [];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/manifest.webmanifest', '/favicon.svg'])).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/manifest.webmanifest', '/favicon.svg', ...ASSETS])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -31,8 +31,9 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Hashed build assets, fonts and icons: cache first (file names change when content changes).
+  // ignoreVary: the kept copy was fetched by this worker, so its Origin header differs from the page's.
   if (url.pathname.startsWith('/assets/') || /\.(png|svg|webp|woff2?)$/.test(url.pathname)) {
-    event.respondWith(caches.match(req).then((hit) => hit ?? fetch(req).then((res) => {
+    event.respondWith(caches.match(req, { ignoreVary: true }).then((hit) => hit ?? fetch(req).then((res) => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
       return res;
     })));

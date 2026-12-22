@@ -8,8 +8,11 @@ const siteHeaders = Object.fromEntries((vercel.headers.find((h) => h.source === 
 // upgrade-insecure-requests would break plain-http localhost previews.
 siteHeaders['Content-Security-Policy'] = siteHeaders['Content-Security-Policy']?.replace('; upgrade-insecure-requests', '') ?? '';
 
+// Every browser that runs this build reads woff2: leave the older .woff copies out (4 MB of the apps' size).
+const woff2Only = { name: 'woff2-only', enforce: 'pre' as const, transform: (code: string, id: string) => (/@fontsource.*\.css/.test(id) ? code.replace(/, url\([^)]*\.woff\) format\('woff'\)/g, '') : undefined) };
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), woff2Only],
   worker: { format: 'es' },
   // Never inline fonts as data: URIs; the CSP allows fonts from 'self' only.
   build: { target: 'es2022', assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined) },

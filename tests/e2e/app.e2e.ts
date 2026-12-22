@@ -98,11 +98,16 @@ test('works offline after the first visit', async ({ page, context }) => {
   await open(page);
   await expect(page.getByRole('heading', { name: 'Tính cách cốt lõi' })).toBeVisible();
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
-  await page.reload(); // second load goes through the service worker and fills the cache
-  await expect(page.getByRole('heading', { name: 'Tính cách cốt lõi' })).toBeVisible();
-  await context.setOffline(true);
+  await context.setOffline(true); // after one visit: the parts not opened yet are kept too
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Tính cách cốt lõi' })).toBeVisible();
+  await page.getByRole('link', { name: 'Phương pháp' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Phương pháp' })).toBeVisible();
+  await page.goto('/?lang=en&tab=numerology');
+  await expect(page.getByRole('tab', { name: 'Numerology' })).toHaveAttribute('aria-selected', 'true'); // English texts
+  await page.getByRole('button', { name: 'Edit' }).click();
+  await page.getByRole('combobox', { name: 'Birthplace' }).fill('da nang');
+  await expect(page.getByRole('listbox', { name: 'Birthplace suggestions' }).getByRole('option').first()).toBeVisible();
 });
 
 test('Cơ bản / Chuyên sâu: expert parts hidden by default, shown on demand, remembered', async ({ page }) => {
@@ -149,6 +154,7 @@ test('Thần số học: chart switch, pinnacles, Đường đời method', asyn
   await expect(page.locator('.ctx-term', { hasText: /^Số [2-9] xuất hiện/ })).toHaveCount(0);
   await page.getByRole('button', { name: 'Xem cả biểu đồ' }).click();
   await expect(page.locator('.bgrid .pick.on')).toHaveCount(0);
+  if (page.viewportSize()!.width <= 640) await page.getByText('Chỉ số', { exact: true }).click(); // phones show the numbers and the charts apart
   await expect(page.locator('.pin-table tr.now')).toHaveCount(1);
   await expect(page.getByRole('heading', { name: /Số Đường đời 33\/6/ })).toBeVisible(); // 2+1+0+3+1+9+9+8 = 33
   await page.getByText('Tuỳ chọn cho người đã biết').click();
@@ -218,6 +224,25 @@ test('phone: Thần số học number names pinned while reading', async ({ page
   await expect(bar).toBeInViewport();
   await bar.getByRole('button', { name: /^Sứ mệnh/ }).click();
   await expect(page.getByRole('heading', { name: /^Số Sứ mệnh/ })).toBeInViewport();
+  expect(problems).toEqual([]);
+});
+
+test('phone: Thần số học charts are one tap away from anywhere, without scrolling', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 1000) > 640, 'phone layout only');
+  const problems = guard(page);
+  await open(page, '/?tab=numerology');
+  const bar = page.locator('.num-view'), cells = page.locator('.bgrid');
+  await expect(page.getByRole('heading', { name: /^Số Đường đời/ })).toBeVisible();
+  await page.evaluate(() => scrollBy(0, 2500));
+  for (const [tab, title] of [['Tên', 'Biểu đồ tên'], ['Tổng hợp', 'Biểu đồ tổng hợp'], ['Ngày sinh', 'Biểu đồ ngày sinh']] as const) {
+    await expect(bar).toBeInViewport({ ratio: 1 });
+    await bar.getByText(tab, { exact: true }).click();
+    await expect(page.getByRole('heading', { name: title })).toBeInViewport({ ratio: 1 });
+    await expect(cells).toBeInViewport({ ratio: 1 });
+    await page.evaluate(() => scrollBy(0, 1200));
+  }
+  await bar.getByText('Chỉ số', { exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Các chỉ số' })).toBeInViewport({ ratio: 1 });
   expect(problems).toEqual([]);
 });
 
@@ -349,6 +374,32 @@ test.describe('without the service worker', () => {
     await page.getByRole('button', { name: 'Sửa thông tin' }).last().click();
     await submitForm(page);
     await expect(page.getByRole('tab', { name: 'Tổng hợp' })).toBeVisible();
+  });
+});
+
+test.describe('slow or missing files', () => {
+  test.use({ serviceWorkers: 'block' });
+  test('English: a changed form is never overtaken by the earlier chart while the texts load', async ({ page }) => {
+    await page.route(/en-texts.*\.js/, async (r) => { await new Promise((ok) => setTimeout(ok, 1500)); await r.continue(); });
+    await open(page, '/?lang=en&tab=numerology');
+    await page.getByRole('button', { name: 'Edit' }).click();
+    await page.getByLabel('Year', { exact: true }).fill('1999'); // Life path 33/6 → 7
+    await page.getByRole('button', { name: /^Draw (the|your) chart$/ }).click();
+    await expect(page.getByRole('heading', { name: /^Life path/ })).toHaveText('Life path 7');
+    await page.waitForTimeout(1000);
+    await expect(page.getByRole('heading', { name: /^Life path/ })).toHaveText('Life path 7');
+  });
+  test('English texts that fail to load give a plain message', async ({ page }) => {
+    await page.route(/en-texts.*\.js/, (r) => r.abort());
+    await open(page, '/?lang=en');
+    await expect(page.getByText(/The calculator could not load\. Check your connection/)).toBeVisible();
+  });
+  test('a text page stays readable when its code fails to load', async ({ page }) => {
+    await page.route(/Pages.*\.js/, (r) => r.abort());
+    await page.goto('/do-tin-cay');
+    await page.waitForTimeout(1000);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByText(/Không tải được trang này/)).toHaveCount(0);
   });
 });
 

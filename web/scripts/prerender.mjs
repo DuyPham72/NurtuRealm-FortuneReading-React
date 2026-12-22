@@ -1,7 +1,10 @@
 // After `vite build`: write static HTML for the content pages so search engines get real text.
+// Every page also gets the top bar, so the first paint is not an empty page and the text does not jump when the app starts.
+// Last, it writes the list of files the service worker keeps for offline use.
 // The client app replaces this markup on load (no hydration needed: the pages are static prose).
 import { createServer } from 'vite';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderToString } from 'react-dom/server';
@@ -13,8 +16,10 @@ const template = readFileSync(join(dist, 'index.html'), 'utf8');
 
 const vite = await createServer({ root, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 try {
-  const { MethodPage, ReliabilityPage } = await vite.ssrLoadModule('/src/pages/Pages.tsx');
-  const { PrivacyPage } = await vite.ssrLoadModule('/src/pages/Privacy.tsx');
+  const { MethodPage, ReliabilityPage, PrivacyPage } = await vite.ssrLoadModule('/src/pages/Pages.tsx');
+  const { DrumMark } = await vite.ssrLoadModule('/src/charts/DrumMark.tsx');
+  const h = createElement;
+  const bar = renderToString(h('header', { className: 'topbar' }, h('div', { className: 'topbar-in' }, h('a', { className: 'brand', href: '/' }, h(DrumMark, { detail: 'small', className: 'brand-mark' }), h('span', { className: 'brand-name' }, 'NurtuRealm')))));
   const pages = [
     { path: 'phuong-phap', Page: MethodPage, title: 'Phương pháp — NurtuRealm', description: 'Cách NurtuRealm tính âm lịch Việt Nam, múi giờ lịch sử, bản đồ sao, Tử Vi, Bát Tự, thần số học và Ma Trận Định Mệnh; nguồn và giấy phép.' },
     { path: 'do-tin-cay', Page: ReliabilityPage, title: 'Về độ tin cậy — NurtuRealm', description: 'Nghiên cứu khoa học nói gì về chiêm tinh và các hệ thống bói toán, và vì sao NurtuRealm không đưa ra lời đoán đáng sợ.' },
@@ -26,11 +31,21 @@ try {
       .replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${description}" />`)
       .replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${title}" />`)
       .replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${description}" />`)
-      .replace('<div id="root"></div>', `<div id="root">${renderToString(createElement(Page))}</div>`);
+      .replace('<div id="root"></div>', `<div id="root">${bar}${renderToString(h(Page))}</div>`);
     // <page>.html is served at /<page> by Vercel (cleanUrls) and by vite preview.
     writeFileSync(join(dist, `${path}.html`), html);
     console.log(`prerendered /${path}`);
   }
+  writeFileSync(join(dist, 'index.html'), template.replace('<div id="root"></div>', `<div id="root">${bar}</div>`));
 } finally {
   await vite.close();
 }
+
+// Code, styles and the Vietnamese and basic Latin fonts; other files (tarot pictures, rare accents) are kept once seen.
+const assets = readdirSync(join(dist, 'assets')).filter((f) => /\.(js|css)$/.test(f) || /^(han|be-vietnam-pro-(vietnamese|latin)-\d).*\.woff2$/.test(f)).map((f) => `/assets/${f}`);
+const sw = readFileSync(join(dist, 'sw.js'), 'utf8');
+const version = createHash('sha256').update(assets.join() + readFileSync(join(dist, 'index.html'))).digest('hex').slice(0, 10);
+const built = sw.replace("'laso-dev'", `'laso-${version}'`).replace('const ASSETS = [];', `const ASSETS = ${JSON.stringify(assets)};`);
+if (!built.includes(version) || !built.includes(assets[0])) throw new Error('sw.js: placeholders not found');
+writeFileSync(join(dist, 'sw.js'), built);
+console.log(`service worker keeps ${assets.length} files`);

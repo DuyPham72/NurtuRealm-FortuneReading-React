@@ -1,7 +1,8 @@
 // English mode: every reading, the Tử Vi glossary and the matrix texts have an English twin that keeps the
 // placeholders and the content rules.
 import { describe, expect, it } from 'vitest';
-import { ENTRIES, EN } from './index.js';
+import { ENTRIES } from './index.js';
+import { EN } from './en-texts.js';
 import { TUVI_GLOSSARY, TUVI_GLOSSARY_EN, starEn } from './glossary.js';
 import { MATRIX_ZONES, KARMIC_LESSONS, KARMIC_TAILS, ZONE_EN, KARMIC_LESSONS_EN, KARMIC_TAILS_EN } from './rules.js';
 

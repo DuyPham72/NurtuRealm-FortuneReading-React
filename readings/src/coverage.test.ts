@@ -1,7 +1,7 @@
 // Coverage (brief §5): every key the rules can emit must resolve to an entry or an explicit fallback.
 // Also guards the content rules of brief §1.4–1.5 on every entry.
 import { describe, expect, it } from 'vitest';
-import { ENTRIES, resolve, allPossibleKeys, SYSTEMS, type SystemId } from './index.js';
+import { ENTRIES, KbEntry, resolve, allPossibleKeys, SYSTEMS, type SystemId } from './index.js';
 import { MATRIX_ZONES, KARMIC_LESSONS, KARMIC_TAILS } from './rules.js';
 import { TUVI_GLOSSARY } from './glossary.js';
 
@@ -31,6 +31,7 @@ describe('coverage', () => {
   });
 
   it('ids and keys are unique', () => {
+    for (const e of ENTRIES) KbEntry.parse(e);
     expect(new Set(ENTRIES.map((e) => e.key)).size).toBe(ENTRIES.length);
     expect(new Set(ENTRIES.map((e) => e.id)).size).toBe(ENTRIES.length);
   });

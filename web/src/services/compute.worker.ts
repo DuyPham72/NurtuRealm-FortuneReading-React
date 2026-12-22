@@ -5,7 +5,7 @@ import { destinyMatrix, type MatrixResult } from '@laso/engines/matrix';
 import { bazi, yearMonthPillars, type BaziResult } from '@laso/engines/bazi';
 import { westernChart, type WesternResult, type WesternOptions } from '@laso/engines/western';
 import { tuvi, type TuviResult, type TuviOptions } from '@laso/engines/tuvi';
-import { read, synthesize, numerologyRequests, matrixRequests, matrixZoneRequests, MATRIX_ZONES, baziRequests, baziPillarRequests, numerologyGridRequests, matrixYearRequests, westernRequests, westernMoreRequests, tuviRequests, type Reading, type ThemeSynthesis } from '@laso/readings';
+import { loadEn, read, synthesize, numerologyRequests, matrixRequests, matrixZoneRequests, MATRIX_ZONES, baziRequests, baziPillarRequests, numerologyGridRequests, matrixYearRequests, westernRequests, westernMoreRequests, tuviRequests, type Reading, type ThemeSynthesis } from '@laso/readings';
 
 export interface ComputeRequest {
   input: BirthInput;
@@ -40,7 +40,8 @@ export interface ComputeResult {
   /** Birth time unknown: the Bát Tự month (or year) pillar changes during that day. */
   monthPillarChange: boolean;
 }
-export type WorkerReply = { ok: true; result: ComputeResult } | { ok: false; error: string };
+/** `id` repeats the request's: replies can come out of order while the English texts are loading. */
+export type WorkerReply = { id: number } & ({ ok: true; result: ComputeResult } | { ok: false; error: string; loadFailed?: true });
 
 function compute(req: ComputeRequest): ComputeResult {
   const moment = normalizeBirth(req.input);
@@ -84,10 +85,15 @@ function compute(req: ComputeRequest): ComputeResult {
   return { moment, numerology: num, matrix: mat, bazi: bz, western: we, tuvi: tv, readings, matrixZones, westernMore, baziPillars, numerologyGrids: num ? { birth: read(numerologyGridRequests(num, 'birth'), L), name: read(numerologyGridRequests(num, 'name'), L), combined: read(numerologyGridRequests(num, 'combined'), L) } : null, synthesis: synthesize([...readings, ...extra]), signChange, monthPillarChange };
 }
 
-self.onmessage = (e: MessageEvent<ComputeRequest>) => {
+self.onmessage = async (e: MessageEvent<{ id: number; req: ComputeRequest }>) => {
+  const { id, req } = e.data;
+  const reply = (r: WorkerReply) => self.postMessage(r);
   try {
-    self.postMessage({ ok: true, result: compute(e.data) } satisfies WorkerReply);
+    if (req.lang === 'en') await loadEn();
+  } catch { reply({ id, ok: false, error: '', loadFailed: true }); return; }
+  try {
+    reply({ id, ok: true, result: compute(req) });
   } catch (err) {
-    self.postMessage({ ok: false, error: err instanceof Error ? err.message : String(err) } satisfies WorkerReply);
+    reply({ id, ok: false, error: err instanceof Error ? err.message : String(err) });
   }
 };

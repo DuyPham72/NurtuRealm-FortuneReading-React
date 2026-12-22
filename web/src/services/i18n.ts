@@ -1,4 +1,3 @@
-import { starEn } from '@laso/readings/glossary';
 // Two languages, Vietnamese by default. `?lang=en` (or `vi`) in the address wins over the stored choice, so README
 // screenshots can ask for English. Strings sit where they are used: t('tiếng Việt', 'English').
 // Switching reloads the page (every module reads LANG once), and the last input is restored after the reload.
@@ -173,9 +172,6 @@ export const relText = (vi: string) => {
   for (const [re, e] of REL_WORD) s = s.replace(re, e);
   return s.replace(/[\p{L}]+/gu, (w) => STEM_EN[w] ?? BRANCH_EN[w] ?? EL[w] ?? w);
 };
-
-/** A Tử Vi star name in English (Emperor, Sun, Y. Year Lord…). */
-export const starName = (vi: string) => t(vi, starEn(vi));
 
 const TEN_GOD_ABBR: Record<string, string> = {
   'Tỷ Kiên': 'F', 'Kiếp Tài': 'RW', 'Thực Thần': 'EG', 'Thương Quan': 'HO', 'Thiên Tài': 'IW', 'Chính Tài': 'DW', 'Thất Sát': '7K', 'Chính Quan': 'DO', 'Thiên Ấn': 'IR', 'Chính Ấn': 'DR',

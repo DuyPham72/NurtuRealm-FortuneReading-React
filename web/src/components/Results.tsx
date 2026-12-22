@@ -1,6 +1,7 @@
-import { t as tr, LANG, label, themeTitle, body, signName, sign, el, bright, palace, dignity, ganzhi, stemName, starName, engineLine, branchName, sumText, zoneName } from '../services/i18n';
+import { t as tr, LANG, label, themeTitle, body, signName, sign, el, bright, palace, dignity, ganzhi, stemName, engineLine, branchName, sumText, zoneName } from '../services/i18n';
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type Ref } from 'react';
 import { SYNTHESIS_NOTE, THEMES, type Theme } from '@laso/readings/vocab';
+import { starName } from '../services/stars';
 import type { ComputeResult } from '../services/compute.worker';
 import { DrumMark } from '../charts/DrumMark';
 import { SYSTEM_META, SYSTEM_ABOUT, TABS, RING_ORDER, fmtDeg, type TabId } from '../services/systems';
@@ -128,22 +129,6 @@ export interface ChartOptions {
 interface Props { result: ComputeResult; tab: TabId; onTab: (t: TabId) => void; opts: ChartOptions; onOpts: (o: ChartOptions) => void; onEdit: () => void }
 
 /** Same tab bar and chart area while the worker computes, so nothing shifts when results land. */
-export function ResultsSkeleton({ tab }: { tab: TabId }) {
-  return (
-    <>
-      <nav className="tabs" aria-label={tr('Hệ thống', 'Systems')}>
-        <div className="tabs-in">{TABS.map((t) => <span key={t.id} className="tab" aria-selected={tab === t.id}>{t.label}</span>)}</div>
-      </nav>
-      <main className="page" aria-busy="true">
-        <div className="split">
-          <div className="chart-col"><div className="skeleton-chart" /></div>
-          <section className="panel"><p className="hint">{tr('Đang tính lá số trên máy của bạn…', 'Drawing your chart on your device…')}</p></section>
-        </div>
-      </main>
-    </>
-  );
-}
-
 export function Results({ result, tab, onTab, opts, onOpts, onEdit }: Props) {
   // A sticky chart column taller than the window would hide its bottom until the page ends. Pin it by its
   // bottom instead (negative top): it scrolls with the page until its last part is in view, then stays.
@@ -500,8 +485,8 @@ function PalaceBody({ result, pal }: { result: ComputeResult; pal: Palace }) {
   );
 }
 
-// Hán glyphs only load when shown (the font CSS alone is ~150 KB of unicode ranges).
-const loadHan = () => import('@fontsource/noto-serif-tc/500.css');
+// Hán glyphs only load when shown.
+const loadHan = () => import('../fonts/han.css');
 function BaziTab({ result }: { result: ComputeResult }) {
   const b = result.bazi;
   // Hán labels are optional (brief §8); off by default so the CJK font only loads on request.
@@ -574,6 +559,14 @@ function NumerologyTab({ result, onEdit, opts, onOpts }: { result: ComputeResult
   const [cell, setCell] = useState<number | null>(null);
   const gridRef = useRef<HTMLHeadingElement>(null);
   const setGrid = (g: typeof grid) => { setGridRaw(g); setCell(null); };
+  // Phones: the numbers and each 3×3 chart are separate views, switched from a bar that stays at the top of the screen.
+  const [charts, setCharts] = useState(false);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const show = (g: typeof grid | null) => {
+    setCharts(g !== null);
+    if (g) setGrid(g);
+    requestAnimationFrame(() => { const el = bodyRef.current; if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); });
+  };
   const pickCell = (d: number) => {
     setCell((c) => (c === d ? null : d));
     const el = gridRef.current;
@@ -594,18 +587,34 @@ function NumerologyTab({ result, onEdit, opts, onOpts }: { result: ComputeResult
     </section>
   );
   const num = (n as unknown as Record<string, { value: number; display: string; steps: string }>)[sel]!;
-  // on a phone the 3×3 chart sits right above its own readings, so switching charts or cells needs no scrolling back
   const gridCard = (
         <section className="card" aria-label={GRID_LABEL[grid]}>
-        {!phone && <h3 className="card-title" id="grid-h">{GRID_LABEL[grid]}</h3>}
-        <div className="seg bgrid-seg" role="radiogroup" aria-label={tr('Chọn biểu đồ', 'Choose a chart')}>
+        <h3 className="card-title">{GRID_LABEL[grid]}</h3>
+        {!phone && <div className="seg bgrid-seg" role="radiogroup" aria-label={tr('Chọn biểu đồ', 'Choose a chart')}>
           {(['birth', 'name', 'combined'] as const).map((g) => <label key={g}><input type="radio" name="bgrid" checked={grid === g} onChange={() => setGrid(g)} />{GRID_SHORT[g]}</label>)}
-        </div>
+        </div>}
         <BirthGrid chart={grid === 'birth' ? n.chart : grid === 'name' ? n.nameChart : n.combinedChart} label={GRID_LABEL[grid]} source={GRID_SOURCE[grid]} selected={cell} onPick={pickCell} />
         <p className="chart-cap">{tr('Bấm vào một ô để xem ý nghĩa con số và các mũi tên đi qua nó', 'Press a cell for its number and the arrows through it')}</p>
         </section>
   );
+  const all = result.numerologyGrids?.[grid] ?? [];
+  const shown = cell ? all.filter((r) => r.requestedKey.startsWith(`numerology.grid.${cell}.`) || (r.requestedKey.startsWith('numerology.arrow.') && r.requestedKey.split('.')[3]!.split('-').includes(String(cell)))) : all;
+  const gridReadings = (
+    <>
+            <p className="hint" style={{ marginTop: phone ? 12 : -6, marginBottom: 10 }}>{cell ? <>{tr(`Số ${cell} và các mũi tên đi qua ô này.`, `Number ${cell} and the arrows through this cell.`)} <button type="button" className="linklike" onClick={() => setCell(null)}>{tr('Xem cả biểu đồ', 'Show the whole chart')}</button></> : <>{tr(`Mũi tên và số lần mỗi con số xuất hiện trên ${GRID_LABEL[grid].toLowerCase()}; bấm một ô trên lưới để xem riêng.`, `The arrows and how often each number appears on the ${GRID_LABEL[grid].toLowerCase()}; press a cell to see it alone.`)}</>}</p>
+            {shown.length ? <Readings items={shown} /> : <p className="hint">{tr(`Ô ${cell} trống và không có mũi tên nào đi qua.`, `Cell ${cell} is empty and no arrow runs through it.`)}</p>}
+    </>
+  );
   return (
+    <>
+    {phone && (
+      <div className="num-view"><div className="seg" role="radiogroup" aria-label={tr('Chọn chỉ số hoặc biểu đồ', 'Choose the numbers or a chart')}>
+        <label><input type="radio" name="numview" checked={!charts} onChange={() => show(null)} />{tr('Chỉ số', 'Numbers')}</label>
+        {(['birth', 'name', 'combined'] as const).map((g) => <label key={g}><input type="radio" name="numview" checked={charts && grid === g} onChange={() => show(g)} />{GRID_SHORT[g]}</label>)}
+      </div></div>
+    )}
+    <div className="num-body" ref={bodyRef}>
+    {phone && charts ? <section className="panel">{gridCard}{gridReadings}</section> : (
     <div className="split">
       <div className="chart-col">
         <section className="card" aria-labelledby="nums-h">
@@ -662,20 +671,17 @@ function NumerologyTab({ result, onEdit, opts, onOpts }: { result: ComputeResult
         <h3 className="section-title">{tr('Số nợ nghiệp', 'Karmic debt numbers')}</h3>
         {n.karmicDebts.length ? <Readings items={result.readings.filter((r) => r.system === 'numerology' && r.context.startsWith('Số nợ nghiệp'))} />
           : <p className="hint">{tr('Không có số nợ nghiệp (13, 14, 16, 19) trong các chỉ số chính.', 'No karmic debt number (13, 14, 16, 19) among the main numbers.')}</p>}
+        {!phone && <>
         <h3 className="section-title" ref={gridRef}>{GRID_LABEL[grid]}{cell ? ` · ${tr('ô', 'cell')} ${cell}` : ''}</h3>
-        {phone && gridCard}
-        {(() => {
-          const all = result.numerologyGrids?.[grid] ?? [];
-          const shown = cell ? all.filter((r) => r.requestedKey.startsWith(`numerology.grid.${cell}.`) || (r.requestedKey.startsWith('numerology.arrow.') && r.requestedKey.split('.')[3]!.split('-').includes(String(cell)))) : all;
-          return <>
-            <p className="hint" style={{ marginTop: -6, marginBottom: 10 }}>{cell ? <>{tr(`Số ${cell} và các mũi tên đi qua ô này.`, `Number ${cell} and the arrows through this cell.`)} <button type="button" className="linklike" onClick={() => setCell(null)}>{tr('Xem cả biểu đồ', 'Show the whole chart')}</button></> : <>{tr(`Mũi tên và số lần mỗi con số xuất hiện trên ${GRID_LABEL[grid].toLowerCase()}; bấm một ô trên lưới để xem riêng.`, `The arrows and how often each number appears on the ${GRID_LABEL[grid].toLowerCase()}; press a cell to see it alone.`)}</>}</p>
-            {shown.length ? <Readings items={shown} /> : <p className="hint">{tr(`Ô ${cell} trống và không có mũi tên nào đi qua.`, `Cell ${cell} is empty and no arrow runs through it.`)}</p>}
-          </>;
-        })()}
+        {gridReadings}
+        </>}
         <HowBox lines={LANG === 'en' ? [`Normalised name: ${n.normalizedName} (accents removed, đ → d).`, `Life path: ${n.options.lifePath === 'sum-all' ? 'all digits summed' : 'day, month and year reduced, then added'}.`, `Letter Y: ${n.options.y === 'auto' ? 'a vowel when the name part has no other vowel (LÝ), otherwise a consonant (NGUYỄN)' : n.options.y === 'vowel' ? 'always a vowel, as in Vietnamese (DUY, NGUYỄN, THÙY)' : 'always a consonant'}. Master numbers 11/22/33 kept in the final sum: ${n.options.keepMasters ? 'yes' : 'no'}.`, 'Name numbers: each part of the name is reduced to one digit before the parts are added.', 'Karmic debt: 13, 14, 16, 19, written as 19/1.', 'Name chart: each letter goes in the cell of its value (A=1 … I=9, J=1 …); the combined chart is birth date + name.', 'Pinnacles: month, day and birth year each reduced to one digit; pinnacle 1 = month + day, 2 = day + year, 3 = 1 + 2, 4 = month + year. Pinnacle 1 ends at 36 minus the (one-digit) life path, each later one lasts 9 years. Challenges: the same pairs, subtracted.', 'Balance: the sum of the initials of the full name. Hidden passion: the digit that appears most in the name. The personal year turns on 1 January; personal month = personal year + month.'] : [`Tên đã chuẩn hoá: ${n.normalizedName} (bỏ dấu, đ → d).`, `Đường đời: ${n.options.lifePath === 'sum-all' ? 'cộng tất cả chữ số' : 'rút gọn ngày, tháng, năm rồi cộng'}.`, `Chữ Y: ${n.options.y === 'auto' ? 'nguyên âm khi phần tên không có nguyên âm nào khác (LÝ), ngược lại là phụ âm (NGUYỄN)' : n.options.y === 'vowel' ? 'luôn là nguyên âm, như trong tiếng Việt (DUY, NGUYỄN, THÙY)' : 'luôn là phụ âm'}. Giữ số Master 11/22/33 ở tổng cuối: ${n.options.keepMasters ? 'có' : 'không'}.`, 'Số từ tên: mỗi phần của tên rút về một chữ số rồi mới cộng các phần.', 'Số nợ nghiệp: 13, 14, 16, 19, ghi dạng 19/1.', 'Biểu đồ tên: mỗi chữ cái của tên đặt vào ô của giá trị nó (A=1 … I=9, J=1 …); biểu đồ tổng hợp = ngày sinh + tên.', 'Đỉnh cao: tháng, ngày, năm sinh mỗi phần rút về một chữ số; đỉnh 1 = tháng + ngày, đỉnh 2 = ngày + năm, đỉnh 3 = đỉnh 1 + đỉnh 2, đỉnh 4 = tháng + năm. Đỉnh 1 kết thúc ở tuổi 36 trừ Đường đời (một chữ số), mỗi đỉnh sau dài 9 năm. Thử thách: cùng các cặp nhưng lấy hiệu.', 'Số cân bằng: tổng các chữ cái đầu của họ tên. Đam mê ẩn: chữ số xuất hiện nhiều nhất trong tên. Năm cá nhân đổi vào 1/1; tháng cá nhân = năm cá nhân + tháng.']} />
       </section>
       </div>
     </div>
+    )}
+    </div>
+    </>
   );
 }
 
