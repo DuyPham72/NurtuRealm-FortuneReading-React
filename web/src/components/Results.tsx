@@ -212,7 +212,7 @@ function Synthesis({ result }: { result: ComputeResult }) {
           <h3 className="card-title" id="agree-h">{tr('Các điểm cùng hướng', 'Where the systems agree')}</h3>
           {agreed.length === 0 ? <p className="agree-note">{tr('Chưa có nét nào được ba hệ thống cùng nói tới.', 'No trait is named by three systems yet.')}</p> : <>
           <p className="agree-note">{tr('Nét được ba hệ thống trở lên nói tới. Đây là gợi ý, không phải bằng chứng.', 'Traits named by three or more systems. An idea to think about, not proof.')}</p>
-          <ul className="agree-list">{agreed.map((x) => <li key={x.theme}><button type="button" aria-pressed={x.theme === sel} onClick={() => choose(x.theme)}><b>{THEME_SHORT[x.theme]}</b><span>{x.convergent.map((c) => label(c.label, c.text).replace(/ /g, '\u00a0')).join(' · ')}</span></button></li>)}</ul>
+          <ul className="agree-list">{agreed.map((x) => <li key={x.theme}><button type="button" aria-pressed={x.theme === sel} onClick={() => choose(x.theme)}><b>{THEME_SHORT[x.theme]}</b><span>{x.convergent.map((c, i, all) => <Fragment key={c.label}><span className="trait">{label(c.label, c.text)}{i < all.length - 1 && ' ·'}</span> </Fragment>)}</span></button></li>)}</ul>
           <Fold title={tr('Hệ thống nào nói tới nét nào?', 'Which system names which trait?')}>
           <table className="agree-grid">
             <caption className="visually-hidden">{tr('Hệ thống nào nói tới nét nào', 'Which systems name which trait')}</caption>

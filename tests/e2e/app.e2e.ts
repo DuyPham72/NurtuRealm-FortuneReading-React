@@ -105,6 +105,24 @@ test('a long word in the name does not widen the page', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
+test('phones: text at double size stays inside the page, and house numbers stay clear of planet names', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const tab of ['tong-hop', 'tuvi', 'western', 'numerology', 'matrix', 'bazi']) {
+    await open(page, `/?tab=${tab}`);
+    await expect(page.locator('.panel-head, .tv-cell').first()).toBeVisible();
+    if (tab === 'western') expect(await page.evaluate(() => {
+      const box = (q: string) => [...document.querySelectorAll(q)].map((e) => e.getBoundingClientRect()), names = box('.wheel-label');
+      return box('.house-num').filter((n) => names.some((l) => Math.min(n.right, l.right) - Math.max(n.left, l.left) > 1.5 && Math.min(n.bottom, l.bottom) - Math.max(n.top, l.top) > 4)).length;
+    })).toBe(0);
+    const over = await page.evaluate(() => {
+      const all = [...document.querySelectorAll<HTMLElement>('body *')].filter((e) => !e.closest('svg')), size = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
+      all.forEach((e, i) => { e.style.fontSize = `${size[i]! * 2}px`; });
+      return document.documentElement.scrollWidth - innerWidth;
+    });
+    expect(over, tab).toBeLessThanOrEqual(0);
+  }
+});
+
 test('the logo returns to the open tab and keeps it in the address', async ({ page }) => {
   await open(page, '/?tab=bazi');
   await page.getByRole('link', { name: 'Phương pháp' }).click();
