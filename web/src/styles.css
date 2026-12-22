@@ -421,7 +421,6 @@ table.data.age-cycle th, table.data.age-cycle td { padding: 6px 4px; }
 
 /* "Cùng hướng ở 9 chủ đề": every theme's agreements at once; the selected theme's row is lit. */
 .agree-note { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-.agree-none { color: var(--muted); }
 
 /* "Tuỳ chọn cho người đã biết": school settings folded away; the closed line names the choices in use. */
 .expert-opts { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 14px; }
@@ -757,21 +756,22 @@ html[lang="en"] .tv-minor .bad { text-align: left; }
 .readings:has(> .reading-row) { gap: 6px; }
 .sys-group { margin: 20px 0 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
 .panel-head + .sys-group { margin-top: 0; }
-.agree-honest { font-size: 14px; margin-bottom: 8px; }
+.agree-list { list-style: none; margin: 0; padding: 0; }
+.agree-list li { border-top: 1px solid var(--line); }
+.agree-list button { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; width: 100%; min-height: 44px; align-items: baseline; padding: 10px 8px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; line-height: 1.5; text-align: left; cursor: pointer; }
+.agree-list button:hover { background: var(--surface-2); }
+.agree-list button[aria-pressed='true'] { background: color-mix(in oklab, var(--bronze-soft) 65%, var(--surface)); }
 .agree-grid { width: 100%; max-width: 480px; table-layout: fixed; border-collapse: collapse; }
 .agree-grid thead :is(td, th) { vertical-align: bottom; padding-bottom: 6px; }
 .agree-grid thead th { width: 40px; font-size: 11px; font-weight: 600; line-height: 1.2; color: var(--muted); text-align: center; }
 .agree-grid tbody { border-top: 1px solid var(--line); }
-.agree-grid tbody.on { background: color-mix(in oklab, var(--bronze-soft) 65%, var(--surface)); }
 .agree-grid tbody th { text-align: left; font-weight: 400; font-size: 14px; padding: 4px 6px; }
+.agree-grid tbody th[scope=rowgroup] { padding-top: 9px; font-weight: 700; }
 .agree-grid tbody tr:last-child > * { padding-bottom: 9px; }
 .agree-grid td { text-align: center; }
-.agree-theme { min-height: 36px; border: 0; background: none; padding: 0; text-align: left; font-weight: 700; font-size: 14px; color: var(--ink); cursor: pointer; }
-.agree-theme { text-decoration: underline; text-underline-offset: 3px; }
-.agree-theme:hover { color: var(--bronze); }
 .agree-grid i { display: inline-block; vertical-align: middle; }
 .agree-grid i.yes { width: 10px; height: 10px; border-radius: 50%; background: var(--bronze); }
-.agree-grid i.no { width: 8px; height: 2px; background: var(--muted); }
+.agree-grid i.no { width: 8px; height: 2px; background: var(--line-strong); }
 .star-names { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 10px; font-size: 14px; }
 .star-names b { flex-basis: 100%; font-size: 13px; }
 .star-names span { font-weight: 600; }

@@ -228,7 +228,10 @@ test('Tổng hợp: one full card, the other readings are rows that open; the en
   await expect(row.locator('.row-explain')).toBeHidden();
   await row.locator('summary').click();
   await expect(row.locator('.row-explain')).toBeVisible();
-  await expect(page.getByText('Cùng hướng không phải bằng chứng', { exact: false })).toBeVisible();
+  await expect(page.getByText('Đây là gợi ý, không phải bằng chứng.')).toBeVisible();
+  await expect(page.locator('.agree-grid')).toBeHidden();
+  await page.getByText('Hệ thống nào nói tới nét nào?').click();
+  await expect(page.locator('.agree-grid')).toBeVisible();
   await page.getByRole('button', { name: /^Tiếp theo: Tử Vi/ }).click();
   await expect(page.getByRole('tab', { name: 'Tử Vi' })).toBeFocused();
   expect(await page.evaluate(() => scrollY)).toBe(0);

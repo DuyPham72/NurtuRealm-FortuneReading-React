@@ -181,7 +181,7 @@ function Synthesis({ result }: { result: ComputeResult }) {
   const [sel, setSel] = useState<Theme>('core');
   const t = result.synthesis.find((x) => x.theme === sel)!;
   const systems = RING_ORDER.filter((s) => t.bySystem[s]?.length);
-  const l = result.moment.lunar;
+  const l = result.moment.lunar, agreed = result.synthesis.filter((x) => x.convergent.length);
   // Phones: the theme chips ride along at the top of the screen while the readings scroll; choosing a theme from
   // further down brings the new readings to their start.
   const { phone, readRef, barRef, reveal } = usePinnedStrip(sel);
@@ -208,22 +208,23 @@ function Synthesis({ result }: { result: ComputeResult }) {
         </section>
         <section className="card agree-card" aria-labelledby="agree-h">
           <h3 className="card-title" id="agree-h">{tr('Các điểm cùng hướng', 'Where the systems agree')}</h3>
-          <p className="agree-note">{tr('Mỗi chấm là một hệ thống nói tới nét đó; gạch ngang là không nhắc tới. Chỉ hiện nét có từ ba hệ thống. Bấm tên chủ đề để đọc.', 'Each dot is a system that names the trait; a dash means it is not mentioned. Only traits named by three or more are shown. Press a theme name to read it.')}</p>
-          <p className="agree-honest">{tr('Cùng hướng không phải bằng chứng: cả năm hệ đều tính từ cùng một ngày sinh.', 'Agreement is not proof: all five start from the same birth date.')}</p>
-          {!result.synthesis.some((x) => x.convergent.length) && <p className="agree-none">{tr('Chưa có chủ đề nào được ba hệ thống cùng nói tới.', 'No theme is named by three systems yet.')}</p>}
-          {result.synthesis.some((x) => x.convergent.length) && <table className="agree-grid">
+          {agreed.length === 0 ? <p className="agree-note">{tr('Chưa có nét nào được ba hệ thống cùng nói tới.', 'No trait is named by three systems yet.')}</p> : <>
+          <p className="agree-note">{tr('Nét được ba hệ thống trở lên nói tới. Đây là gợi ý, không phải bằng chứng.', 'Traits named by three or more systems. An idea to think about, not proof.')}</p>
+          <ul className="agree-list">{agreed.map((x) => <li key={x.theme}><button type="button" aria-pressed={x.theme === sel} onClick={() => choose(x.theme)}><b>{THEME_SHORT[x.theme]}</b><span>{x.convergent.map((c) => label(c.label, c.text).replace(/ /g, '\u00a0')).join(' · ')}</span></button></li>)}</ul>
+          <Fold title={tr('Hệ thống nào nói tới nét nào?', 'Which system names which trait?')}>
+          <table className="agree-grid">
             <caption className="visually-hidden">{tr('Hệ thống nào nói tới nét nào', 'Which systems name which trait')}</caption>
             <thead><tr><td />{RING_ORDER.map((s) => <th key={s} scope="col"><span aria-hidden="true">{SYS_SHORT[s]}</span><span className="visually-hidden">{SYSTEM_META[s].label}</span></th>)}</tr></thead>
-            {result.synthesis.filter((x) => x.convergent.length).map((x) => (
-              <tbody key={x.theme} className={x.theme === sel ? 'on' : ''}>
-                <tr><th scope="rowgroup" colSpan={6}><button type="button" className="agree-theme" aria-pressed={x.theme === sel} onClick={() => choose(x.theme)}>{THEME_SHORT[x.theme]}</button></th></tr>
+            {agreed.map((x) => (
+              <tbody key={x.theme}>
+                <tr><th scope="rowgroup" colSpan={6}>{THEME_SHORT[x.theme]}</th></tr>
                 {x.convergent.map((c) => <tr key={c.label}><th scope="row">{label(c.label, c.text)}</th>{RING_ORDER.map((s) => { const yes = c.systems.includes(s); return <td key={s}><i className={yes ? 'yes' : 'no'} aria-hidden="true" /><span className="visually-hidden">{yes ? tr('có', 'yes') : tr('không', 'no')}</span></td>; })}</tr>)}
               </tbody>
             ))}
-          </table>}
-          <Fold title={tr('Vì sao không phải bằng chứng?', 'Why is it not proof?')}>
-            <p className="hint">{tr(SYNTHESIS_NOTE, 'When several systems “agree”, that does not prove a statement is true: they all start from the same birth date, and many general descriptions fit almost everyone (the Barnum or Forer effect). Take this as an idea to think about.')}</p>
+          </table>
+          <p className="hint">{tr(SYNTHESIS_NOTE, 'When several systems “agree”, that does not prove a statement is true: they all start from the same birth date, and many general descriptions fit almost everyone (the Barnum or Forer effect). Take this as an idea to think about.')}</p>
           </Fold>
+          </>}
         </section>
       </div>
       <div className="synth-read" ref={readRef}>
