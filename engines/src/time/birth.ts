@@ -1,46 +1,17 @@
 // Normalise raw form / URL input into one BirthMoment shared by every engine.
-import { z } from 'zod';
 import { jdnFromYmd, ymdFromJdn, isValidYmd } from './jdn.js';
 import { lunarFromJdn, jdnFromLunar, LUNAR_MIN_YEAR, LUNAR_MAX_YEAR, type LunarDate } from './lunar.js';
 import { pickCalendar, meridianOf, calendarLabel, type LunarCalendarUsed } from './calendar.js';
 import { wallToUtc, regionOfLat, nearDmz, zoneLabel, type ZoneSpec, type VnRegion } from './tz.js';
 import { trueSolarOffsetMinutes } from './solar-time.js';
 import type { Warning } from './warnings.js';
-
-const year = z.number().int().min(LUNAR_MIN_YEAR).max(LUNAR_MAX_YEAR);
-export const BirthInput = z.object({
-  date: z.discriminatedUnion('kind', [
-    z.object({ kind: z.literal('solar'), y: year, m: z.number().int().min(1).max(12), d: z.number().int().min(1).max(31) }),
-    z.object({ kind: z.literal('lunar'), y: year, m: z.number().int().min(1).max(12), d: z.number().int().min(1).max(30), leap: z.boolean() }),
-  ]),
-  time: z.object({ h: z.number().int().min(0).max(23), mi: z.number().int().min(0).max(59) }).nullable(),
-  gender: z.enum(['male', 'female']),
-  name: z.string().max(200).optional(),
-  place: z.object({
-    name: z.string().max(200),
-    lat: z.number().min(-90).max(90),
-    lon: z.number().min(-180).max(180),
-    country: z.enum(['VN', 'other']),
-    zone: z.string().max(64).optional(), // IANA zone for places outside Vietnam
-  }),
-  options: z.object({
-    /** Manual UTC offset in minutes; overrides the timezone lookup. */
-    utcOffsetMinutes: z.number().min(-720).max(840).optional(),
-    /** Force the Vietnamese region (north/south) for the 1954–1975 timezone and calendar rules. */
-    vnRegion: z.enum(['north', 'south']).optional(),
-    lunarCalendar: z.enum(['auto', 'vn-utc7', 'vn-utc8', 'cn']).default('auto'),
-    /** Use true solar time for the chart day/hour (Bát Tự, Tử Vi). Off by default. */
-    trueSolarTime: z.boolean().default(false),
-    /** 23:00–23:59 belongs to the next day (giờ Tý đầu ngày) — common Vietnamese practice. */
-    lateZiNextDay: z.boolean().default(true),
-  }).default({ lunarCalendar: 'auto', trueSolarTime: false, lateZiNextDay: true }),
-});
-export type BirthInput = z.input<typeof BirthInput>;
+import type { BirthInput, ParsedBirthInput } from './schema.js';
+export type { BirthInput };
 
 export interface WallTime { y: number; m: number; d: number; h: number; mi: number }
 
 export interface BirthMoment {
-  input: z.output<typeof BirthInput>;
+  input: ParsedBirthInput;
   timeKnown: boolean;
   /** Civil (clock) time at the birthplace. With unknown time, h/mi are 12:00 placeholders. */
   civil: WallTime;
@@ -67,10 +38,45 @@ export const hourBranch = (h: number) => Math.floor(((h + 1) % 24) / 2);
 
 export class BirthInputError extends Error {}
 
+/** Checks untrusted input (the form, or what an older version saved) and fills in the defaults; the rules are those of schema.ts. */
+export function parseBirth(raw: unknown): ParsedBirthInput {
+  type Obj = Record<string, unknown>;
+  const need = (ok: boolean, path: string) => { if (!ok) throw new BirthInputError(`${path}: invalid`); };
+  const obj = (v: unknown, path: string) => { need(typeof v === 'object' && v !== null && !Array.isArray(v), path); return v as Obj; };
+  const num = (o: Obj, k: string, min: number, max: number, path: string, int = true) => {
+    const v = o[k];
+    need(typeof v === 'number' && v >= min && v <= max && (!int || Number.isInteger(v)), `${path}.${k}`);
+    return v as number;
+  };
+  const str = (o: Obj, k: string, max: number, path: string) => { need(typeof o[k] === 'string' && (o[k] as string).length <= max, path); return o[k] as string; };
+  const oneOf = <T extends string>(v: unknown, all: readonly T[], path: string) => { need(all.includes(v as T), path); return v as T; };
+  const bool = (v: unknown, path: string) => { need(typeof v === 'boolean', path); return v as boolean; };
+
+  const r = obj(raw, 'input'), d = obj(r.date, 'date'), p = obj(r.place, 'place'), o = r.options === undefined ? {} : obj(r.options, 'options');
+  const kind = oneOf(d.kind, ['solar', 'lunar'], 'date.kind');
+  const ymd = { y: num(d, 'y', LUNAR_MIN_YEAR, LUNAR_MAX_YEAR, 'date'), m: num(d, 'm', 1, 12, 'date'), d: num(d, 'd', 1, kind === 'solar' ? 31 : 30, 'date') };
+  const t = r.time === null ? null : obj(r.time, 'time');
+  return {
+    date: kind === 'solar' ? { kind, ...ymd } : { kind, ...ymd, leap: bool(d.leap, 'date.leap') },
+    time: t && { h: num(t, 'h', 0, 23, 'time'), mi: num(t, 'mi', 0, 59, 'time') },
+    gender: oneOf(r.gender, ['male', 'female'], 'gender'),
+    ...(r.name === undefined ? {} : { name: str(r, 'name', 200, 'name') }),
+    place: {
+      name: str(p, 'name', 200, 'place.name'), lat: num(p, 'lat', -90, 90, 'place', false), lon: num(p, 'lon', -180, 180, 'place', false),
+      country: oneOf(p.country, ['VN', 'other'], 'place.country'), ...(p.zone === undefined ? {} : { zone: str(p, 'zone', 64, 'place.zone') }),
+    },
+    options: {
+      ...(o.utcOffsetMinutes === undefined ? {} : { utcOffsetMinutes: num(o, 'utcOffsetMinutes', -720, 840, 'options', false) }),
+      ...(o.vnRegion === undefined ? {} : { vnRegion: oneOf(o.vnRegion, ['north', 'south'] as const, 'options.vnRegion') }),
+      lunarCalendar: oneOf(o.lunarCalendar === undefined ? 'auto' : o.lunarCalendar, ['auto', 'vn-utc7', 'vn-utc8', 'cn'], 'options.lunarCalendar'),
+      trueSolarTime: bool(o.trueSolarTime === undefined ? false : o.trueSolarTime, 'options.trueSolarTime'),
+      lateZiNextDay: bool(o.lateZiNextDay === undefined ? true : o.lateZiNextDay, 'options.lateZiNextDay'),
+    },
+  };
+}
+
 export function normalizeBirth(raw: unknown): BirthMoment {
-  const parsed = BirthInput.safeParse(raw);
-  if (!parsed.success) throw new BirthInputError(parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; '));
-  const input = parsed.data;
+  const input = parseBirth(raw);
   const { place, options } = input;
   const warnings: Warning[] = [];
   const vnRegion = place.country === 'VN' ? (options.vnRegion ?? regionOfLat(place.lat)) : undefined;

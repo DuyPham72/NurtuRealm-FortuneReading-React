@@ -430,3 +430,17 @@ test('privacy page: static HTML for the app stores, both languages, linked from 
   await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
   expect(problems).toEqual([]);
 });
+
+test('404 page: readable, no app code, leads home; the sitemap lists pages that exist', async ({ page, request }) => {
+  const problems = guard(page);
+  const html = await (await request.get('/404.html')).text();
+  expect(html).not.toContain('<script');
+  await page.goto('/404.html');
+  await expect(page.getByRole('heading', { level: 1, name: 'Không tìm thấy trang này' })).toBeVisible();
+  await page.getByRole('link', { name: /Về trang chủ/ }).click();
+  await expect(page.getByRole('button', { name: 'Lập lá số' })).toBeVisible();
+  const paths = [...(await (await request.get('/sitemap.xml')).text()).matchAll(/<loc>https:\/\/[^/]+(\/.*?)<\/loc>/g)].map((m) => m[1]!);
+  expect(paths).toHaveLength(4);
+  for (const p of paths.slice(1)) expect(await (await request.get(p)).text()).toContain('class="prose"');
+  expect(problems).toEqual([]);
+});

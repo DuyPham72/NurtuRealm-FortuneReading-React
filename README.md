@@ -157,7 +157,7 @@ NurtuRealm-FortuneReading-React/
 │           ├── storage.ts       # localStorage only
 │           └── systems.ts       # Tab order, ring order and colour per system
 │
-├── engines/                     # THE CALCULATION ENGINES (pure TypeScript, zod-validated output)
+├── engines/                     # THE CALCULATION ENGINES (pure TypeScript; their schemas are checked by the tests)
 │   └── src/
 │       ├── time/                # Vietnamese lunar calendar, historical time zones, true solar time, places
 │       ├── tuvi/                # Tử Vi: palaces, 109 stars, brightness, Tứ Hóa, đại/tiểu hạn
@@ -212,10 +212,9 @@ Reference charts were fetched with made-up birth dates only (`tools/reference-ch
 
 - **TypeScript** – Engines, readings and app in one typed monorepo (npm workspaces)
 - **astronomy-engine** – Sun, Moon and planet positions, solar terms, new moons
-- **zod** – Schema for every engine result and every reading entry
 - **React + Vite** – The app; charts are hand-written SVG
 - **Web Worker** – All calculations off the main thread
-- **Vitest + fast-check** – Unit, golden and property tests; **Playwright** – end-to-end tests
+- **Vitest + fast-check + zod** – Unit, golden and property tests, with a schema for every engine result and reading (zod is a test tool only, not part of the app); **Playwright** – end-to-end tests
 - **Vercel** – Static hosting with a strict Content-Security-Policy
 
 ---
@@ -224,8 +223,8 @@ Reference charts were fetched with made-up birth dates only (`tools/reference-ch
 
 | Check | Result |
 |---|---|
-| Unit, golden and property tests | 1,634 passing |
-| End-to-end tests (desktop + phone, real CSP, offline) | 58 passing |
+| Unit, golden and property tests | 1,635 passing |
+| End-to-end tests (desktop + phone, real CSP, offline) | 60 passing |
 | Reading coverage | 628 texts cover 1,675 / 1,675 possible results, none by a placeholder |
 | Tử Vi vs tuvi.cohoc.net | 40 / 40 charts match on every star position |
 | Thần số học vs hand-worked worksheets | 3 / 3 people match on all 7 numbers |
@@ -339,8 +338,8 @@ For commercial use, contact the author for a separate license.
 ---
 
 ## Acknowledgements
-NurtuRealm builds on [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT), [zod](https://github.com/colinhacks/zod)
-(MIT) and [React](https://react.dev) (MIT). The Tử Vi placement rules are ported from
+NurtuRealm builds on [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT) and
+[React](https://react.dev) (MIT). The Tử Vi placement rules are ported from
 [lasotuvi](https://github.com/doanguyen/lasotuvi) (MIT, © 2016 doanguyen), with three corrections found against the
 verses and [tuvi.cohoc.net](https://tuvi.cohoc.net). Place names come from [GeoNames](https://www.geonames.org)
 (CC BY 4.0). Fonts: Be Vietnam Pro and Noto Serif TC (OFL-1.1). The lunar calendar follows the rules published by

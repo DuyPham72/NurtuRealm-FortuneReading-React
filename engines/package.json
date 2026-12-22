@@ -14,7 +14,9 @@
     "./time/places": "./src/time/places.ts"
   },
   "dependencies": {
-    "astronomy-engine": "^2.1.19",
+    "astronomy-engine": "^2.1.19"
+  },
+  "devDependencies": {
     "zod": "^4.6.7"
   }
 }

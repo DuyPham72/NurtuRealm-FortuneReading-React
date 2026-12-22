@@ -1,7 +1,8 @@
 // Coverage (brief §5): every key the rules can emit must resolve to an entry or an explicit fallback.
 // Also guards the content rules of brief §1.4–1.5 on every entry.
 import { describe, expect, it } from 'vitest';
-import { ENTRIES, KbEntry, resolve, allPossibleKeys, SYSTEMS, type SystemId } from './index.js';
+import { KbEntry } from './schema.js';
+import { ENTRIES, resolve, allPossibleKeys, SYSTEMS, type SystemId } from './index.js';
 import { MATRIX_ZONES, KARMIC_LESSONS, KARMIC_TAILS } from './rules.js';
 import { TUVI_GLOSSARY } from './glossary.js';
 

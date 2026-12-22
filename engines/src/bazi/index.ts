@@ -2,7 +2,6 @@
 // computed with astronomy-engine); day and hour pillars follow the birthplace clock chosen in
 // BirthMoment (civil or true solar time, giờ Tý rule already applied).
 import * as A from 'astronomy-engine';
-import { z } from 'zod';
 import type { BirthMoment } from '../time/index.js';
 import {
   STEMS, STEMS_HAN, BRANCHES, BRANCHES_HAN, ELEMENTS, HIDDEN_STEMS, NAYIN, NAYIN_HAN, NAYIN_ELEMENT, TEN_GODS,
@@ -10,50 +9,8 @@ import {
 } from './ganzhi.js';
 import { LIFE_STAGES, lifeStage, voidBranches, relations } from './relations.js';
 
-export const BaziOptions = z.object({
-  /** Weights for hidden stems by position (main, middle, residual) when counting elements. */
-  hiddenWeights: z.tuple([z.number().min(0), z.number().min(0), z.number().min(0)]).default([1, 0.5, 0.3]),
-  /** Season factor for the month branch in the strength score. */
-  monthFactor: z.number().min(1).max(5).default(2),
-  /** Year for lưu niên. */
-  forYear: z.number().int().min(1800).max(2300).optional(),
-});
-export type BaziOptions = z.input<typeof BaziOptions>;
-
-const Pillar = z.object({
-  stem: z.number().int(), branch: z.number().int(), name: z.string(), han: z.string(),
-  nayin: z.string(), nayinHan: z.string(), nayinElement: z.string(),
-  /** Thập thần of the stem relative to the day master (null for the day pillar itself). */
-  tenGod: z.string().nullable(),
-  hidden: z.array(z.object({ stem: z.string(), han: z.string(), tenGod: z.string() })),
-  /** Thập nhị trường sinh: the day master's life stage on this pillar's branch. */
-  lifeStage: z.string(),
-  /** The branch is one of the day pillar's two void branches (không vong). */
-  void: z.boolean(),
-});
-export type Pillar = z.infer<typeof Pillar>;
-
-export const BaziResult = z.object({
-  pillars: z.object({ year: Pillar, month: Pillar, day: Pillar, hour: Pillar.nullable() }),
-  dayMaster: z.object({ stem: z.string(), element: z.string(), yang: z.boolean() }),
-  /** Không vong of the day pillar (the two branches left over in its ten-day group). */
-  voidBranches: z.array(z.string()),
-  /** Hợp, xung, hình, hại, phá among the pillars' stems and branches. */
-  relations: z.array(z.object({ kind: z.string(), tone: z.enum(['hợp', 'xung']), pillars: z.array(z.enum(['year', 'month', 'day', 'hour'])), text: z.string() })),
-  elements: z.record(z.string(), z.number()),
-  strength: z.object({ score: z.number(), verdict: z.enum(['vượng', 'nhược']), method: z.string() }),
-  /** Gợi ý dụng thần: element groups that balance the day master; a suggestion, not a ruling. */
-  usefulElements: z.object({ elements: z.array(z.string()), reason: z.string() }),
-  luck: z.object({
-    forward: z.boolean(),
-    start: z.object({ years: z.number().int(), months: z.number().int(), days: z.number().int(), ageYears: z.number() }),
-    /** 10-year periods; startYear is the solar year in which the period begins. */
-    periods: z.array(z.object({ name: z.string(), han: z.string(), startAge: z.number(), startYear: z.number().int() })),
-  }),
-  annual: z.object({ year: z.number().int(), name: z.string(), han: z.string() }).optional(),
-  method: z.array(z.string()),
-});
-export type BaziResult = z.infer<typeof BaziResult>;
+import type { FullBaziOptions, BaziOptions, BaziResult, Pillar } from './schema.js';
+export type { BaziOptions, BaziResult, Pillar };
 
 const sunLon = (d: Date) => A.SunPosition(d).elon;
 
@@ -81,7 +38,7 @@ function adjacentJie(utc: Date, next: boolean): Date {
 }
 
 export function bazi(m: BirthMoment, rawOpts: BaziOptions = {}): BaziResult {
-  const o = BaziOptions.parse(rawOpts);
+  const o = { hiddenWeights: [1, 0.5, 0.3], monthFactor: 2, ...rawOpts } as FullBaziOptions;
   const utc = new Date(m.utc);
   const ym = yearMonthPillars(utc);
   const day = dayPillar(m.chart.jdn);
@@ -157,17 +114,17 @@ export function bazi(m: BirthMoment, rawOpts: BaziOptions = {}): BaziResult {
   ];
   if (!hour) method.push('Không rõ giờ sinh: chỉ có 3 trụ.');
 
-  return BaziResult.parse({
+  return {
     pillars,
-    dayMaster: { stem: STEMS[dm], element: ELEMENTS[dmEl], yang: isYang(dm) },
-    voidBranches: voids.map((b) => BRANCHES[b]),
+    dayMaster: { stem: STEMS[dm]!, element: ELEMENTS[dmEl]!, yang: isYang(dm) },
+    voidBranches: voids.map((b) => BRANCHES[b]!),
     relations: relations({ year: ym.year, month: ym.month, day, ...(hour ? { hour } : {}) }),
     elements: Object.fromEntries(ELEMENTS.map((e, i) => [e, Math.round(count[i]! * 100) / 100])),
-    strength: { score, verdict: strong ? 'vượng' : 'nhược', method: method[3] },
+    strength: { score, verdict: strong ? 'vượng' : 'nhược', method: method[3]! },
     usefulElements,
     luck: { forward, start: { years, months, days, ageYears: Math.round(ageYears * 1000) / 1000 }, periods },
     ...(annual ? { annual } : {}),
     method,
-  });
+  };
 }
 

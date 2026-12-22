@@ -1,5 +1,6 @@
 // Knowledge base: entries, key resolution, readings and the cross-system synthesis.
-import { LABELS, OPPOSITES, SYSTEMS, THEMES, type KbEntry, type Label, type Reading, type SystemId, type Theme } from './schema.js';
+import { LABELS, OPPOSITES, SYSTEMS, THEMES, type Label, type SystemId, type Theme } from './vocab.js';
+import type { KbEntry, Reading } from './schema.js';
 import { type Request, NUM_EN } from './rules.js';
 import type { EnText } from './en-texts.js';
 import numerology from '../data/numerology.json' with { type: 'json' };
@@ -8,7 +9,8 @@ import bazi from '../data/bazi.json' with { type: 'json' };
 import western from '../data/western.json' with { type: 'json' };
 import tuvi from '../data/tuvi.json' with { type: 'json' };
 
-export * from './schema.js';
+export * from './vocab.js';
+export type { KbEntry, Reading } from './schema.js';
 export * from './rules.js';
 
 /** Checked against the schema in coverage.test.ts, not again on every visit. */

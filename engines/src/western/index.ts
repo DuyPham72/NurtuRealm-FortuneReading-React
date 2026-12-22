@@ -1,7 +1,6 @@
 // Western natal chart: tropical, geocentric, apparent positions (true equinox of date) from
 // astronomy-engine; angles and houses computed here. Accuracy vs Swiss Ephemeris: see western.test.ts.
 import * as A from 'astronomy-engine';
-import { z } from 'zod';
 import type { BirthMoment, Warning } from '../time/index.js';
 
 export const BODIES = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'] as const;
@@ -36,31 +35,10 @@ export function dignity(body: string, sign: number): string | null {
 export const ASPECTS = { conjunction: 0, opposition: 180, trine: 120, square: 90, sextile: 60, quincunx: 150, semisextile: 30 } as const;
 type AspectName = keyof typeof ASPECTS;
 
-export const WesternOptions = z.object({
-  houseSystem: z.enum(['placidus', 'wholeSign', 'equal']).default('placidus'),
-  orbs: z.object({
-    conjunction: z.number().min(0).max(15).default(8), opposition: z.number().min(0).max(15).default(8),
-    trine: z.number().min(0).max(15).default(7), square: z.number().min(0).max(15).default(7),
-    sextile: z.number().min(0).max(15).default(5), quincunx: z.number().min(0).max(15).default(3),
-    semisextile: z.number().min(0).max(15).default(2),
-  }).default({ conjunction: 8, opposition: 8, trine: 7, square: 7, sextile: 5, quincunx: 3, semisextile: 2 }),
-  minorAspects: z.boolean().default(false),
-});
-export type WesternOptions = z.input<typeof WesternOptions>;
+import type { FullWesternOptions, WesternOptions, WesternResult } from './schema.js';
+export type { WesternOptions, WesternResult };
 
-const Position = z.object({ body: z.string(), name: z.string(), lon: z.number(), speed: z.number(), retrograde: z.boolean(), sign: z.number().int(), signName: z.string(), degree: z.number(), house: z.number().int().nullable(), dignity: z.string().nullable() });
-export const WesternResult = z.object({
-  positions: z.array(Position),
-  angles: z.object({ asc: z.number(), mc: z.number() }).nullable(),
-  houses: z.object({ system: z.string(), cusps: z.array(z.number()) }).nullable(),
-  aspects: z.array(z.object({ a: z.string(), b: z.string(), type: z.string(), orb: z.number(), applying: z.boolean() })),
-  distribution: z.object({ element: z.record(z.string(), z.number()), modality: z.record(z.string(), z.number()) }),
-  /** Ruler of each house cusp's sign, and the house each ruler sits in. */
-  houseRulers: z.array(z.object({ house: z.number().int(), sign: z.string(), modern: z.string(), traditional: z.string(), modernIn: z.number().int().nullable(), traditionalIn: z.number().int().nullable() })).nullable(),
-  warnings: z.array(z.object({ code: z.string(), message: z.string() })),
-  method: z.array(z.string()),
-});
-export type WesternResult = z.infer<typeof WesternResult>;
+const ORBS: Record<AspectName, number> = { conjunction: 8, opposition: 8, trine: 7, square: 7, sextile: 5, quincunx: 3, semisextile: 2 };
 
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const norm = (x: number) => ((x % 360) + 360) % 360;
@@ -153,7 +131,7 @@ const houseOf = (lon: number, cusps: number[]) => {
 
 // --- chart -----------------------------------------------------------------------------------
 export function westernChart(m: BirthMoment, rawOpts: WesternOptions = {}): WesternResult {
-  const o = WesternOptions.parse(rawOpts);
+  const o = { houseSystem: 'placidus', minorAspects: false, ...rawOpts, orbs: { ...ORBS, ...rawOpts.orbs } } as FullWesternOptions;
   const d = new Date(m.utc), { lat, lon } = m.input.place;
   const warnings: Warning[] = [];
   const method = ['Hoàng đạo nhiệt đới, địa tâm, vị trí biểu kiến (xuân phân thật của ngày) — astronomy-engine (MIT).'];
@@ -216,5 +194,5 @@ export function westernChart(m: BirthMoment, rawOpts: WesternOptions = {}): West
     : null;
   method.push(`Orb: ${kinds.map((k) => `${k} ${o.orbs[k]}°`).join(', ')}. Áp sát/rời xa theo vận tốc tức thời.`);
 
-  return WesternResult.parse({ positions, angles: ang, houses: cusps ? { system, cusps } : null, aspects, distribution: { element, modality }, houseRulers, warnings, method });
+  return { positions, angles: ang, houses: cusps ? { system, cusps } : null, aspects, distribution: { element, modality }, houseRulers, warnings, method };
 }

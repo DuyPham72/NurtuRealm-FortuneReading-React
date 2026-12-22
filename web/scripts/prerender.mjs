@@ -1,5 +1,6 @@
 // After `vite build`: write static HTML for the content pages so search engines get real text.
 // Every page also gets the top bar, so the first paint is not an empty page and the text does not jump when the app starts.
+// It also writes 404.html (Vercel shows it for unknown addresses) and sitemap.xml.
 // Last, it writes the list of files the service worker keeps for offline use.
 // The client app replaces this markup on load (no hydration needed: the pages are static prose).
 import { createServer } from 'vite';
@@ -37,6 +38,20 @@ try {
     console.log(`prerendered /${path}`);
   }
   writeFileSync(join(dist, 'index.html'), template.replace('<div id="root"></div>', `<div id="root">${bar}</div>`));
+
+  // The 404 page has no app code: the app would show the form instead.
+  const notFound = h('main', { className: 'page' }, h('article', { className: 'prose' },
+    h('h1', null, 'Không tìm thấy trang này'),
+    h('p', null, 'Địa chỉ có thể đã bị gõ nhầm hoặc trang đã được đổi chỗ.'),
+    h('p', { lang: 'en' }, 'This page was not found. The address may be wrong, or the page may have moved.'),
+    h('p', null, h('a', { className: 'btn primary', href: '/' }, 'Về trang chủ · Home'))));
+  writeFileSync(join(dist, '404.html'), template
+    .replace(/<title>.*?<\/title>/, '<title>Không tìm thấy trang — NurtuRealm</title>')
+    .replace(/\s*<(script type="module"|link rel="modulepreload")[^>]*>(<\/script>)?/g, '')
+    .replace('<div id="root"></div>', `<div id="root">${bar}${renderToString(notFound)}</div>`));
+
+  const urls = ['', ...pages.map((p) => p.path)].map((p) => `  <url><loc>https://nurturealm.vercel.app/${p}</loc></url>`);
+  writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 } finally {
   await vite.close();
 }

@@ -66,7 +66,6 @@ describe('master numbers', () => {
 
 describe('input validation', () => {
   it('rejects names without letters', () => expect(() => numerology({ ...base, fullName: '123' })).toThrow(/no letters/));
-  it('rejects month 13', () => expect(() => numerology({ ...base, birth: { y: 1990, m: 13, d: 1 } })).toThrow());
 });
 
 // The project's reference worksheet (three worked examples), every number as written there.
