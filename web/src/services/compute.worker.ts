@@ -1,4 +1,4 @@
-// Runs every engine off the main thread. Input is untrusted (form or URL fragment): normalizeBirth validates it.
+// Runs every engine off the main thread. Input is untrusted (the form or saved data): normalizeBirth validates it.
 import { normalizeBirth, type BirthInput, type BirthMoment } from '@laso/engines/time';
 import { numerology, type NumerologyResult, type NumerologyInput } from '@laso/engines/numerology';
 import { destinyMatrix, type MatrixResult } from '@laso/engines/matrix';

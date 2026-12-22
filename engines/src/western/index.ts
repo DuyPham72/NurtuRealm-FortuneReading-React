@@ -35,7 +35,7 @@ export function dignity(body: string, sign: number): string | null {
 export const ASPECTS = { conjunction: 0, opposition: 180, trine: 120, square: 90, sextile: 60, quincunx: 150, semisextile: 30 } as const;
 type AspectName = keyof typeof ASPECTS;
 
-import type { FullWesternOptions, WesternOptions, WesternResult } from './schema.js';
+import type { FullWesternOptions, WesternOptions, WesternResult } from './types.js';
 export type { WesternOptions, WesternResult };
 
 const ORBS: Record<AspectName, number> = { conjunction: 8, opposition: 8, trine: 7, square: 7, sextile: 5, quincunx: 3, semisextile: 2 };

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="t">How a bad prediction can come to feel true, and what NurtuRealm does instead</title>
+  <desc id="d">Top row: a bad prediction, we expect it, we feel it, we act on it, it seems to have come true. NurtuRealm leaves out the first step. Bottom row: a trait to notice, a question to think about, one small step to try.</desc>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8174"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9c5f24"/></marker>
+    <style>
+      .h { font-size: 21px; font-weight: 700; fill: #2f2a24; }
+      .t { font-size: 20px; font-weight: 700; fill: #2f2a24; }
+      .s { font-size: 17px; fill: #5c554b; }
+      .r { font-size: 15px; fill: #6b6458; }
+      .w { font-size: 20px; font-weight: 700; fill: #fff8ee; }
+      .v { font-size: 17px; fill: #fbe9d3; }
+    </style>
+  </defs>
+  <rect width="1200" height="560" rx="16" fill="#efece5"/>
+  <text class="h" x="40" y="52">How a bad prediction can come to feel true</text>
+  <rect x="40" y="78" width="200" height="142" rx="10" fill="#fbfaf7" stroke="#8a8174" stroke-width="2" stroke-dasharray="7 5"/>
+  <text class="t" x="140.0" y="114" text-anchor="middle">A bad prediction</text>
+  <text class="s" x="140.0" y="144" text-anchor="middle">“This will be</text>
+  <text class="s" x="140.0" y="167" text-anchor="middle">a bad year”</text>
+  <text class="r" x="140.0" y="202" text-anchor="middle">no evidence</text>
+  <path d="M243 149 H267" stroke="#8a8174" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="270" y="78" width="200" height="142" rx="10" fill="#fbfaf7" stroke="#cfc8bb" stroke-width="1.5"/>
+  <text class="t" x="370.0" y="114" text-anchor="middle">We expect it</text>
+  <text class="s" x="370.0" y="144" text-anchor="middle">Words alone can</text>
+  <text class="s" x="370.0" y="167" text-anchor="middle">cause fear</text>
+  <text class="r" x="370.0" y="202" text-anchor="middle">[1]</text>
+  <path d="M473 149 H497" stroke="#8a8174" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="500" y="78" width="200" height="142" rx="10" fill="#fbfaf7" stroke="#cfc8bb" stroke-width="1.5"/>
+  <text class="t" x="600.0" y="114" text-anchor="middle">We feel it</text>
+  <text class="s" x="600.0" y="144" text-anchor="middle">A vague worry is worse</text>
+  <text class="s" x="600.0" y="167" text-anchor="middle">than a clear one</text>
+  <text class="r" x="600.0" y="202" text-anchor="middle">[3, 4]</text>
+  <path d="M703 149 H727" stroke="#8a8174" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="730" y="78" width="200" height="142" rx="10" fill="#fbfaf7" stroke="#cfc8bb" stroke-width="1.5"/>
+  <text class="t" x="830.0" y="114" text-anchor="middle">We act on it</text>
+  <text class="s" x="830.0" y="144" text-anchor="middle">Less happy, a little</text>
+  <text class="s" x="830.0" y="167" text-anchor="middle">more careful</text>
+  <text class="r" x="830.0" y="202" text-anchor="middle">[7, 9]</text>
+  <path d="M933 149 H957" stroke="#8a8174" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="960" y="78" width="200" height="142" rx="10" fill="#fbfaf7" stroke="#cfc8bb" stroke-width="1.5"/>
+  <text class="t" x="1060.0" y="114" text-anchor="middle">“It came true!”</text>
+  <text class="s" x="1060.0" y="144" text-anchor="middle">We remember hits</text>
+  <text class="s" x="1060.0" y="167" text-anchor="middle">better than misses</text>
+  <text class="r" x="1060.0" y="202" text-anchor="middle">[10]</text>
+  <text class="r" x="1160" y="248" text-anchor="end">Each step has its own research. Nobody has tested the whole chain with a horoscope.</text>
+  <path d="M140 224 V300" stroke="#9c5f24" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="156" y="282" font-size="17" font-weight="700" fill="#8a4f1a">NurtuRealm leaves this step out</text>
+  <rect x="24" y="306" width="1152" height="230" rx="14" fill="#f7f5f0" stroke="#9c5f24" stroke-width="2"/>
+  <text class="h" x="48" y="346">What it offers instead</text>
+  <rect x="48" y="370" width="352" height="92" rx="10" fill="#8a4f1a"/>
+  <text class="w" x="224" y="408" text-anchor="middle">A trait to notice</text>
+  <text class="v" x="224" y="438" text-anchor="middle">“You like to plan ahead.”</text>
+  <path d="M402 416 H421" stroke="#9c5f24" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="424" y="370" width="352" height="92" rx="10" fill="#8a4f1a"/>
+  <text class="w" x="600" y="408" text-anchor="middle">A question to think about</text>
+  <text class="v" x="600" y="438" text-anchor="middle">“Do you leave room for rest?”</text>
+  <path d="M778 416 H797" stroke="#9c5f24" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="800" y="370" width="352" height="92" rx="10" fill="#8a4f1a"/>
+  <text class="w" x="976" y="408" text-anchor="middle">One small step to try</text>
+  <text class="v" x="976" y="438" text-anchor="middle">“Keep one evening free.”</text>
+  <text class="r" x="48" y="506">Made-up examples of the tone. A reading is something to think about, not a fact about the reader.</text>
+</svg>

@@ -3,7 +3,7 @@
 // Every point is checked against reference charts (golden tests); love/money lines, the health table and the
 // age cycle follow bandosao.me (13 charts, fetched 2026-11-28 by tools/reference-charts/fetch-bandosao.mjs).
 
-import type { MatrixInput, MatrixPoint, MatrixResult } from './schema.js';
+import type { MatrixInput, MatrixPoint, MatrixResult } from './types.js';
 export type { MatrixInput, MatrixPoint, MatrixResult };
 
 const digitSum = (n: number) => String(n).split('').reduce((s, c) => s + +c, 0);

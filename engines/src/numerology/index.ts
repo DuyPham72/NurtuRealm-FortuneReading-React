@@ -6,7 +6,7 @@
 //   karmic debt number 13, 14, 16 or 19 (19/1);
 // - Thái độ = day + month, reduced to 1–9; Trưởng thành = Đường đời + Sứ mệnh, each taken as one digit.
 
-import type { NumberResult, NumerologyInput, NumerologyResult } from './schema.js';
+import type { NumberResult, NumerologyInput, NumerologyResult } from './types.js';
 export type { NumberResult, NumerologyInput, NumerologyResult };
 
 export const KARMIC_DEBT = [13, 14, 16, 19] as const;

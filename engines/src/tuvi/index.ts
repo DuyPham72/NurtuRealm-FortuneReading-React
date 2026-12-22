@@ -34,7 +34,7 @@ export const TU_HOA = {
   ],
 } as const;
 
-import type { FullTuviOptions, TuviOptions, TuviResult } from './schema.js';
+import type { FullTuviOptions, TuviOptions, TuviResult } from './types.js';
 export type { TuviOptions, TuviResult };
 
 /** lasotuvi element codes → names. */

@@ -1,7 +1,7 @@
 // Coverage (brief §5): every key the rules can emit must resolve to an entry or an explicit fallback.
 // Also guards the content rules of brief §1.4–1.5 on every entry.
 import { describe, expect, it } from 'vitest';
-import { KbEntry } from './schema.js';
+import { LABELS } from './vocab.js';
 import { ENTRIES, resolve, allPossibleKeys, SYSTEMS, type SystemId } from './index.js';
 import { MATRIX_ZONES, KARMIC_LESSONS, KARMIC_TAILS } from './rules.js';
 import { TUVI_GLOSSARY } from './glossary.js';
@@ -31,8 +31,17 @@ describe('coverage', () => {
     expect(strict.filter((k) => resolve(k)!.key.endsWith('._fallback'))).toEqual([]);
   });
 
+  it('every entry is well formed', () => {
+    const bad = ENTRIES.filter((e) => !(
+      [e.id, e.key].every((s) => /^[a-z0-9_.:-]+$/.test(s)) && e.system in SYSTEMS && typeof e.school === 'string'
+      && [e.title, e.source, e.license_note].every((s) => typeof s === 'string' && s.length > 0)
+      && ([[e.summary, 300], [e.detail, 2000]] as const).every(([s, max]) => typeof s === 'string' && s.length > 0 && s.length <= max)
+      && ['neutral', 'supportive', 'challenge'].includes(e.tone) && ['draft', 'reviewed'].includes(e.status)
+      && Array.isArray(e.labels) && e.labels.length <= 4 && e.labels.every((l) => l in LABELS)));
+    expect(bad.map((e) => e.id)).toEqual([]);
+  });
+
   it('ids and keys are unique', () => {
-    for (const e of ENTRIES) KbEntry.parse(e);
     expect(new Set(ENTRIES.map((e) => e.key)).size).toBe(ENTRIES.length);
     expect(new Set(ENTRIES.map((e) => e.id)).size).toBe(ENTRIES.length);
   });

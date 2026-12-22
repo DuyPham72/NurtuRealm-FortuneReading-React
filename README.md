@@ -27,15 +27,37 @@ they disagree, with plain-language readings written for people who know nothing 
 
 ---
 
-## Behavioral Psychology: Why NurtuRealm Leaves Out the Negative
-**In short:** a bad prediction from a birth chart has no evidence behind it, may worry the reader, and gives them nothing
-useful to do. There may be a cost and we see no benefit, so NurtuRealm leaves it out.
+## No Fear by Design
+No birth chart has been shown to foresee illness, loss or a "bad year". Saying so can still cause worry, so NurtuRealm never
+does. This is an ethical choice informed by psychology, not something science has proved.
 
-This is an ethical choice informed by science, not something science has proved. We found no study showing that
-frightening predictions cause lasting harm. The full explanation, in Vietnamese and English, is on the app's
-**Về độ tin cậy** (On reliability) page.
+<p align="center">
+  <img src="demo/no-fear.svg" width="900" alt="A bad prediction can change what we expect, feel and do until it seems to have come true. NurtuRealm leaves the prediction out and offers a trait to notice, a question to think about and one small step to try." />
+</p>
 
-### Three sciences that fit together
+**Not all bad news is bad.** It is worth hearing when it passes three tests:
+
+| | Has evidence | Is about you | Tells you what to do |
+|---|:---:|:---:|:---:|
+| A smoke alarm | ✅ | ✅ | ✅ |
+| A doctor's test result | ✅ | ✅ | ✅ |
+| "This will be a bad year" | ❌ | ❌ | ❌ |
+
+**So the app follows these rules:**
+
+| Rule | Why |
+|---|---|
+| No death, illness, accident, divorce, money loss or "bad years" | Only the fear would be real |
+| The Health palace in Tử Vi is not read | A false alarm scares; false comfort may delay a doctor's visit |
+| A difficulty becomes something to practise | People can act on a small step, not on a threat [14] |
+| No "accuracy" figures and no remedies for sale | Nothing was measured, and fear should not be sold |
+
+An automated test checks every reading in both languages against a list of banned words.
+
+<details>
+<summary><b>The evidence, and what is still unknown</b></summary>
+
+#### Three sciences
 
 | Field | What it studies | What it adds here |
 |---|---|---|
@@ -43,11 +65,7 @@ frightening predictions cause lasting harm. The full explanation, in Vietnamese 
 | **Psychiatry** | When worry or sadness becomes suffering that needs care | Caution: an app cannot see who is reading |
 | **Neuroscience** | What happens in the brain and body | Shows that such an effect is possible, not that horoscopes cause harm |
 
-Together they suggest a chain. Each link has its own research, but nobody has tested the whole chain with a horoscope.
-
-> a prediction → what we expect → what we notice and feel → what we do → the feeling that "it came true"
-
-### What can happen when someone reads a bad prediction
+#### What can happen when someone reads a bad prediction
 
 1. **Words alone can cause fear.** People who were only *told* that a signal might bring an electric shock showed a
    measurable fear response to it, without ever feeling a shock [1]. In three horoscope experiments, readers of a
@@ -67,37 +85,25 @@ depression [11], and people with low mood tend to read unclear information about
 Doctors do give bad news, but it rests on medical tests and comes with support and a plan [13]. A line on a birth
 chart has none of these.
 
-### From research to each rule
+#### Real difficulties are not hidden
 
-| Rule in NurtuRealm | Reason |
-|---|---|
-| No predictions of death, illness, accidents, divorce or lost money | Charts have never been shown to foresee these; only the fear would remain |
-| No "bad years" | The belief itself may weigh on people |
-| The Health palace in Tử Vi is not read | A chart cannot examine anyone: a false alarm scares, false comfort may delay a doctor's visit |
-| Difficulties are named as something to practise | They are questions to think about, not facts about the reader |
-| Many readings give one small suggestion | Nobody can act on "something bad is coming"; planning when and how to act helps people follow through [14] |
-| No "accuracy" figures | There is no measurement behind such a number |
-| No remedies for sale | Announcing a danger and selling the cure is making money from fear |
+People who accept unpleasant feelings without judging themselves tend to have better mental health [15]. In experiments,
+pushing feelings down did not help, while looking at a situation from another angle helped somewhat [16]. Good promises must
+meet the same standard: a pleasant description that feels "very true of me" proves nothing [17], and good fortunes made men
+take more risks with money [18].
 
-An automated test checks every reading, the matrix texts and the Tử Vi star explanations, in both languages, against a list of banned words and fails if one appears.
-
-### This is not "ignore your problems"
-
-NurtuRealm leaves out **threats without evidence**, not real difficulties. People who accept unpleasant feelings without judging
-themselves tend to have better mental health [15]. In experiments, pushing feelings down did not help, while looking at a
-situation from another angle helped somewhat [16]. Bad news is worth hearing when it has evidence, is about you and tells you
-what to do. A smoke alarm does all three; a bad prediction from a birth date does not.
-
-Good promises must meet the same standard. A pleasant description that feels "very true of me" proves nothing [17], and good
-fortunes made men take more risks with money [18].
-
-### What points the other way, and what is unknown
+#### What points the other way, and what is unknown
 
 - Bad news does not always harm: in 18 trials, learning a genetic risk of disease did not make people more depressed or anxious [19].
 - One study found better mental health when a family member was in their "unlucky" year [20].
 - The brain is not simply "wired for the negative": a stronger response to unpleasant pictures appears only in some conditions [21].
 - NurtuRealm itself has not been tested in a study. It does not diagnose or treat anything. If worry or sadness lasts, or someone cannot stop
   checking their fortune, a doctor or mental health professional can help.
+- We found no study showing that frightening predictions cause lasting harm.
+
+The full explanation is on the app's **Về độ tin cậy** (On reliability) page, in Vietnamese and English.
+
+</details>
 
 <details>
 <summary>References</summary>
@@ -131,8 +137,9 @@ fortunes made men take more risks with money [18].
 ## Project Structure
 ```
 NurtuRealm-FortuneReading-React/
-├── vercel.json                  # Vercel: build command, output folder, security headers (CSP), SPA rewrite
+├── vercel.json                  # Vercel: build command, output folder, security headers (CSP)
 ├── codemagic.yaml               # Cloud build of the iOS app
+├── .github/workflows/test.yml   # Runs every test on each push
 ├── package.json                 # npm workspaces + root scripts (dev, build, test, e2e, typecheck)
 │
 ├── web/                         # THE WEB APP (Vite + React)
@@ -142,7 +149,7 @@ NurtuRealm-FortuneReading-React/
 │   ├── ios/                     # iOS app (Capacitor)
 │   ├── capacitor.config.json    # App name and id for both apps
 │   ├── scripts/
-│   │   ├── prerender.mjs        # After the build: static HTML for the content pages, offline file list
+│   │   ├── prerender.mjs        # After the build: static HTML for the content pages, 404 page, sitemap, offline file list
 │   │   └── make-icons.mjs       # Renders the app icons and the link preview image
 │   └── src/
 │       ├── App.tsx              # Routing, header
@@ -157,7 +164,7 @@ NurtuRealm-FortuneReading-React/
 │           ├── storage.ts       # localStorage only
 │           └── systems.ts       # Tab order, ring order and colour per system
 │
-├── engines/                     # THE CALCULATION ENGINES (pure TypeScript; their schemas are checked by the tests)
+├── engines/                     # THE CALCULATION ENGINES (pure TypeScript)
 │   └── src/
 │       ├── time/                # Vietnamese lunar calendar, historical time zones, true solar time, places
 │       ├── tuvi/                # Tử Vi: palaces, 109 stars, brightness, Tứ Hóa, đại/tiểu hạn
@@ -214,7 +221,9 @@ Reference charts were fetched with made-up birth dates only (`tools/reference-ch
 - **astronomy-engine** – Sun, Moon and planet positions, solar terms, new moons
 - **React + Vite** – The app; charts are hand-written SVG
 - **Web Worker** – All calculations off the main thread
-- **Vitest + fast-check + zod** – Unit, golden and property tests, with a schema for every engine result and reading (zod is a test tool only, not part of the app); **Playwright** – end-to-end tests
+- **Vitest + fast-check** – Unit, golden and property tests
+- **Playwright** – End-to-end tests on desktop and phone sizes
+- **GitHub Actions** – Runs every test on each push
 - **Vercel** – Static hosting with a strict Content-Security-Policy
 
 ---
@@ -223,7 +232,7 @@ Reference charts were fetched with made-up birth dates only (`tools/reference-ch
 
 | Check | Result |
 |---|---|
-| Unit, golden and property tests | 1,635 passing |
+| Unit, golden and property tests | 1,636 passing |
 | End-to-end tests (desktop + phone, real CSP, offline) | 60 passing |
 | Reading coverage | 628 texts cover 1,675 / 1,675 possible results, none by a placeholder |
 | Tử Vi vs tuvi.cohoc.net | 40 / 40 charts match on every star position |

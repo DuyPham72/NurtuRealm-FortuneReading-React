@@ -1,4 +1,4 @@
-// Zod-free constants shared by the kb and the UI (keeps zod out of the main bundle).
+// Constants shared by the kb and the UI; kept apart from the texts so the main bundle stays small.
 /** Shared themes for "Góc nhìn kết hợp" (brief §6). */
 export const THEMES = {
   core: 'Tính cách cốt lõi',

@@ -9,7 +9,7 @@ import {
 } from './ganzhi.js';
 import { LIFE_STAGES, lifeStage, voidBranches, relations } from './relations.js';
 
-import type { FullBaziOptions, BaziOptions, BaziResult, Pillar } from './schema.js';
+import type { FullBaziOptions, BaziOptions, BaziResult, Pillar } from './types.js';
 export type { BaziOptions, BaziResult, Pillar };
 
 const sunLon = (d: Date) => A.SunPosition(d).elon;

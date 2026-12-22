@@ -1,4 +1,4 @@
-// Beginner glossary for Tử Vi (zod-free; imported by the UI). Content rules are checked in glossary.test.ts.
+// Beginner glossary for Tử Vi (imported by the UI). Content rules are checked in glossary.test.ts.
 import data from '../data/tuvi-glossary.json' with { type: 'json' };
 import en from '../data/tuvi-glossary.en.json' with { type: 'json' };
 

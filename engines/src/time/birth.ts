@@ -5,7 +5,7 @@ import { pickCalendar, meridianOf, calendarLabel, type LunarCalendarUsed } from 
 import { wallToUtc, regionOfLat, nearDmz, zoneLabel, type ZoneSpec, type VnRegion } from './tz.js';
 import { trueSolarOffsetMinutes } from './solar-time.js';
 import type { Warning } from './warnings.js';
-import type { BirthInput, ParsedBirthInput } from './schema.js';
+import type { BirthInput, ParsedBirthInput } from './types.js';
 export type { BirthInput };
 
 export interface WallTime { y: number; m: number; d: number; h: number; mi: number }
@@ -38,7 +38,7 @@ export const hourBranch = (h: number) => Math.floor(((h + 1) % 24) / 2);
 
 export class BirthInputError extends Error {}
 
-/** Checks untrusted input (the form, or what an older version saved) and fills in the defaults; the rules are those of schema.ts. */
+/** Checks untrusted input (the form, or what an older version saved) and fills in the defaults. */
 export function parseBirth(raw: unknown): ParsedBirthInput {
   type Obj = Record<string, unknown>;
   const need = (ok: boolean, path: string) => { if (!ok) throw new BirthInputError(`${path}: invalid`); };

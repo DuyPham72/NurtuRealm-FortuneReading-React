@@ -13,7 +13,7 @@ export * from './vocab.js';
 export type { KbEntry, Reading } from './schema.js';
 export * from './rules.js';
 
-/** Checked against the schema in coverage.test.ts, not again on every visit. */
+/** Checked in coverage.test.ts, not again on every visit. */
 export const ENTRIES = [numerology, matrix, bazi, western, tuvi].flatMap((f) => f.entries as KbEntry[]);
 const BY_KEY = new Map(ENTRIES.map((e) => [e.key, e]));
 

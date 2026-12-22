@@ -32,7 +32,7 @@ Văn bản có thể dùng biến `{value}`, `{label}`, `{palace}`, `{star}`, `{
 
 ## Nhãn (labels)
 
-Chỉ dùng nhãn trong `LABELS` (`src/schema.ts`). Trang “Tổng hợp” coi một nhãn là **cùng hướng** khi ≥ 3 hệ thống có nó trong cùng một chủ đề, và **khác nhau** khi hai nhãn trong `OPPOSITES` cùng xuất hiện. Không có điểm số.
+Chỉ dùng nhãn trong `LABELS` (`src/vocab.ts`). Trang “Tổng hợp” coi một nhãn là **cùng hướng** khi ≥ 3 hệ thống có nó trong cùng một chủ đề, và **khác nhau** khi hai nhãn trong `OPPOSITES` cùng xuất hiện. Không có điểm số.
 
 ## Quy tắc nội dung (bắt buộc)
 

@@ -1,31 +1,26 @@
-import { z } from 'zod';
-import { THEMES, LABELS, SYSTEMS, type Theme, type Label, type SystemId } from './vocab.js';
+import type { Theme, Label, SystemId } from './vocab.js';
 export * from './vocab.js';
 
-const ThemeZ = z.enum(Object.keys(THEMES) as [Theme, ...Theme[]]);
-
-const LabelZ = z.enum(Object.keys(LABELS) as [Label, ...Label[]]);
-
-
-
-export const KbEntry = z.object({
-  id: z.string().regex(/^[a-z0-9_.:-]+$/),
-  system: z.enum(Object.keys(SYSTEMS) as [SystemId, ...SystemId[]]),
-  school: z.string(),
+/** One text; coverage.test.ts checks the limits. */
+export interface KbEntry {
+  /** a–z, 0–9 and _ . : - only, like key. */
+  id: string;
+  system: SystemId;
+  school: string;
   /** Lookup key, e.g. "tuvi.star.tu_vi.menh.mieu". A key ending in "._fallback" is a family fallback. */
-  key: z.string().regex(/^[a-z0-9_.:-]+$/),
-  title: z.string().min(1),
-  summary: z.string().min(1).max(300),
-  detail: z.string().min(1).max(2000),
-  tone: z.enum(['neutral', 'supportive', 'challenge']),
-  labels: z.array(LabelZ).max(4),
-  source: z.string().min(1),
-  license_note: z.string().min(1),
-  status: z.enum(['draft', 'reviewed']),
-});
-export type KbEntry = z.infer<typeof KbEntry>;
-
-export const KbFile = z.object({ system: z.string(), entries: z.array(KbEntry) });
+  key: string;
+  title: string;
+  /** Up to 300 characters. */
+  summary: string;
+  /** Up to 2000 characters. */
+  detail: string;
+  tone: 'neutral' | 'supportive' | 'challenge';
+  /** Up to 4. */
+  labels: Label[];
+  source: string;
+  license_note: string;
+  status: 'draft' | 'reviewed';
+}
 
 /** One reading shown to the user. Templates in title/summary/detail use {name} placeholders. */
 export interface Reading {
@@ -43,5 +38,3 @@ export interface Reading {
   summary: string;
   detail: string;
 }
-
-export { ThemeZ };
