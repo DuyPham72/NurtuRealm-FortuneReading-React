@@ -368,3 +368,14 @@ test('Tử Vi: the Health palace lists its stars without meanings; a small child
   await expect(page.locator('.star-list li').first()).toBeVisible();
   await expect(page.locator('.star-plain')).toHaveCount(0);
 });
+
+test('privacy page: static HTML for the app stores, both languages, linked from the footer', async ({ page, request }) => {
+  const problems = guard(page);
+  expect(await (await request.get('/quyen-rieng-tu')).text()).toContain('không thu thập thông tin sinh');
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Quyền riêng tư' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Quyền riêng tư' })).toBeVisible();
+  await page.goto('/quyen-rieng-tu?lang=en');
+  await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
+  expect(problems).toEqual([]);
+});

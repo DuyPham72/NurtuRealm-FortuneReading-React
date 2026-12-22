@@ -8,7 +8,7 @@ workflows:
     integrations:
       app_store_connect: NurtuRealm # the API key's name in Codemagic → Team settings → Integrations
     environment:
-      node: 22
+      node: 24
       xcode: latest
       ios_signing:
         distribution_type: app_store

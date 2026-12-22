@@ -74,7 +74,7 @@ for (const [vpName, vp] of [['desk', { width: 1440, height: 900 }], ['phone', { 
 for (const scheme of ['light', 'dark']) {
   const p = await b.newPage({ colorScheme: scheme });
   p.on('console', (msg) => { if (msg.type() === 'error') issues.push(`${scheme} content console: ${msg.text()}`); });
-  for (const u of ['/phuong-phap', '/do-tin-cay']) { const res = await p.goto('http://localhost:4173' + u); if (!res.ok()) issues.push(`${u} ${res.status()}`); }
+  for (const u of ['/phuong-phap', '/do-tin-cay', '/quyen-rieng-tu']) { const res = await p.goto('http://localhost:4173' + u); if (!res.ok()) issues.push(`${u} ${res.status()}`); }
   await p.close();
 }
 await b.close();

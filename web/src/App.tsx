@@ -3,14 +3,16 @@ import type { BirthInput } from '@laso/engines/time';
 import { BirthForm } from './components/BirthForm';
 import { Results, ResultsSkeleton, type ChartOptions } from './components/Results';
 import { MethodPage, ReliabilityPage } from './pages/Pages';
+import { PrivacyPage } from './pages/Privacy';
 import { useCompute } from './services/useCompute';
 import { loadLast, saveLast, clearAll } from './services/storage';
 import { DrumMark } from './charts/DrumMark';
 import { TABS, type TabId } from './services/systems';
 import { t, t as tr, LANG, setLang, resumeAfterSwitch, inputError } from './services/i18n';
 
-type Route = 'app' | 'phuong-phap' | 'do-tin-cay';
-const routeOf = (p: string): Route => (p.startsWith('/phuong-phap') ? 'phuong-phap' : p.startsWith('/do-tin-cay') ? 'do-tin-cay' : 'app');
+const PAGES = ['phuong-phap', 'do-tin-cay', 'quyen-rieng-tu'] as const;
+type Route = 'app' | (typeof PAGES)[number];
+const routeOf = (p: string): Route => PAGES.find((x) => p.startsWith(`/${x}`)) ?? 'app';
 
 export function App() {
   const [route, setRoute] = useState<Route>(routeOf(location.pathname));
@@ -26,6 +28,7 @@ export function App() {
     if (!editing && !history.state?.chart) history.replaceState({ chart: true }, ''); // reopened after a language switch
     const f = () => { const r = routeOf(location.pathname); setRoute(r); if (r === 'app') { setEditing(!history.state?.chart); if (history.state?.chart) setInput((i) => i ?? loadLast()); } };
     addEventListener('popstate', f);
+    f(); // a Back pressed while the page was still starting came before this listener
     return () => removeEventListener('popstate', f);
   }, []);
   const edit = () => { history.pushState(null, ''); setEditing(true); };
@@ -73,6 +76,7 @@ export function App() {
       </header>
       {route === 'phuong-phap' && <MethodPage />}
       {route === 'do-tin-cay' && <ReliabilityPage />}
+      {route === 'quyen-rieng-tu' && <PrivacyPage />}
       {route === 'app' && (editing || !input
         ? <main className="page"><BirthForm key={formKey} initial={input ?? loadLast()} onSubmit={submit} onClear={clear} /></main>
         : state.status === 'error' ? <main className="page"><div className="form-wrap"><h1>{t('Không lập được lá số', 'The chart could not be drawn')}</h1><p className="callout warn" role="alert">{inputError(state.error)}</p><button className="btn primary" onClick={edit}>{t('Sửa thông tin', 'Edit')}</button></div></main>
@@ -82,6 +86,7 @@ export function App() {
       <footer className="footer">
         <a href="/phuong-phap" onClick={(e) => { e.preventDefault(); nav('phuong-phap'); }}>{t('Phương pháp', 'Method')}</a>
         <a href="/do-tin-cay" onClick={(e) => { e.preventDefault(); nav('do-tin-cay'); }}>{t('Về độ tin cậy', 'On reliability')}</a>
+        <a href="/quyen-rieng-tu" onClick={(e) => { e.preventDefault(); nav('quyen-rieng-tu'); }}>{t('Quyền riêng tư', 'Privacy')}</a>
         <button type="button" onClick={clear}>{t('Xoá dữ liệu của tôi', 'Delete my data')}</button>
         <a href="https://github.com/DuyPham72/NurtuRealm-FortuneReading-React" target="_blank" rel="noopener noreferrer">{t('★ Tặng NurtuRealm một sao trên GitHub', '★ Give NurtuRealm a star on GitHub')}</a>
         <span>{t('Dùng để tham khảo, chiêm nghiệm và giải trí. Địa danh: GeoNames (CC BY 4.0).', 'For reference, reflection and fun. Place names: GeoNames (CC BY 4.0).')}</span>

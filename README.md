@@ -142,7 +142,7 @@ NurtuRealm-FortuneReading-React/
 │   ├── ios/                     # iOS app (Capacitor)
 │   ├── capacitor.config.json    # App name and id for both apps
 │   ├── scripts/
-│   │   ├── prerender.mjs        # Prerenders the two content pages for SEO
+│   │   ├── prerender.mjs        # Prerenders the content pages for SEO
 │   │   └── make-icons.mjs       # Renders the app icons and the link preview image
 │   └── src/
 │       ├── App.tsx              # Routing, header
@@ -150,7 +150,7 @@ NurtuRealm-FortuneReading-React/
 │       ├── styles.css           # Design tokens (bronze palette, system colours), light and dark theme
 │       ├── components/          # Birth form, result tabs, colour-coded reading cards
 │       ├── charts/              # SVG charts: drum face, Tử Vi board, natal wheel, numerology drum, Ma Trận, Bát Tự
-│       ├── pages/               # Phương pháp, Về độ tin cậy
+│       ├── pages/               # Phương pháp, Về độ tin cậy, Quyền riêng tư
 │       └── services/
 │           ├── compute.worker.ts# Runs every engine in a Web Worker
 │           ├── useCompute.ts    # React hook for the worker
@@ -225,7 +225,7 @@ Reference charts were fetched with made-up birth dates only (`tools/reference-ch
 | Check | Result |
 |---|---|
 | Unit, golden and property tests | 1,633 passing |
-| End-to-end tests (desktop + phone, real CSP, offline) | 49 passing |
+| End-to-end tests (desktop + phone, real CSP, offline) | 51 passing |
 | Reading coverage | 628 texts cover 1,675 / 1,675 possible results, none by a placeholder |
 | Tử Vi vs tuvi.cohoc.net | 40 / 40 charts match on every star position |
 | Thần số học vs hand-worked worksheets | 3 / 3 people match on all 7 numbers |

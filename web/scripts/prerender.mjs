@@ -1,4 +1,4 @@
-// After `vite build`: write static HTML for the two content pages so search engines get real text.
+// After `vite build`: write static HTML for the content pages so search engines get real text.
 // The client app replaces this markup on load (no hydration needed: the pages are static prose).
 import { createServer } from 'vite';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -14,9 +14,11 @@ const template = readFileSync(join(dist, 'index.html'), 'utf8');
 const vite = await createServer({ root, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 try {
   const { MethodPage, ReliabilityPage } = await vite.ssrLoadModule('/src/pages/Pages.tsx');
+  const { PrivacyPage } = await vite.ssrLoadModule('/src/pages/Privacy.tsx');
   const pages = [
     { path: 'phuong-phap', Page: MethodPage, title: 'Phương pháp — NurtuRealm', description: 'Cách NurtuRealm tính âm lịch Việt Nam, múi giờ lịch sử, bản đồ sao, Tử Vi, Bát Tự, thần số học và Ma Trận Định Mệnh; nguồn và giấy phép.' },
     { path: 'do-tin-cay', Page: ReliabilityPage, title: 'Về độ tin cậy — NurtuRealm', description: 'Nghiên cứu khoa học nói gì về chiêm tinh và các hệ thống bói toán, và vì sao NurtuRealm không đưa ra lời đoán đáng sợ.' },
+    { path: 'quyen-rieng-tu', Page: PrivacyPage, title: 'Quyền riêng tư — NurtuRealm', description: 'NurtuRealm không thu thập thông tin sinh của bạn: những gì được lưu trên máy, cách xoá và cách liên hệ.' },
   ];
   for (const { path, Page, title, description } of pages) {
     const html = template
