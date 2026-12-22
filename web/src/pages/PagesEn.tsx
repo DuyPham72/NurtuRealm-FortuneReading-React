@@ -59,7 +59,7 @@ export function ReliabilityPageEn() {
         </ul>
 
         <h2>Why NurtuRealm makes no frightening predictions</h2>
-        <p>Belief can affect people for real. A study by Phillips and colleagues in <i>The Lancet</i> (1993) suggests that people who believed their birth year was tied to an illness fared worse when they had that illness. So NurtuRealm does not speak of illness, accidents or “bad years”, gives no advice on money, health, legal matters, marriage or separation, and shows no “accuracy” figures.</p>
+        <p>A prediction can affect the reader even when nothing supports it. In three experiments by Clobert and colleagues (2016), people who read a positive horoscope saw unclear events in a better light and did better on thinking tasks than people who read a negative one. This is a short-term effect of the words, not evidence that astrology works. So NurtuRealm does not speak of illness, accidents or “bad years”, gives no advice on money, health, legal matters, marriage or separation, and shows no “accuracy” figures.</p>
 
         <h2>How to use NurtuRealm</h2>
         <p>Take the results as a mirror for reflection, a way into a culture, or simply for fun. When several systems “agree”, it is a prompt to think further, not a confirmation.</p>
@@ -67,10 +67,10 @@ export function ReliabilityPageEn() {
         <h2>References</h2>
         <ul className="src">
           <li>Carlson, S. (1985). A double-blind test of astrology. <i>Nature</i>, 318, 419–425.</li>
+          <li>Clobert, M., Van Cappellen, P., Bourdon, M. &amp; Cohen, A. B. (2016). Good day for Leos: Horoscope’s influence on perception, cognitive performances, and creativity. <i>Personality and Individual Differences</i>, 101, 348–355.</li>
           <li>Dean, G., Mather, A., Nias, D. &amp; Smit, R. (2022). <i>Understanding Astrology: A critical review of a thousand empirical studies 1900–2020</i>.</li>
           <li>Forer, B. R. (1949). The fallacy of personal validation. <i>Journal of Abnormal and Social Psychology</i>, 44, 118–123.</li>
           <li>Hartmann, P., Reuter, M. &amp; Nyborg, H. (2006). The relationship between date of birth and individual differences in personality and general intelligence. <i>Personality and Individual Differences</i>, 40, 1349–1362.</li>
-          <li>Phillips, D. P., Ruth, T. E. &amp; Wagner, L. M. (1993). Psychology and survival. <i>The Lancet</i>, 342, 1142–1145.</li>
         </ul>
       </article>
     </main>

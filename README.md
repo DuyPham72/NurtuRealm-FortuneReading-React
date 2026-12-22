@@ -25,6 +25,54 @@ they disagree, with plain-language readings written for people who know nothing 
 
 ---
 
+## Behavioral Psychology: Why NurtuRealm Keeps It Positive
+None of the five systems has been shown to predict personality or the future. The *words* of a reading can still
+affect the person who reads them, so NurtuRealm chooses them with care.
+
+**What research suggests**
+
+- **The wording matters.** In three experiments, people who read a positive horoscope saw unclear events in a better
+  light and did better on thinking and creativity tasks than people who read a negative one [1].
+- **Bad news weighs more.** A widely cited review concluded that bad events and feedback tend to affect people more
+  strongly than good ones, although how general this is remains debated [2].
+- **Expecting harm can hurt.** In pain experiments, telling people to expect more pain can make them feel more of it
+  (the *nocebo* effect) [3]. That is pain, not fortune-telling, but it is a reason to be careful.
+- **Feeling able helps people act.** Bandura proposed that believing you can do something influences whether you start,
+  how hard you try and how long you keep going [4].
+
+**What NurtuRealm does with it**
+
+| Choice | Reason |
+|---|---|
+| No predictions of death, illness, accidents, divorce or money loss | Nothing supports such a prediction, so the fear would have no benefit |
+| Challenges are named as something to practise | The reader is left with something they can do |
+| Many readings end with one small suggestion | A next step is more useful than a verdict |
+| No "accuracy" percentages, no paid remedies | Fear and false certainty should never sell anything |
+
+An automated test checks every reading, in both languages, against a list of banned words and fails if one appears.
+
+**Positive does not mean flattering**
+
+Positive text has risks too. People readily accept a general, pleasant description as "very true of me" [5], so a
+reading that feels right is not proof that it is right. Positive fortunes have also been found to increase financial
+risk-taking among men [6]. That is why NurtuRealm still names difficulties, promises no luck or money, and says openly
+that these systems are for reflection and fun. NurtuRealm itself has not been tested in a study. For a real worry about
+health, money or a relationship, please talk to someone qualified.
+
+<details>
+<summary>References</summary>
+
+1. Clobert, M., Van Cappellen, P., Bourdon, M. & Cohen, A. B. (2016). Good day for Leos: Horoscope's influence on perception, cognitive performances, and creativity. *Personality and Individual Differences*, 101, 348–355. [doi](https://doi.org/10.1016/j.paid.2016.06.032)
+2. Baumeister, R. F., Bratslavsky, E., Finkenauer, C. & Vohs, K. D. (2001). Bad is stronger than good. *Review of General Psychology*, 5(4), 323–370. [doi](https://doi.org/10.1037/1089-2680.5.4.323). For the criticism: Corns, J. (2018). Rethinking the negativity bias. *Review of Philosophy and Psychology*, 9(3), 607–625. [doi](https://doi.org/10.1007/s13164-018-0382-7)
+3. Petersen, G. L. et al. (2014). The magnitude of nocebo effects in pain: A meta-analysis. *Pain*, 155(8), 1426–1434. [doi](https://doi.org/10.1016/j.pain.2014.04.016)
+4. Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. *Psychological Review*, 84(2), 191–215. [doi](https://doi.org/10.1037/0033-295X.84.2.191)
+5. Forer, B. R. (1949). The fallacy of personal validation: A classroom demonstration of gullibility. *Journal of Abnormal and Social Psychology*, 44(1), 118–123. [doi](https://doi.org/10.1037/h0059240)
+6. Tan, X., van Prooijen, J.-W. & van Lange, P. A. M. (2022). Positive fortune telling enhances men's financial risk taking. *PLOS ONE*, 17(9), e0273233. [doi](https://doi.org/10.1371/journal.pone.0273233)
+
+</details>
+
+---
+
 ## Project Structure
 ```
 NurtuRealm-FortuneReading-React/
@@ -118,7 +166,7 @@ Reference charts were fetched with made-up birth dates only (`tools/reference-ch
 | Check | Result |
 |---|---|
 | Unit, golden and property tests | 1,591 passing |
-| End-to-end tests (desktop + phone, real CSP, offline) | 37 passing |
+| End-to-end tests (desktop + phone, real CSP, offline) | 39 passing |
 | Reading coverage | 1,675 / 1,675 possible results have their own text |
 | Tử Vi vs tuvi.cohoc.net | 40 / 40 charts match on every star position |
 | Thần số học vs hand-worked worksheets | 3 / 3 people match on all 7 numbers |
@@ -158,6 +206,15 @@ npm run dev          # http://localhost:5173
    npm run build
    npm run preview      # http://localhost:4173
    ```
+5. Android app (Capacitor wraps the same build; needs Android Studio)
+   ```bash
+   cd web
+   npm run android      # build, copy into web/android, open Android Studio
+   ```
+   In Android Studio: Run ▶ to try it on a phone or emulator, *Build → Generate Signed App Bundle* for Google Play.
+6. iOS app, without a Mac: the `web/ios` project is built on Codemagic (`codemagic.yaml`), signed with an
+   App Store Connect API key and sent to TestFlight. Needs an Apple Developer account. After changing the
+   web app, `cd web && npm run ios` refreshes the iOS copy before committing.
 
 ---
 

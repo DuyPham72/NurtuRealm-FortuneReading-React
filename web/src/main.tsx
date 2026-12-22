@@ -6,6 +6,7 @@ import './styles.css';
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
 
 // Offline support in production builds only (the dev server must never be cached).
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+// Inside the Android/iOS app (Capacitor) every file already ships with the app, so no service worker.
+if (import.meta.env.PROD && 'serviceWorker' in navigator && !('Capacitor' in window)) {
   addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => { /* offline mode unavailable; the app still works online */ }); });
 }

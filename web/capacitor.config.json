@@ -1,0 +1,6 @@
+{
+  "appId": "com.nurturealm.app",
+  "appName": "NurtuRealm",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#f6efe6" }
+}

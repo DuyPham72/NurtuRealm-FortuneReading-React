@@ -1,0 +1,37 @@
+# iOS build on Codemagic's Macs (no Mac needed here): builds the web app, wraps it with Capacitor,
+# signs it with the App Store Connect API key and uploads it to TestFlight. Start it by hand in Codemagic.
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    integrations:
+      app_store_connect: NurtuRealm # the API key's name in Codemagic → Team settings → Integrations
+    environment:
+      node: 22
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.nurturealm.app
+      vars:
+        XCODE_PROJECT: web/ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+    scripts:
+      - name: Install
+        script: npm ci
+      - name: Build the web app and copy it into iOS
+        script: |
+          npm run build
+          cd web && npx cap sync ios
+      - name: Use the signing profiles
+        script: xcode-project use-profiles --project "$XCODE_PROJECT"
+      - name: Build number (Codemagic counts up on every build)
+        script: cd web/ios/App && agvtool new-version -all "$BUILD_NUMBER"
+      - name: Build the .ipa
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

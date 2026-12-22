@@ -71,6 +71,13 @@ test('Xoá dữ liệu của tôi clears what was stored', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Lập lá số' })).toBeVisible();
 });
 
+test('the footer links to the GitHub repository', async ({ page }) => {
+  await page.goto('/');
+  const link = page.getByRole('link', { name: /sao trên GitHub/ });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', 'https://github.com/DuyPham72/NurtuRealm-FortuneReading-React');
+});
+
 test('content pages are prerendered for search engines', async ({ request }) => {
   const html = await (await request.get('/do-tin-cay')).text();
   expect(html).toContain('<title>Về độ tin cậy — NurtuRealm</title>');

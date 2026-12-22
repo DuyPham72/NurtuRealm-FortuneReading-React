@@ -64,7 +64,7 @@ function ReliabilityPageVi() {
         </ul>
 
         <h2>Vì sao NurtuRealm không đưa ra lời đoán đáng sợ</h2>
-        <p>Niềm tin có thể ảnh hưởng thật đến con người. Nghiên cứu của Phillips và cộng sự trên tạp chí <i>The Lancet</i> (1993) gợi ý rằng những người tin năm sinh của mình gắn với một căn bệnh có kết cục sức khoẻ xấu hơn khi mắc chính bệnh đó. Vì vậy NurtuRealm không nói về bệnh tật, tai nạn hay “năm hạn”, không khuyên quyết định về tiền bạc, sức khoẻ, pháp lý hay chuyện kết hôn, chia tay, và không có con số “độ chính xác”.</p>
+        <p>Lời đoán có thể ảnh hưởng đến người đọc, dù nó không có căn cứ. Trong ba thí nghiệm của Clobert và cộng sự (2016), người đọc lá số tích cực nhìn các tình huống mơ hồ lạc quan hơn và làm bài tốt hơn người đọc lá số tiêu cực. Đây là tác động ngắn hạn của lời văn, không phải bằng chứng rằng chiêm tinh đúng. Vì vậy NurtuRealm không nói về bệnh tật, tai nạn hay “năm hạn”, không khuyên quyết định về tiền bạc, sức khoẻ, pháp lý hay chuyện kết hôn, chia tay, và không có con số “độ chính xác”.</p>
 
         <h2>Nên dùng NurtuRealm thế nào</h2>
         <p>Hãy xem kết quả như một tấm gương để tự chiêm nghiệm, một cách tìm hiểu văn hoá, hoặc đơn giản là để giải trí. Khi nhiều hệ thống “cùng hướng”, đó là gợi ý để suy nghĩ thêm, không phải sự xác nhận.</p>
@@ -72,10 +72,10 @@ function ReliabilityPageVi() {
         <h2>Tài liệu</h2>
         <ul className="src">
           <li>Carlson, S. (1985). A double-blind test of astrology. <i>Nature</i>, 318, 419–425.</li>
+          <li>Clobert, M., Van Cappellen, P., Bourdon, M. &amp; Cohen, A. B. (2016). Good day for Leos: Horoscope’s influence on perception, cognitive performances, and creativity. <i>Personality and Individual Differences</i>, 101, 348–355.</li>
           <li>Dean, G., Mather, A., Nias, D. &amp; Smit, R. (2022). <i>Understanding Astrology: A critical review of a thousand empirical studies 1900–2020</i>.</li>
           <li>Forer, B. R. (1949). The fallacy of personal validation. <i>Journal of Abnormal and Social Psychology</i>, 44, 118–123.</li>
           <li>Hartmann, P., Reuter, M. &amp; Nyborg, H. (2006). The relationship between date of birth and individual differences in personality and general intelligence. <i>Personality and Individual Differences</i>, 40, 1349–1362.</li>
-          <li>Phillips, D. P., Ruth, T. E. &amp; Wagner, L. M. (1993). Psychology and survival. <i>The Lancet</i>, 342, 1142–1145.</li>
         </ul>
       </article>
     </main>

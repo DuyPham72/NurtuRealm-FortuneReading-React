@@ -71,6 +71,7 @@ export function App() {
         <a href="/phuong-phap" onClick={(e) => { e.preventDefault(); nav('phuong-phap'); }}>{t('Phương pháp', 'Method')}</a>
         <a href="/do-tin-cay" onClick={(e) => { e.preventDefault(); nav('do-tin-cay'); }}>{t('Về độ tin cậy', 'On reliability')}</a>
         <button type="button" onClick={clear}>{t('Xoá dữ liệu của tôi', 'Delete my data')}</button>
+        <a href="https://github.com/DuyPham72/NurtuRealm-FortuneReading-React" target="_blank" rel="noopener noreferrer">{t('★ Tặng NurtuRealm một sao trên GitHub', '★ Give NurtuRealm a star on GitHub')}</a>
         <span>{t('Dùng để tham khảo, chiêm nghiệm và giải trí. Địa danh: GeoNames (CC BY 4.0).', 'For reference, reflection and fun. Place names: GeoNames (CC BY 4.0).')}</span>
       </footer>
     </>
