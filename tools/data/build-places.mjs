@@ -13,12 +13,17 @@ const rows = (f) => readFileSync(join(src, f), 'utf8').split('\n').filter(Boolea
 export const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const round = (x) => Math.round(+x * 1000) / 1000;
 const latin = (s) => /^[\p{Script=Latin}\d\s.'’()-]+$/u.test(s);
-const PREFIX = /^(Tỉnh|Thành Phố|Thành phố|Huyện|Thị Xã|Thị xã|Thị Trấn|Thị trấn|Quận)\s+/;
-const clean = (n) => n.replace(PREFIX, '').replace(/ Province$/, '').replace(/ \(HCMC\)$/, '').replace(/ City$/, '').replace(/Ð/g, 'Đ');
+const PREFIX = /^(Tỉnh|Thành Phố|Thành phố|Huyện|Thị Xã|Thị xã|Thị Trấn|Thị trấn|Quận|Huyen|Xã)\s+/;
+const clean = (n) => (/\d$/.test(n) ? n : n.replace(PREFIX, '')).replace(/ Province$/, '').replace(/ \(HCMC\)$/, '').replace(/ (City|District)$/, '').replace(/Ð/g, 'Đ');
 /** GeoNames' newer rows lack diacritics ("Quang Tri"); take the accented alternate name when there is one. */
 const VI = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
 const OFFICIAL = Object.fromEntries([['hanoi', 'Hà Nội'], ['haiphong', 'Hải Phòng'], ...['Hà Nội', 'Hải Phòng', 'Đắk Lắk', 'Lâm Đồng', 'Đồng Nai', 'Đồng Tháp', 'Vĩnh Long', 'Cà Mau'].map((n) => [fold(n), n])]);
+const NUMBERS = ['Một', 'Hai', 'Ba', 'Bốn', 'Năm', 'Sáu', 'Bảy', 'Tám', 'Chín', 'Mười', 'Mười Một', 'Mười Hai'];
+/** Spellings people type that GeoNames does not list. */
+const ALIAS = { 'sa pa': 'sapa', 'tinh gia': 'nghi son' };
 const vnName = (r) => {
+  const nth = NUMBERS.indexOf(r[1].replace(/^Quận /, '')) + 1;
+  if (nth && r[1].startsWith('Quận ')) return `Quận ${nth}`;
   const n = clean(r[1]);
   if (OFFICIAL[fold(n)]) return OFFICIAL[fold(n)];
   if (VI.test(n)) return n;
@@ -31,20 +36,22 @@ const vn = rows('VN.txt');
 const adm1 = new Map(vn.filter((r) => r[7] === 'ADM1').map((r) => [r[10], vnName(r)]));
 const vnOut = [];
 const seen = new Set();
-for (const r of vn) {
+// Districts, towns and provincial cities (ADM2) come last: a place already listed as a town keeps its own coordinates.
+for (const r of [...vn.filter((r) => r[7] !== 'ADM2'), ...vn.filter((r) => r[7] === 'ADM2')]) {
   const code = r[7];
   let label;
   if (code === 'ADM1') label = 'Tỉnh/thành (sau 2025)';
   else if (code === 'ADM1H') label = 'Tỉnh/thành (tên cũ)';
-  else if (code === 'PPLC' || code === 'PPLA' || code === 'PPLA2') label = adm1.get(r[10]) ?? '';
+  else if (code === 'PPLC' || code === 'PPLA' || code === 'PPLA2' || code === 'ADM2') label = adm1.get(r[10]) ?? '';
   else continue;
   const name = vnName(r);
   const dedupe = `${fold(name)}|${label}`;
   if (seen.has(dedupe)) continue;
   seen.add(dedupe);
   const keys = new Set([fold(name), fold(r[2])]);
-  for (const alt of (r[3] ?? '').split(',')) if (alt && latin(alt) && alt.length < 40) keys.add(fold(clean(alt)));
-  if (fold(name).includes('ho chi minh')) keys.add('sai gon');
+  if (code !== 'ADM2') for (const alt of (r[3] ?? '').split(',')) if (alt && latin(alt) && alt.length < 40) keys.add(fold(clean(alt)));
+  if (ALIAS[fold(name)]) keys.add(ALIAS[fold(name)]);
+  if (fold(name).includes('ho chi minh')) ['sai gon', 'hcm', 'tphcm'].forEach((k) => keys.add(k));
   vnOut.push([name, [...keys].filter(Boolean).join('|'), round(r[4]), round(r[5]), label, '']);
 }
 

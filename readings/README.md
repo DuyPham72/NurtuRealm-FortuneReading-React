@@ -32,7 +32,7 @@ Văn bản có thể dùng biến `{value}`, `{label}`, `{palace}`, `{star}`, `{
 
 ## Nhãn (labels)
 
-Chỉ dùng nhãn trong `LABELS` (`src/schema.ts`). Trang “Góc nhìn kết hợp” coi một nhãn là **cùng hướng** khi ≥ 3 hệ thống có nó trong cùng một chủ đề, và **khác nhau** khi hai nhãn trong `OPPOSITES` cùng xuất hiện. Không có điểm số.
+Chỉ dùng nhãn trong `LABELS` (`src/schema.ts`). Trang “Tổng hợp” coi một nhãn là **cùng hướng** khi ≥ 3 hệ thống có nó trong cùng một chủ đề, và **khác nhau** khi hai nhãn trong `OPPOSITES` cùng xuất hiện. Không có điểm số.
 
 ## Quy tắc nội dung (bắt buộc)
 
@@ -40,4 +40,4 @@ Chỉ dùng nhãn trong `LABELS` (`src/schema.ts`). Trang “Góc nhìn kết h�
 - Không nói về cái chết, tuổi thọ, bệnh nặng, tai nạn, “năm hạn”; không khuyên tài chính, y tế, pháp lý, chia tay/kết hôn; không bán “giải hạn”; không dùng “%”.
 - Diễn đạt yếu tố khó như xu hướng hoặc bài học, không như định mệnh.
 
-`npm run kb:coverage` kiểm tra: mọi khoá engine có thể sinh đều có mục hoặc fallback, không có khoá viết sai, và không có từ ngữ vi phạm các quy tắc trên.
+`npm run readings:coverage` kiểm tra: mọi khoá engine có thể sinh đều có mục hoặc fallback, không có khoá viết sai, và không có từ ngữ vi phạm các quy tắc trên.

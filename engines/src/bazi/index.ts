@@ -85,7 +85,10 @@ export function bazi(m: BirthMoment, rawOpts: BaziOptions = {}): BaziResult {
   const utc = new Date(m.utc);
   const ym = yearMonthPillars(utc);
   const day = dayPillar(m.chart.jdn);
-  const hour = m.chart.hourBranch === null ? null : hourPillar(day.stem, m.chart.hourBranch);
+  // 23:00–23:59 kept on the same day: the hour is already the next day's Rat hour, so its stem follows the next day.
+  const clock = m.chart.clock === 'trueSolar' ? m.trueSolar! : m.civil;
+  const lateRat = clock.h === 23 && !m.input.options.lateZiNextDay;
+  const hour = m.chart.hourBranch === null ? null : hourPillar(day.stem + (lateRat ? 1 : 0), m.chart.hourBranch);
   const dm = day.stem;
   const voids = voidBranches(day.stem, day.branch);
 

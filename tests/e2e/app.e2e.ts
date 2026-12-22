@@ -82,6 +82,8 @@ test('content pages are prerendered for search engines', async ({ request }) => 
   const html = await (await request.get('/do-tin-cay')).text();
   expect(html).toContain('<title>Về độ tin cậy — NurtuRealm</title>');
   expect(html).toContain('Carlson');
+  expect(html).toContain('<meta property="og:title" content="Về độ tin cậy — NurtuRealm" />');
+  expect((await request.get('/og.png')).headers()['content-type']).toBe('image/png');
   const method = await (await request.get('/phuong-phap')).text();
   expect(method).toContain('Hồ Ngọc Đức');
 });
@@ -279,4 +281,90 @@ test('English mode: the switch keeps the chart open; Vietnamese stays the defaul
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.getByRole('button', { name: 'Switch to Vietnamese' }).click();
   await expect(page.getByRole('tab', { name: 'Tổng hợp' })).toBeVisible();
+});
+
+/** Fills the form up to the birthplace; `over` changes single fields. */
+async function fillForm(page: Page, over: { d?: string; m?: string; y?: string; place?: string } = {}) {
+  await page.getByLabel('Ngày', { exact: true }).fill(over.d ?? '21');
+  await page.getByLabel('Tháng', { exact: true }).fill(over.m ?? '3');
+  await page.getByLabel('Năm', { exact: true }).fill(over.y ?? '1998');
+  await page.getByLabel('Giờ sinh', { exact: true }).fill('09:30');
+  await page.getByText('Nữ', { exact: true }).click();
+  await page.getByRole('combobox', { name: 'Nơi sinh' }).fill(over.place ?? 'ha noi');
+  await page.getByRole('listbox', { name: 'Gợi ý nơi sinh' }).getByRole('option').first().click();
+}
+const submitForm = (page: Page) => page.getByRole('button', { name: 'Lập lá số' }).click();
+
+test('Back returns from the chart to the form, Forward reopens it, a reload keeps it', async ({ page }) => {
+  await page.goto('/');
+  await fillForm(page);
+  await submitForm(page);
+  const tab = page.getByRole('tab', { name: 'Tổng hợp' });
+  await expect(tab).toBeVisible();
+  await page.getByRole('tab', { name: 'Bát Tự' }).click();
+  await page.reload();
+  await expect(page.getByRole('tab', { name: 'Bát Tự' })).toHaveAttribute('aria-selected', 'true');
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'Lập lá số' })).toBeVisible();
+  await expect(page.getByLabel('Năm', { exact: true })).toHaveValue('1998');
+  await page.goForward();
+  await expect(tab).toBeVisible();
+  await page.getByRole('link', { name: 'Phương pháp' }).click();
+  await page.reload();
+  await page.goBack();
+  await expect(tab).toBeVisible();
+});
+
+test('the form explains an unknown place, a future date and a lunar date that does not exist', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('combobox', { name: 'Nơi sinh' }).fill('zzzzqq');
+  await expect(page.getByText(/Không tìm thấy nơi này/)).toBeVisible();
+  await page.getByLabel('Ngày', { exact: true }).focus();
+  await fillForm(page, { place: 'hoi an', y: String(new Date().getFullYear() + 1) });
+  await submitForm(page);
+  await expect(page.getByText(/Năm sinh cần từ 1800/)).toBeVisible();
+  await expect(page.getByLabel('Ngày', { exact: true })).toBeFocused();
+  await page.getByText('Âm lịch', { exact: true }).first().click();
+  await page.getByLabel('Năm', { exact: true }).fill('1990');
+  await page.getByLabel('Tháng', { exact: true }).fill('4');
+  await page.getByLabel('Ngày', { exact: true }).fill('30');
+  await submitForm(page);
+  await expect(page.getByText('Tháng 4 âm lịch năm 1990 chỉ có 29 ngày. Hãy sửa ngày sinh.')).toBeVisible();
+});
+
+test.describe('without the service worker', () => {
+  test.use({ serviceWorkers: 'block' }); // it would fetch the blocked files itself
+  test('a failed download of the calculator or the place list recovers on the next try', async ({ page }) => {
+    const block = /(places-vn|compute\.worker).*\.js/;
+    await page.route(block, (r) => r.abort());
+    await page.goto('/');
+    await page.getByRole('combobox', { name: 'Nơi sinh' }).fill('ha noi');
+    await expect(page.getByText(/Không tải được danh sách địa danh/)).toBeVisible();
+    await page.unroute(block);
+    await fillForm(page, { place: 'ha noi ' });
+    await page.route(block, (r) => r.abort());
+    await submitForm(page);
+    await expect(page.getByText(/Không tải được bộ tính toán/)).toBeVisible();
+    await page.unroute(block);
+    await page.getByRole('button', { name: 'Sửa thông tin' }).last().click();
+    await submitForm(page);
+    await expect(page.getByRole('tab', { name: 'Tổng hợp' })).toBeVisible();
+  });
+});
+
+test('birth time unknown: a Moon that changes sign that day is not guessed', async ({ page }) => {
+  await open(page, '/?tab=western', { ...SAMPLE, date: { kind: 'solar', y: 1998, m: 3, d: 23 }, time: null });
+  await page.locator('table.data tbody tr', { hasText: 'Mặt Trăng' }).click();
+  await expect(page.getByText(/trong ngày này Mặt Trăng chuyển cung/)).toBeVisible();
+  await expect(page.locator('.ctx-term', { hasText: /^Mặt Trăng ở / })).toHaveCount(0);
+});
+
+test('Tử Vi: the Health palace lists its stars without meanings; a small child has no empty palace name', async ({ page }) => {
+  await open(page, '/?tab=tuvi', { ...SAMPLE, date: { kind: 'solar', y: new Date().getFullYear() - 1, m: 3, d: 21 } });
+  await expect(page.locator('.annual-callout')).toContainText('chưa vào đại hạn đầu tiên');
+  await expect(page.locator('.star-plain').first()).toBeVisible();
+  await page.getByRole('button', { name: /^Tật ách\s/ }).click();
+  await expect(page.getByText(/không luận giải cung Tật ách/)).toBeVisible();
+  await expect(page.locator('.star-list li').first()).toBeVisible();
+  await expect(page.locator('.star-plain')).toHaveCount(0);
 });

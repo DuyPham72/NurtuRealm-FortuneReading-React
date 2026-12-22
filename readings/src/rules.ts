@@ -348,8 +348,8 @@ export const MATRIX_ZONES: MatrixZone[] = [
     ['c2', 'Số ở giữa: thói quen chi tiêu, đầu tư'],
     ['c1', 'Số màu cam: lối vào đường tài chính; cách kiếm tiền, bài học quản lý tiền bạc']] },
   { id: 'duoi-nghiep', title: 'Đuôi nghiệp', about: 'Những bài học linh hồn mang theo.', theme: 'growth', points: [
-    ['D', 'Số màu đỏ: bài học, nhận thức của linh hồn từ trước', 'lesson'],
-    ['d2', 'Số ở giữa: sự kiện chính mà bạn phải trải qua'],
+    ['D', 'Số màu đỏ: bài học và điều bạn đang tập nhận ra', 'lesson'],
+    ['d2', 'Số ở giữa: chủ đề hay trở lại, để bạn suy ngẫm'],
     ['d1', 'Số màu cam: lối vào đường tình duyên; cách bạn thể hiện tình cảm, tìm người phù hợp, thử thách trong tình yêu']] },
   { id: 'tai-chinh', title: 'Đường tài chính', about: 'Dòng tiền của bạn vận hành ra sao.', theme: 'money', points: [
     ['c1', 'Số màu cam: phong cách và khả năng kiếm tiền, cách mở khoá dòng tiền, bài học tài chính'],
@@ -361,24 +361,24 @@ export const MATRIX_ZONES: MatrixZone[] = [
     ['d1', 'Số màu cam: bước vào mối quan hệ, cách thoát khỏi những mối quan hệ lặp lại một kiểu']] },
   { id: 'dong-nam', title: 'Dòng nam', about: 'Hình ảnh người cha, người thân nam giới và kiểu đàn ông bạn hay gặp trong các mối quan hệ.', theme: 'family', points: [
     ['F', 'Phía trên dòng nam: người cha, người chồng, bạn bè nam giới bạn gặp; phẩm chất và tài năng thừa hưởng từ cha (số ở góc)'], ['F2', 'Phía trên dòng nam: người cha, người chồng, bạn bè nam giới bạn gặp; phẩm chất và tài năng thừa hưởng từ cha'], ['F1', 'Phía trên dòng nam: người cha, người chồng, bạn bè nam giới bạn gặp; phẩm chất và tài năng thừa hưởng từ cha'],
-    ['H', 'Phía dưới dòng nam: nỗi đau, tổn thương hay vấn đề trong gia đình đến từ phía người cha, điều cần hoà giải (số ở góc)'], ['H2', 'Phía dưới dòng nam: nỗi đau, tổn thương hay vấn đề trong gia đình đến từ phía người cha, điều cần hoà giải'], ['H1', 'Phía dưới dòng nam: nỗi đau, tổn thương hay vấn đề trong gia đình đến từ phía người cha, điều cần hoà giải']] },
+    ['H', 'Phía dưới dòng nam: chuyện bên nhà cha mà bạn muốn hiểu hơn hoặc hoà giải, nếu có (số ở góc)'], ['H2', 'Phía dưới dòng nam: chuyện bên nhà cha mà bạn muốn hiểu hơn hoặc hoà giải, nếu có'], ['H1', 'Phía dưới dòng nam: chuyện bên nhà cha mà bạn muốn hiểu hơn hoặc hoà giải, nếu có']] },
   { id: 'dong-nu', title: 'Dòng nữ', about: 'Hình ảnh người mẹ, người thân nữ giới và kiểu phụ nữ bạn hay gặp trong các mối quan hệ.', theme: 'family', points: [
     ['G', 'Phía trên dòng nữ: người mẹ, người vợ, bạn bè nữ giới bạn gặp; phẩm chất và tài năng thừa hưởng từ mẹ (số ở góc)'], ['G2', 'Phía trên dòng nữ: người mẹ, người vợ, bạn bè nữ giới bạn gặp; phẩm chất và tài năng thừa hưởng từ mẹ'], ['G1', 'Phía trên dòng nữ: người mẹ, người vợ, bạn bè nữ giới bạn gặp; phẩm chất và tài năng thừa hưởng từ mẹ'],
-    ['I', 'Phía dưới dòng nữ: nỗi đau, tổn thương hay vấn đề trong gia đình đến từ phía người mẹ, điều cần hoà giải (số ở góc)'], ['I2', 'Phía dưới dòng nữ: nỗi đau, tổn thương hay vấn đề trong gia đình đến từ phía người mẹ, điều cần hoà giải'], ['I1', 'Phía dưới dòng nữ: nỗi đau, tổn thương hay vấn đề trong gia đình đến từ phía người mẹ, điều cần hoà giải']] },
+    ['I', 'Phía dưới dòng nữ: chuyện bên nhà mẹ mà bạn muốn hiểu hơn hoặc hoà giải, nếu có (số ở góc)'], ['I2', 'Phía dưới dòng nữ: chuyện bên nhà mẹ mà bạn muốn hiểu hơn hoặc hoà giải, nếu có'], ['I1', 'Phía dưới dòng nữ: chuyện bên nhà mẹ mà bạn muốn hiểu hơn hoặc hoà giải, nếu có']] },
 ];
 
 /** "Vì sao linh hồn bạn chọn cuộc sống này?": the four soul lessons of the karmic tail, with the tails each is known
  *  for. Tails are written from D (the bottom point) inwards: D, D+(D+E), D+E. International lists write the same 26
  *  tails the other way round (18-6-6 for our 6-6-18); a tail is matched both ways. Shown in the expert view. */
 export const KARMIC_LESSONS: { title: string; text: string; tails: [string, string][] }[] = [
-  { title: 'Quốc gia', text: 'Linh hồn chọn đất nước để học nhanh các bài học của mình và để mọi nghiệp quả có chỗ bộc lộ. Nhiều người tin rằng những linh hồn “già” ưu tiên những nơi khó sống để học bài học cao hơn. Các đuôi nghiệp dưới đây thường gắn với tuổi thơ trong hoàn cảnh nhiều thử thách.',
-    tails: [['13-7-21', 'sự huỷ diệt'], ['7-19-12', 'người chiến binh'], ['21-3-9', 'người giám thị (chính trị)']] },
-  { title: 'Gia đình', text: 'Người thân là những bạn đồng hành, dạy bạn các bài học chính và giúp bạn nâng tầm ý thức. Các đuôi nghiệp dưới đây thường mang bài học hàn gắn với người trong dòng họ, những tổn thương từng xảy ra giữa bạn và họ.',
-    tails: [['5-20-15', 'nổi loạn'], ['20-8-6', 'thất vọng gia tộc'], ['8-5-15', 'phản bội gia đình']] },
-  { title: 'Đối tác (bạn bè, người xung quanh, bạn đời)', text: 'Đây là phần nghiệp phức tạp: đối tác phản chiếu điều mà linh hồn bạn chưa giải quyết. Bạn sẽ còn gặp những người giống nhau, những tình huống giống nhau, cho tới khi học được bài học của riêng mình. Các đuôi nghiệp dưới đây nói về nghiệp quả giữa những mối nhân duyên.',
-    tails: [['6-6-18', 'ma thuật tình yêu'], ['8-5-15', 'sự phản bội gia đình'], ['15-6-18', 'pháp sư hắc ám'], ['6-15-9', 'đam mê, cổ tích']] },
-  { title: 'Vẻ bề ngoài, hình tượng bản thân', text: 'Linh hồn chọn ngoại hình làm bài học cho lần tái sinh này. Một ngoại hình không nổi bật thúc đẩy người đó tìm cách thể hiện bản thân và hiểu rõ chính mình.',
-    tails: [['17-5-6', 'kiêu ngạo'], ['11-17-6', 'mất tài năng'], ['9-9-18', 'kiến thức bí mật']] },
+  { title: 'Quốc gia', text: 'Theo phương pháp gốc, nơi bạn sinh ra và lớn lên cũng là một phần của bài học. Bạn có thể tự hỏi: quê hương đã dạy mình điều gì?',
+    tails: [['13-7-21', 'sức mạnh để bảo vệ'], ['7-19-12', 'người chiến binh'], ['21-3-9', 'giúp đỡ không tính công']] },
+  { title: 'Gia đình', text: 'Theo phương pháp gốc, người thân là những người đồng hành giúp bạn hiểu mình hơn. Bạn có thể tự hỏi: mình muốn gần ai hơn, và muốn nói điều gì với họ?',
+    tails: [['5-20-15', 'con đường riêng'], ['20-8-6', 'kỳ vọng của gia đình'], ['8-5-15', 'lòng trung thành']] },
+  { title: 'Đối tác (bạn bè, người xung quanh, bạn đời)', text: 'Theo phương pháp gốc, người quanh ta giống như tấm gương. Nếu bạn thấy vài tình huống hay lặp lại, hãy thử hỏi: lần này mình muốn làm khác điều gì?',
+    tails: [['6-6-18', 'yêu mà không giữ chặt'], ['8-5-15', 'lòng trung thành'], ['15-6-18', 'dùng ảnh hưởng đúng cách'], ['6-15-9', 'đam mê và gắn bó']] },
+  { title: 'Vẻ bề ngoài, hình tượng bản thân', text: 'Theo phương pháp gốc, cách ta nhìn và thể hiện mình cũng là một bài học. Bạn có thể tự hỏi: mình muốn người khác thấy điều gì ở mình?',
+    tails: [['17-5-6', 'kiêu hãnh'], ['11-17-6', 'tài năng chờ được thể hiện'], ['9-9-18', 'chia sẻ hiểu biết']] },
 ];
 /** The lessons whose tail list contains this tail (given outer to inner: D, D+(D+E), D+E), read either way. */
 export function karmicLessonsFor(tail: [number, number, number]) {
@@ -393,35 +393,36 @@ export function matrixZoneRequests(r: MatrixResult, z: MatrixZone): Request[] {
   });
 }
 
-/** The 26 karmic tails: name, past life (cause), this life (signs) and the lesson. Keyed in international order
+/** The 26 karmic tails, retold as a question to reflect on and something to practise (the past-life stories of the
+ *  original lists are left out: they frighten and cannot be checked). Keyed in international order
  *  (D+E first, e.g. '18-6-6'); `karmicTailOf` takes the chart tail (D first). */
-export const KARMIC_TAILS: Record<string, { name: string; past: string; present: string; lesson: string }> = {
-  '3-7-22': { name: 'Tù nhân, linh hồn mất tự do', past: 'Nô lệ, tù nhân bị giam cầm thể xác lẫn tinh thần, khao khát tự do.', present: 'Sợ luật lệ, sợ ràng buộc và cam kết (tình yêu, công việc), dễ tự cô lập.', lesson: 'Hiểu tự do thật sự đến từ bên trong; chấp nhận kỷ luật như một phần của tự do.' },
-  '3-13-10': { name: 'Giá trị của sự sống', past: 'Rời bỏ cuộc sống khi nỗi đau quá lớn, mang theo hối tiếc.', present: 'Cảm xúc dao động mạnh, có lúc thấy đời nặng nề.', lesson: 'Chấp nhận cả niềm vui lẫn nỗi đau; trân trọng từng giây phút được sống.' },
-  '3-22-19': { name: 'Đứa trẻ chưa chào đời', past: 'Linh hồn chưa kịp chào đời trọn vẹn, mang vết thương bị từ chối tồn tại.', present: 'Cảm giác không thuộc về, sợ bị bỏ rơi, nhạy cảm trong quan hệ gia đình, mẹ con; hay bù đắp bằng sáng tạo hoặc chăm sóc người khác.', lesson: 'Chấp nhận sự sống của bản thân; ôm lấy đứa trẻ bên trong bằng lòng biết ơn và từ bi.' },
-  '6-5-17': { name: 'Kiêu ngạo', past: 'Được ưu ái nhiều (phước lành, danh tiếng, địa vị) mà không cần nỗ lực tương xứng nên sinh tâm lý ỷ lại, kiêu hãnh ngầm.', present: 'Vẻ ngoài bình thản nhưng bên trong kiêu hãnh; hay có người nâng đỡ rồi mọi thứ đột ngột sụp đổ để buộc tự lập.', lesson: 'Tự bước đi và nỗ lực bằng chính đôi tay; biến sự kiêu hãnh thành phẩm giá tự thân.' },
-  '6-8-20': { name: 'Thất vọng gia tộc', past: 'Làm ô nhục gia tộc do sai lầm hoặc phản bội, mang mặc cảm có lỗi với tổ tiên.', present: 'Mang gánh nặng gia đình, hay bị đổ trách nhiệm, dễ rắc rối trong quan hệ cha mẹ, con cái.', lesson: 'Tha thứ cho tổ tiên và bản thân; buông bỏ gánh nặng để chữa lành dòng tộc.' },
-  '6-14-8': { name: 'Kẻ độc tài', past: 'Kẻ độc tài, cầm quyền tàn nhẫn, áp chế bắt người khác phục tùng.', present: 'Có xu hướng kiểm soát, gia trưởng, độc đoán; hoặc ngược lại bị người khác áp chế.', lesson: 'Học sự khiêm nhường; lãnh đạo bằng sự tôn trọng và nâng đỡ người khác.' },
-  '6-17-11': { name: 'Mất tài năng', past: 'Có tài năng đặc biệt (sáng tạo, trực giác, nghệ thuật) nhưng tự hoài nghi, sợ ánh nhìn người khác nên chọn an toàn.', present: 'Luôn thấy thiếu vắng điều gì đó dù đủ đầy, liên tục học, thử, đổi hướng nhưng chưa thấy trọn vẹn.', lesson: 'Lắng nghe tiếng gọi của linh hồn và dám thể hiện tài năng vốn có thay vì sợ hãi.' },
-  '6-20-14': { name: 'Linh hồn bị hy sinh', past: 'Hy sinh bản thân vì tập thể hay nghi lễ, mang suy nghĩ chỉ có giá trị khi cứu người.', present: 'Sống vị tha thái quá, tự đặt mình làm nạn nhân hoặc kẻ cứu rỗi nên dễ kiệt sức, bị lợi dụng.', lesson: 'Học cách yêu thương mà không tự huỷ hoại; biết cứu lấy chính mình trước.' },
-  '9-3-21': { name: 'Người giám thị', past: 'Người giám sát, giữ quyền kiểm soát người khác để giữ trật tự, giúp đỡ nhưng mang tâm niệm “ngươi nợ ta”.', present: 'Hay giúp đỡ, cho vay nhưng sâu thẳm mong được ghi công; gặp khó lại ít người giúp lại, như sự phản chiếu của “ơn huệ” kiểm soát.', lesson: 'Cho đi vô điều kiện, không cần ghi công; giúp đỡ là trao quyền chứ không trói buộc.' },
-  '9-9-18': { name: 'Pháp sư bí ẩn', past: 'Làm pháp sư, người kết nối huyền thuật nhưng bị phép thuật phản lại gây tổn thương; thề khoá năng lượng bí ẩn.', present: 'Có năng lượng lớn nhưng ngại thể hiện, sợ quyết định hay dẫn dắt, trốn tránh sức mạnh nhưng vẫn gặp chuyện kỳ lạ.', lesson: 'Đón nhận năng lượng bản thân không sợ hãi; dùng sức mạnh đúng mục đích để sáng tạo và chữa lành.' },
-  '9-12-3': { name: 'Người phụ nữ cô đơn', past: 'Người phụ nữ bị cô lập (goá phụ, bị ruồng bỏ…), chờ đợi tình yêu không thành và thề không cần ai nữa.', present: 'Độc lập mạnh mẽ, kiêu hãnh, khó mở lòng; hay vướng mối quan hệ nửa vời hoặc yêu người không thể có.', lesson: 'Cho phép mình được yêu thương; hiểu rằng độc lập không đồng nghĩa với cô đơn.' },
-  '9-15-6': { name: 'Đam mê, cổ tích', past: 'Đứng giữa tình yêu bền vững và đam mê, khoái cảm ngắn ngủi rồi chọn đam mê, đánh mất mình.', present: 'Cuốn hút, năng lượng cảm xúc mạnh nhưng tình yêu dễ trắc trở, trống rỗng hoặc vướng chuyện tình song song.', lesson: 'Phân biệt đam mê và tình yêu thật; hướng năng lượng cảm xúc vào sáng tạo, nghệ thuật hoặc chữa lành.' },
-  '9-18-9': { name: 'Hiến tế ma thuật', past: 'Là nạn nhân bị ép buộc, điều khiển hoặc hiến tế bởi phép thuật, nghi lễ không hiểu rõ.', present: 'Sợ bị điều khiển, sợ năng lượng lạ, sợ bị đọc tâm; đôi khi phủ nhận tâm linh, tâm lý để giữ cảm giác kiểm soát.', lesson: 'Học tin vào chính mình; hiểu rằng không ai điều khiển được nếu ta không cho phép; hoá giải thành trực giác bảo vệ.' },
-  '12-19-7': { name: 'Người chiến binh', past: 'Chiến binh cầm quyền dùng sức mạnh gieo đổ vỡ và oán hận.', present: 'Sống hiền lành nhưng dễ bị kéo vào xung đột, tranh đấu ngầm hoặc vô thức chiến đấu không cần thiết.', lesson: 'Dùng sức mạnh để bảo vệ chứ không phá huỷ; giữ tâm bình an giữa bão tố.' },
-  '12-16-4': { name: 'Hoàng đế', past: 'Hoàng đế quyền uy, kiêu ngạo, cai trị tuyệt đối và ra đi trong cô độc.', present: 'Khí chất mạnh, giỏi tổ chức, nắm quyền nhưng dễ cứng nhắc, bảo thủ hoặc gặp biến cố “mất ngôi”.', lesson: 'Lãnh đạo bằng trái tim; buông quyền để cùng xây dựng và tin tưởng người khác.' },
-  '15-5-8': { name: 'Phản bội gia đình', past: 'Sống trong dục vọng, phản bội, khoái lạc hoặc chất gây nghiện khiến gia đình đau khổ.', present: 'Vẻ ngoài đoan chính nhưng nội tâm nhiều đam mê bất ổn; dễ vướng quan hệ phức tạp hoặc gặp người phản bội (nghiệp đối xứng).', lesson: 'Giữ lòng trung thành với người khác và chính mình; không dùng khoái lạc lấp chỗ trống, yêu một cách tỉnh thức.' },
-  '15-8-11': { name: 'Bạo lực thể xác', past: 'Dùng bạo lực, sức mạnh thể chất hoặc thao túng để áp chế, gây tổn thương cho người khác.', present: 'Dễ nóng nảy, bộc phát hoặc thu hút người bạo lực, nghiện ngập đến làm gương phản chiếu.', lesson: 'Ngừng phán xét, chọn tình yêu và sự chấp nhận; chuyển hoá cơn giận thành sức mạnh bảo vệ và chữa lành.' },
-  '15-20-5': { name: 'Nổi loạn', past: 'Thuộc dòng dõi quyền lực, truyền thống nhưng nổi loạn sống khác kỳ vọng, bị coi là “phản tổ”.', present: 'Gia đình có đứt gãy huyết thống, bí mật; bản thân thích tự do, hay đi ngược kỳ vọng gia đình nhưng càng xa càng nhiều thử thách.', lesson: 'Hoà giải với huyết thống và nguồn gốc; chuyển hoá sự nổi loạn thành năng lượng chữa lành, tái sinh dòng tộc.' },
-  '18-3-12': { name: 'Khổ đau thể xác', past: 'Mang khiếm khuyết hay thương tổn trên thân thể khiến tách khỏi cộng đồng, oán trách và không chấp nhận thân xác.', present: 'Hoặc quá lo lắng cho cơ thể, hoặc thử thách cơ thể bằng sự mạo hiểm để chứng minh mình tự do.', lesson: 'Yêu thương và trân trọng cơ thể như người bạn đồng hành, như ngôi đền; chăm sóc và lắng nghe nó.' },
-  '18-6-6': { name: 'Ma thuật tình yêu', past: 'Yêu mù quáng, dùng phép thuật tình yêu khi không được đáp lại, tước đi tự do của người khác.', present: 'Thiếu thốn tình cảm gốc rễ trong gia đình, cảm giác trống rỗng và khao khát được yêu, được lấp đầy nhưng càng tìm càng thiếu.', lesson: 'Yêu mà không kiểm soát hay chiếm hữu; cho đối phương tự do và tự đủ đầy từ bên trong.' },
-  '18-6-15': { name: 'Pháp sư hắc ám', past: 'Dùng phép thuật, tâm linh để thao túng, hại người vì tư lợi.', present: 'Nhạy cảm năng lượng, có khả năng tâm linh nhưng sợ bóng tối, dễ gặp người tiêu cực.', lesson: 'Dùng năng lực tâm linh với đạo đức và tình yêu để chữa lành thay vì điều khiển.' },
-  '18-9-9': { name: 'Kiến thức bí mật', past: 'Nắm giữ tri thức huyền bí, tâm linh nhưng giữ riêng cho mình vì kiêu hãnh hoặc sợ bị lợi dụng.', present: 'Trí tuệ, trực giác cao, học nhanh nhưng ngại chia sẻ, sợ bị hiểu lầm hoặc thấy mình chưa đủ giỏi.', lesson: 'Dám chia sẻ, trao đi; tin rằng tri thức chỉ sống khi được lan toả và dẫn dắt người khác.' },
-  '21-4-10': { name: 'Linh hồn bị áp bức', past: 'Từng sống trong áp chế, bị phủ nhận, xem thường nên tin mình không đủ giỏi, không xứng đáng.', present: 'Dễ thu hút hoàn cảnh hay người chèn ép, lấn át (công việc, tình cảm) như lời nhắc về giá trị bản thân.', lesson: 'Dám đứng lên vì mình, tin vào giá trị và sự tự do của bản thân; không ai làm ta nhỏ bé nếu ta không cho phép.' },
-  '21-7-13': { name: 'Sự huỷ diệt', past: 'Tướng quân, lãnh đạo gây thảm hoạ vì tham vọng quyền lực và sợ mất vị thế.', present: 'Hay trải qua mất mát, chia ly; có sức mạnh nhưng lại sợ chính nó.', lesson: 'Trân trọng sinh mạng; dùng quyền năng để bảo vệ, cứu người thay vì phá huỷ.' },
-  '21-10-7': { name: 'Chiến binh đức tin', past: 'Chiến binh đấu tranh vì đức tin nhưng biến niềm tin thành giáo điều, mất lòng nhân.', present: 'Có lý tưởng, thích giúp đời nhưng hay mâu thuẫn nội tâm giữa niềm tin và thực tế.', lesson: 'Giữ vững niềm tin nhưng vẫn mở lòng nhân ái, dung hoà lý trí với từ tâm.' },
-  '21-10-16': { name: 'Giáo sĩ tâm linh', past: 'Tu sĩ, pháp sư áp đặt niềm tin, phán xét, kiểm soát nhân danh thần linh.', present: 'Trực giác cao, tìm kiếm tâm linh mạnh nhưng dễ tự dằn vặt, khổ hạnh, thiếu niềm vui.', lesson: 'Sống với niềm tin tự nhiên, không ép buộc; lan toả tình yêu thay vì nỗi sợ.' },
+export const KARMIC_TAILS: Record<string, { name: string; ask: string; lesson: string }> = {
+  '3-7-22': { name: 'Khao khát tự do', ask: 'Có khi nào bạn ngại luật lệ, ràng buộc hay cam kết, và chọn lùi lại một mình?', lesson: 'Tìm sự tự do từ bên trong; xem kỷ luật là thứ giúp mình tự do hơn.' },
+  '3-13-10': { name: 'Trân trọng sự sống', ask: 'Điều gì giúp bạn cân bằng lại vào những ngày cảm xúc lên xuống?', lesson: 'Đón nhận cả ngày vui lẫn ngày buồn; để ý những điều nhỏ làm bạn thấy đáng sống.' },
+  '3-22-19': { name: 'Tìm nơi mình thuộc về', ask: 'Ở đâu và bên ai bạn thấy mình được đón nhận? Bạn có hay chăm người khác mà quên mình không?', lesson: 'Tự đón nhận mình trước; đối xử với bản thân bằng lòng biết ơn và dịu dàng.' },
+  '6-5-17': { name: 'Kiêu hãnh', ask: 'Bạn có thấy khó nói ra khi cần giúp, dù bên ngoài vẫn bình thản?', lesson: 'Đi bằng nỗ lực của chính mình; biến sự kiêu hãnh thành lòng tự trọng.' },
+  '6-8-20': { name: 'Kỳ vọng của gia đình', ask: 'Có trách nhiệm nào trong nhà bạn đang gánh mà thật ra không phải của bạn?', lesson: 'Nhẹ nhàng với người thân và với chính mình; đặt xuống phần không thuộc về mình.' },
+  '6-14-8': { name: 'Quyền lực và tôn trọng', ask: 'Khi mọi việc không theo ý, bạn thường nắm chặt hơn hay nhường người khác quyết?', lesson: 'Học sự khiêm nhường; dẫn dắt bằng sự tôn trọng và nâng đỡ.' },
+  '6-17-11': { name: 'Tài năng chờ được thể hiện', ask: 'Có việc nào bạn thích và làm tốt nhưng vẫn ngại cho người khác thấy?', lesson: 'Tin vào điều mình yêu thích và dám thể hiện nó từng chút một.' },
+  '6-20-14': { name: 'Cho đi và giữ sức', ask: 'Bạn có hay giúp người khác đến mức kiệt sức không?', lesson: 'Yêu thương mà vẫn giữ sức cho mình; biết nói không khi cần.' },
+  '9-3-21': { name: 'Giúp đỡ không tính công', ask: 'Khi giúp ai đó, bạn có mong được nhớ ơn không? Bạn thấy sao khi họ quên?', lesson: 'Giúp để người khác tự đứng được; cho đi mà không cần ghi công.' },
+  '9-9-18': { name: 'Sức mạnh thầm lặng', ask: 'Có lúc nào bạn biết mình làm được nhưng vẫn tránh đứng ra quyết định?', lesson: 'Đón nhận khả năng của mình; dùng nó để sáng tạo và giúp người.' },
+  '9-12-3': { name: 'Độc lập và mở lòng', ask: 'Bạn quen tự lo mọi thứ; lần gần nhất bạn để ai đó chăm sóc mình là khi nào?', lesson: 'Cho phép mình được yêu thương; độc lập và gần gũi có thể đi cùng nhau.' },
+  '9-15-6': { name: 'Đam mê và gắn bó', ask: 'Điều gì khiến bạn say mê lúc đầu, và điều gì khiến bạn muốn ở lại lâu dài?', lesson: 'Phân biệt cảm xúc mạnh với sự gắn bó; đưa đam mê vào sáng tạo.' },
+  '9-18-9': { name: 'Tin vào chính mình', ask: 'Bạn có hay lo người khác ảnh hưởng đến quyết định của mình không?', lesson: 'Tin vào cảm nhận của mình; tập nói rõ điều mình muốn và không muốn.' },
+  '12-19-7': { name: 'Người chiến binh', ask: 'Có cuộc tranh cãi nào bạn từng tham gia mà nghĩ lại thấy không cần thiết?', lesson: 'Dùng sức mạnh để bảo vệ; chọn việc đáng để lên tiếng.' },
+  '12-16-4': { name: 'Người dẫn đầu', ask: 'Bạn giỏi tổ chức; bạn có dễ giao việc và nghe ý kiến khác không?', lesson: 'Dẫn dắt bằng sự ấm áp; chia sẻ quyền quyết định và tin người khác.' },
+  '15-5-8': { name: 'Lòng trung thành', ask: 'Với bạn, trung thành với người khác và với chính mình nghĩa là gì?', lesson: 'Giữ lời với người mình quý; nhìn thẳng vào điều mình thật sự cần.' },
+  '15-8-11': { name: 'Làm chủ cơn nóng giận', ask: 'Khi nóng giận, cơ thể bạn báo trước bằng dấu hiệu nào?', lesson: 'Dừng lại một nhịp trước khi nói; dùng năng lượng đó để bảo vệ điều quan trọng.' },
+  '15-20-5': { name: 'Con đường riêng', ask: 'Bạn khác gia đình ở điểm nào, và điểm nào bạn vẫn muốn giữ lại?', lesson: 'Đi con đường của mình mà vẫn giữ một nhịp cầu với gia đình.' },
+  '18-3-12': { name: 'Làm bạn với cơ thể', ask: 'Bạn thường nói với cơ thể mình bằng giọng của một người bạn hay một người khó tính?', lesson: 'Đối xử với cơ thể như một người bạn đồng hành; nghỉ khi cần nghỉ.' },
+  '18-6-6': { name: 'Yêu mà không giữ chặt', ask: 'Khi yêu quý ai đó, bạn có dễ lo mất họ không?', lesson: 'Yêu mà vẫn để người kia tự do; tự làm đầy cuộc sống của mình.' },
+  '18-6-15': { name: 'Dùng ảnh hưởng đúng cách', ask: 'Bạn nhạy với cảm xúc người khác; bạn thường dùng điều đó để làm gì?', lesson: 'Dùng sự tinh tế của mình để giúp và lắng nghe, không để điều khiển.' },
+  '18-9-9': { name: 'Chia sẻ hiểu biết', ask: 'Có điều gì bạn biết rõ mà vẫn ngại chia sẻ vì sợ mình chưa đủ giỏi?', lesson: 'Chia sẻ điều mình biết, kể cả khi chưa hoàn hảo.' },
+  '21-4-10': { name: 'Giá trị của bản thân', ask: 'Có lúc nào bạn im lặng dù thấy mình bị xem nhẹ?', lesson: 'Nói lên nhu cầu của mình; nhớ rằng giá trị của bạn không do người khác quyết định.' },
+  '21-7-13': { name: 'Sức mạnh để bảo vệ', ask: 'Khi có trong tay sự ảnh hưởng, bạn muốn dùng nó để giữ gìn điều gì?', lesson: 'Trân trọng người và việc quanh mình; dùng sức mạnh để bảo vệ và xây dựng.' },
+  '21-10-7': { name: 'Lý tưởng và lòng nhân ái', ask: 'Khi người khác không cùng niềm tin với bạn, bạn thường phản ứng ra sao?', lesson: 'Giữ điều mình tin mà vẫn mở lòng; dung hoà lý lẽ với sự cảm thông.' },
+  '21-10-16': { name: 'Niềm tin nhẹ nhàng', ask: 'Bạn có hay khắt khe với mình khi chưa sống đúng điều mình tin?', lesson: 'Sống với niềm tin một cách tự nhiên; cho mình thêm niềm vui.' },
 };
 export const karmicTailOf = (tail: [number, number, number]) => KARMIC_TAILS[[...tail].reverse().join('-')];
 export { ZONE_EN, KARMIC_LESSONS_EN, KARMIC_TAILS_EN } from './matrix-en.js';

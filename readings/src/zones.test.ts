@@ -13,7 +13,7 @@ it('every matrix zone point reads its own energy text, the two lines share the h
 });
 
 it('karmic tail lessons match the tail written either way', () => {
-  expect(karmicLessonsFor([6, 6, 18]).map((x) => x.name)).toEqual(['ma thuật tình yêu']);
+  expect(karmicLessonsFor([6, 6, 18]).map((x) => x.name)).toEqual(['yêu mà không giữ chặt']);
   expect(karmicLessonsFor([15, 5, 8]).map((x) => x.lesson)).toEqual(['Gia đình', 'Đối tác (bạn bè, người xung quanh, bạn đời)']);
   expect(karmicLessonsFor([1, 2, 3])).toEqual([]);
 });
@@ -23,10 +23,10 @@ const KNOWN_TAILS = ['18-6-6', '21-10-7', '18-6-15', '15-8-11', '9-15-6', '12-16
   '3-7-22', '18-3-12', '6-14-8', '9-18-9', '21-10-16', '15-5-8', '18-9-9', '3-22-19', '6-17-11', '3-13-10', '6-20-14', '15-20-5', '9-3-21'];
 it('every listed tail is one of the 26 known tails, written from D inwards', () => {
   for (const l of KARMIC_LESSONS) for (const [t] of l.tails) expect(KNOWN_TAILS, t).toContain(t.split('-').reverse().join('-'));
-  expect(karmicLessonsFor([5, 20, 15]).map((x) => x.name)).toEqual(['nổi loạn']);
-  expect(karmicLessonsFor([15, 6, 18]).map((x) => x.name)).toEqual(['pháp sư hắc ám']);
-  expect(karmicLessonsFor([11, 17, 6]).map((x) => x.name)).toEqual(['mất tài năng']);
-  expect(karmicLessonsFor([6, 15, 9]).map((x) => x.name)).toEqual(['đam mê, cổ tích']);
+  expect(karmicLessonsFor([5, 20, 15]).map((x) => x.name)).toEqual(['con đường riêng']);
+  expect(karmicLessonsFor([15, 6, 18]).map((x) => x.name)).toEqual(['dùng ảnh hưởng đúng cách']);
+  expect(karmicLessonsFor([11, 17, 6]).map((x) => x.name)).toEqual(['tài năng chờ được thể hiện']);
+  expect(karmicLessonsFor([6, 15, 9]).map((x) => x.name)).toEqual(['đam mê và gắn bó']);
 });
 it('the karmic tail of 19/4/1979 is 4-16-12 from D, 12-16-4 as sources write it', () => {
   const r = destinyMatrix({ birth: { y: 1979, m: 4, d: 19 } });
@@ -35,6 +35,6 @@ it('the karmic tail of 19/4/1979 is 4-16-12 from D, 12-16-4 as sources write it'
 
 it('all 26 karmic tails have their text, and a chart finds its own', () => {
   expect(Object.keys(KARMIC_TAILS).sort()).toEqual([...KNOWN_TAILS].sort());
-  expect(karmicTailOf(destinyMatrix({ birth: { y: 1998, m: 3, d: 21 } }).karmicTail.map((x) => x.value) as [number, number, number])!.name).toBe('Ma thuật tình yêu');
-  expect(karmicTailOf([4, 16, 12])!.name).toBe('Hoàng đế');
+  expect(karmicTailOf(destinyMatrix({ birth: { y: 1998, m: 3, d: 21 } }).karmicTail.map((x) => x.value) as [number, number, number])!.name).toBe('Yêu mà không giữ chặt');
+  expect(karmicTailOf([4, 16, 12])!.name).toBe('Người dẫn đầu');
 });

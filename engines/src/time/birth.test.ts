@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizeBirth, hourBranch, BirthInputError, type BirthInput } from './birth.js';
-import { searchPlaces } from './places.js';
+import { searchPlaces, fold } from './places.js';
 
 const HANOI = { name: 'Hà Nội', lat: 21.025, lon: 105.841, country: 'VN' as const };
 const SAIGON = { name: 'Hồ Chí Minh', lat: 10.823, lon: 106.63, country: 'VN' as const };
@@ -80,6 +80,19 @@ describe('hourBranch', () => {
 });
 
 describe('searchPlaces', () => {
+  it.each(['Hội An', 'Cam Ranh', 'Châu Đốc', 'Sa Pa', 'Sapa', 'Uông Bí', 'Từ Sơn', 'Sầm Sơn', 'Chí Linh', 'Hồng Ngự', 'Gò Công', 'Cai Lậy', 'Gia Lâm', 'Gò Vấp', 'Tân Bình', 'Ba Đình', 'Hoàng Mai',
+    'Đồ Sơn', 'Hoài Đức', 'Thủ Đức', 'Củ Chi', 'Bình Thạnh', 'Quận 1', 'Quận 10', 'Cầu Giấy', 'Phú Quốc', 'Đà Lạt', 'Qui Nhơn', 'Hà Tiên', 'Bảo Lộc', 'Long Khánh', 'huyện Củ Chi'])('finds %s in Vietnam', async (q) => {
+    const [first] = await searchPlaces(q);
+    expect(first?.country).toBe('VN');
+    expect(fold(first!.name)).toBe(fold(q).replace(/^huyen /, '').replace('sapa', 'sa pa'));
+  });
+  it('knows other spellings', async () => {
+    expect((await searchPlaces('Quy Nhơn'))[0]?.country).toBe('VN');
+    expect((await searchPlaces('Nghi Sơn'))[0]?.name).toBe('Tĩnh Gia');
+  });
+  it.each(['TP HCM', 'TPHCM', 'hcm', 'TP. Hồ Chí Minh', 'Thành phố Hồ Chí Minh', 'Sài Gòn'])('%s is Hồ Chí Minh', async (q) => {
+    expect((await searchPlaces(q))[0]?.name).toBe('Hồ Chí Minh');
+  });
   it('accent-insensitive, old names and aliases', async () => {
     expect((await searchPlaces('sai gon'))[0]?.name).toBe('Hồ Chí Minh');
     expect((await searchPlaces('Hà Tây'))[0]?.label).toBe('Tỉnh/thành (tên cũ)');

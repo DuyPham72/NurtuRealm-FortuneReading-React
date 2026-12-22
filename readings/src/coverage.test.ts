@@ -2,6 +2,8 @@
 // Also guards the content rules of brief §1.4–1.5 on every entry.
 import { describe, expect, it } from 'vitest';
 import { ENTRIES, resolve, allPossibleKeys, SYSTEMS, type SystemId } from './index.js';
+import { MATRIX_ZONES, KARMIC_LESSONS, KARMIC_TAILS } from './rules.js';
+import { TUVI_GLOSSARY } from './glossary.js';
 
 const possible = allPossibleKeys();
 
@@ -39,6 +41,11 @@ describe('content rules', () => {
   // "năm hạn", no financial/medical/legal or break-up advice, no paid remedies, no fatalism).
   const BANNED = [/%/, /phần trăm/i, /tử vong/i, /\bchết\b/i, /qua đời/i, /tuổi thọ/i, /ung thư/i, /bệnh nặng/i, /tai nạn/i, /tai họa/i, /đại họa/i,
     /năm hạn/i, /giải hạn/i, /bùa/i, /cúng/i, /ly hôn/i, /chia tay/i, /phá sản/i, /đầu tư vào/i, /chắc chắn sẽ/i, /định mệnh đã/i, /không thể tránh/i, /xui xẻo/i];
+  it('the matrix zones, karmic texts and Tử Vi glossary keep the same rules', () => {
+    const text = JSON.stringify([MATRIX_ZONES, KARMIC_LESSONS, KARMIC_TAILS, TUVI_GLOSSARY.stars, TUVI_GLOSSARY.starKinds, TUVI_GLOSSARY.palaces, TUVI_GLOSSARY.terms]);
+    const HARSH = [/kiếp trước/i, /bạo lực/i, /phản bội/i, /huỷ diệt/i, /thảm hoạ/i, /nỗi đau/i, /tổn thương/i, /nạn nhân/i, /nghiện/i, /phải trải qua/i, /tiền bạc đến/i, /gặp may/i];
+    expect([...BANNED, ...HARSH].filter((r) => r.test(text)).map(String)).toEqual([]);
+  });
   it.each(ENTRIES.map((e) => [e.key, e] as const))('%s', (_k, e) => {
     const text = `${e.title} ${e.summary} ${e.detail}`;
     expect(BANNED.filter((r) => r.test(text)).map(String)).toEqual([]);

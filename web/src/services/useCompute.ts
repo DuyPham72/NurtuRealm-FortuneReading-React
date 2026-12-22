@@ -18,7 +18,12 @@ export function useCompute(req: ComputeRequest | null): State {
       if (!live) return;
       setState(e.data.ok ? { status: 'done', result: e.data.result } : { status: 'error', error: e.data.error });
     };
-    w.onerror = (e) => { if (live) setState({ status: 'error', error: `${t('Không chạy được bộ tính toán', 'The calculator could not run')}: ${e.message || t('lỗi không rõ', 'unknown error')}` }); };
+    w.onerror = (e) => {
+      // a worker that failed to load never replies: drop it, so the next try starts a new one
+      w.terminate();
+      if (worker.current === w) worker.current = null;
+      if (live) setState({ status: 'error', error: `${t('Không tải được bộ tính toán. Hãy kiểm tra kết nối mạng rồi tải lại trang', 'The calculator could not load. Check your connection, then reload the page')}${e.message ? ` (${e.message})` : ''}.` });
+    };
     w.onmessageerror = () => { if (live) setState({ status: 'error', error: t('Không đọc được kết quả tính toán.', 'The results could not be read.') }); };
     w.postMessage(req);
     return () => { live = false; };

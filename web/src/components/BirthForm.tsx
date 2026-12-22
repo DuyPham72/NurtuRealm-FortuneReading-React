@@ -1,6 +1,6 @@
 import { t } from '../services/i18n';
 import { useEffect, useId, useState, type CSSProperties } from 'react';
-import { searchPlaces, type Place } from '@laso/engines/time/places';
+import { searchPlaces, fold, type Place } from '@laso/engines/time/places';
 import { DrumMark } from '../charts/DrumMark';
 import { RING_ORDER, SYSTEM_META, SYSTEM_ABOUT } from '../services/systems';
 import type { BirthInput } from '@laso/engines/time';
@@ -26,6 +26,7 @@ export function BirthForm({ initial, onSubmit, onClear }: Props) {
   const [hits, setHits] = useState<Place[]>([]);
   const [active, setActive] = useState(-1);
   const [open, setOpen] = useState(false);
+  const [searchNote, setSearchNote] = useState('');
   const o = initial?.options ?? {};
   const [region, setRegion] = useState(o.vnRegion ?? '');
   const [cal, setCal] = useState(o.lunarCalendar ?? 'auto');
@@ -35,9 +36,14 @@ export function BirthForm({ initial, onSubmit, onClear }: Props) {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
+    setSearchNote('');
     if (!open || query.trim().length < 2) { setHits([]); return; }
     let live = true;
-    searchPlaces(query, 8).then((r) => { if (live) { setHits(r); setActive(r.length ? 0 : -1); } });
+    searchPlaces(query, 8).then((r) => {
+      if (!live) return;
+      setHits(r); setActive(r.length ? 0 : -1);
+      if (!r.length) setSearchNote(t('Không tìm thấy nơi này. Hãy thử tên tỉnh, thành phố hoặc huyện gần nhất.', 'This place was not found. Try the province, city or nearest district.'));
+    }, () => { if (live) { setHits([]); setSearchNote(t('Không tải được danh sách địa danh. Hãy kiểm tra kết nối mạng, gõ lại, hoặc tải lại trang.', 'The place list could not load. Check your connection, type again, or reload the page.')); } });
     return () => { live = false; };
   }, [query, open]);
 
@@ -45,17 +51,22 @@ export function BirthForm({ initial, onSubmit, onClear }: Props) {
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
+    const form = e.currentTarget as HTMLFormElement;
     const err: Record<string, string> = {};
+    if (name.trim() && !/[a-z]/.test(fold(name))) err.name = t('Hãy viết họ tên bằng chữ cái Latinh, hoặc để trống.', 'Please write the name in Latin letters, or leave it empty.');
     const [yy, mm, dd] = [Number(y), Number(m), Number(d)];
-    if (!Number.isInteger(yy) || yy < 1800 || yy > 2300) err.date = t('Năm sinh cần từ 1800 đến 2300.', 'The birth year must be between 1800 and 2300.');
+    if (!Number.isInteger(yy) || yy < 1800 || yy > today.getFullYear()) err.date = t(`Năm sinh cần từ 1800 đến ${today.getFullYear()}.`, `The birth year must be between 1800 and ${today.getFullYear()}.`);
     else if (!Number.isInteger(mm) || mm < 1 || mm > 12) err.date = t('Tháng cần từ 1 đến 12.', 'The month must be between 1 and 12.');
     else if (!Number.isInteger(dd) || dd < 1 || dd > (kind === 'solar' ? daysIn(yy, mm) : 30)) err.date = kind === 'solar' ? t(`Tháng ${mm}/${yy} có ${daysIn(yy, mm)} ngày.`, `Month ${mm}/${yy} has ${daysIn(yy, mm)} days.`) : t('Ngày âm lịch cần từ 1 đến 30.', 'A lunar day is between 1 and 30.');
+    // a lunar date always falls after the solar date with the same numbers, so this never refuses a real birthday
+    else if (new Date(yy, mm - 1, dd) > today) err.date = t('Ngày sinh này ở tương lai.', 'This birth date is in the future.');
     if (!noTime && !/^\d{2}:\d{2}$/.test(time)) err.time = t('Nhập giờ sinh, hoặc chọn “Không rõ giờ sinh”.', 'Enter the birth time, or tick “Birth time unknown”.');
     if (!gender) err.gender = t('Chọn giới tính: Tử Vi và Bát Tự cần để tính chiều đại vận.', 'Choose a gender: Purple Star and BaZi need it for the direction of the 10-year periods.');
     if (!place) err.place = t('Chọn nơi sinh từ danh sách gợi ý.', 'Choose the birthplace from the suggestions.');
     const off = offset.trim() === '' ? undefined : Number(offset.replace(',', '.'));
     if (off !== undefined && (!Number.isFinite(off) || off < -12 || off > 14)) err.offset = t('Độ lệch UTC cần từ −12 đến +14 giờ.', 'The UTC offset must be between −12 and +14 hours.');
     setErrors(err);
+    if (Object.keys(err).length) requestAnimationFrame(() => form.querySelector('.err')?.closest('.field, fieldset')?.querySelector<HTMLElement>('input:not([name="kind"])')?.focus());
     if (Object.keys(err).length || !place || !gender) return;
     const [hh, mi] = time.split(':').map(Number) as [number, number];
     onSubmit({
@@ -92,7 +103,8 @@ export function BirthForm({ initial, onSubmit, onClear }: Props) {
 
       <div className="field">
         <label htmlFor={`${ids}-name`}>{t('Họ tên khai sinh', 'Full birth name')} <span className="hint">{t('(không bắt buộc)', '(optional)')}</span></label>
-        <input id={`${ids}-name`} type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={200} />
+        <input id={`${ids}-name`} type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={200} aria-invalid={!!errors.name} />
+        {errors.name && <p className="err" role="alert">{errors.name}</p>}
         <span className="hint">{t('Chỉ dùng cho thần số học.', 'Used for numerology only.')}</span>
       </div>
 
@@ -105,7 +117,7 @@ export function BirthForm({ initial, onSubmit, onClear }: Props) {
         <div className="row">
           <div className="field"><label htmlFor={`${ids}-d`}>{t('Ngày', 'Day')}</label><input id={`${ids}-d`} type="number" inputMode="numeric" min={1} max={31} value={d} onChange={(e) => setD(e.target.value)} aria-invalid={!!errors.date} /></div>
           <div className="field"><label htmlFor={`${ids}-m`}>{t('Tháng', 'Month')}</label><input id={`${ids}-m`} type="number" inputMode="numeric" min={1} max={12} value={m} onChange={(e) => setM(e.target.value)} aria-invalid={!!errors.date} /></div>
-          <div className="field"><label htmlFor={`${ids}-y`}>{t('Năm', 'Year')}</label><input id={`${ids}-y`} type="number" inputMode="numeric" min={1800} max={2300} placeholder={String(today.getFullYear() - 30)} value={y} onChange={(e) => setY(e.target.value)} aria-invalid={!!errors.date} /></div>
+          <div className="field"><label htmlFor={`${ids}-y`}>{t('Năm', 'Year')}</label><input id={`${ids}-y`} type="number" inputMode="numeric" min={1800} max={today.getFullYear()} placeholder={String(today.getFullYear() - 30)} value={y} onChange={(e) => setY(e.target.value)} aria-invalid={!!errors.date} /></div>
         </div>
         {kind === 'lunar' && <label className="check"><input type="checkbox" checked={leap} onChange={(e) => setLeap(e.target.checked)} />{t('Tháng nhuận', 'Leap month')}</label>}
         {errors.date && <p className="err" role="alert">{errors.date}</p>}
@@ -130,7 +142,7 @@ export function BirthForm({ initial, onSubmit, onClear }: Props) {
         <input id={`${ids}-place`} type="text" role="combobox" aria-expanded={open && hits.length > 0} aria-controls={listId} aria-autocomplete="list"
           aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined} aria-invalid={!!errors.place} autoComplete="off"
           placeholder={t('Ví dụ: Hà Nội, Sài Gòn, Huế, Paris', 'For example: Hanoi, Saigon, Hue, Paris')} value={query}
-          onChange={(e) => { setQuery(e.target.value); setPlace(null); setOpen(true); }} onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)}
+          onChange={(e) => { setQuery(e.target.value); setPlace(null); setOpen(true); }} onFocus={() => setOpen(true)} onBlur={(e) => { const el = e.currentTarget; setTimeout(() => { if (document.activeElement !== el) setOpen(false); }, 150); }}
           onKeyDown={(e) => {
             if (!hits.length) return;
             if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => (a + 1) % hits.length); }
@@ -144,6 +156,7 @@ export function BirthForm({ initial, onSubmit, onClear }: Props) {
           </ul>
         )}
         <span className="hint">{place ? `${place.lat.toFixed(3)}°, ${place.lon.toFixed(3)}°${place.zone ? ` · ${place.zone}` : ''}` : t('Gõ ít nhất 2 chữ, có dấu hoặc không dấu. Có cả tên tỉnh cũ trước 2025.', 'Type at least 2 letters, with or without accents. Former province names (before 2025) work too.')}</span>
+        {searchNote && <p className="callout warn" role="status">{searchNote}</p>}
         {errors.place && <p className="err" role="alert">{errors.place}</p>}
       </div>
 

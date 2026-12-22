@@ -43,6 +43,10 @@ describe('English Tử Vi glossary', () => {
 });
 
 describe('English matrix texts', () => {
+  it('keep the content rules', () => {
+    const HARSH = [/past life/i, /violen/i, /betray/i, /destr/i, /wound/i, /victim/i, /addict/i, /\bpain\b/i];
+    expect([...BANNED, ...HARSH].filter((r) => r.test(JSON.stringify([ZONE_EN, KARMIC_LESSONS_EN, KARMIC_TAILS_EN]))).map(String)).toEqual([]);
+  });
   it('every zone has a title, an about line and one role per point', () => {
     for (const z of MATRIX_ZONES) expect(ZONE_EN[z.id]?.roles.length, z.id).toBe(z.points.length);
   });

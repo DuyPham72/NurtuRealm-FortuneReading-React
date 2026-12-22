@@ -241,7 +241,7 @@
    "id": "bazi.annual.ten_god.kiep_tai",
    "key": "bazi.annual.ten_god.kiep_tai",
    "title": "Năm nay: Kiếp Tài — người cạnh tranh",
-   "summary": "Năm nay có nhiều cạnh tranh; nên rõ ràng khi hợp tác, nhất là chuyện tiền bạc.",
+   "summary": "Năm nay gắn với sự cạnh tranh; nên rõ ràng khi hợp tác, nhất là chuyện tiền bạc.",
    "detail": "Mỗi năm có một chữ can (chữ đầu trong tên năm, như \"Bính\" trong Bính Ngọ). So chữ này với chữ đại diện cho bạn sẽ ra một trong 10 kiểu quan hệ, gọi là Thập thần. Năm nay là Kiếp Tài, nghĩa là \"người cạnh tranh\". Bạn có thể gặp nhiều người cùng nhắm tới một mục tiêu. Điều nên làm: thỏa thuận rõ ràng ngay từ đầu, kể cả với người thân quen. Đây là gợi ý để tham khảo.",
    "tone": "neutral",
    "labels": [
@@ -292,7 +292,7 @@
    "id": "bazi.annual.ten_god.thien_tai",
    "key": "bazi.annual.ten_god.thien_tai",
    "title": "Năm nay: Thiên Tài — cơ hội linh hoạt",
-   "summary": "Năm nay có nhiều cơ hội bất ngờ và giao thiệp rộng.",
+   "summary": "Năm nay gắn với những cơ hội bất ngờ và giao thiệp rộng.",
    "detail": "Mỗi năm có một chữ can (chữ đầu trong tên năm, như \"Bính\" trong Bính Ngọ). So chữ này với chữ đại diện cho bạn sẽ ra một trong 10 kiểu quan hệ, gọi là Thập thần. Năm nay là Thiên Tài, gắn với những cơ hội đến nhanh, không theo kế hoạch. Bạn có thể gặp nhiều người mới. Điều nên làm: cân nhắc kỹ trước khi nhận lời, đừng chạy theo mọi cơ hội. Đây là gợi ý để tham khảo.",
    "tone": "neutral",
    "labels": [
@@ -326,7 +326,7 @@
    "id": "bazi.annual.ten_god.that_sat",
    "key": "bazi.annual.ten_god.that_sat",
    "title": "Năm nay: Thất Sát — áp lực thúc đẩy",
-   "summary": "Năm nay có áp lực buộc bạn phải quyết đoán; nên chia nhỏ mục tiêu và nghỉ ngơi đủ.",
+   "summary": "Năm nay gắn với thử thách và sự quyết đoán; nên chia nhỏ mục tiêu và nghỉ ngơi đủ.",
    "detail": "Mỗi năm có một chữ can (chữ đầu trong tên năm, như \"Bính\" trong Bính Ngọ). So chữ này với chữ đại diện cho bạn sẽ ra một trong 10 kiểu quan hệ, gọi là Thập thần. Năm nay là Thất Sát, gắn với thử thách và áp lực. Áp lực này có thể giúp bạn mạnh mẽ hơn. Điều nên làm: chia mục tiêu thành phần nhỏ, ngủ nghỉ đủ và đừng ôm quá nhiều việc. Đây là gợi ý để tham khảo.",
    "tone": "neutral",
    "labels": [
@@ -377,7 +377,7 @@
    "id": "bazi.annual.ten_god.chinh_an",
    "key": "bazi.annual.ten_god.chinh_an",
    "title": "Năm nay: Chính Ấn — được hỗ trợ",
-   "summary": "Năm nay bạn dễ nhận được sự hỗ trợ; hợp để học tập và ổn định.",
+   "summary": "Năm nay gắn với sự hỗ trợ; hợp để học tập và ổn định.",
    "detail": "Mỗi năm có một chữ can (chữ đầu trong tên năm, như \"Bính\" trong Bính Ngọ). So chữ này với chữ đại diện cho bạn sẽ ra một trong 10 kiểu quan hệ, gọi là Thập thần. Năm nay là Chính Ấn, gắn với sự nâng đỡ từ cha mẹ, thầy cô hoặc người đi trước. Điều nên làm: mạnh dạn hỏi và học từ những người có kinh nghiệm. Đây là gợi ý để tham khảo.",
    "tone": "neutral",
    "labels": [
@@ -565,8 +565,8 @@
    "id": "bazi.pillar.year.that_sat",
    "key": "bazi.pillar.year.that_sat",
    "title": "Trụ năm: Thất Sát — áp lực và thử thách",
-   "summary": "Bạn sớm gặp áp lực, và nhờ vậy rèn được bản lĩnh.",
-   "detail": "Trụ năm nói về gốc gác, những năm đầu đời và cách xã hội rộng nhìn bạn. Chữ can của trụ này so với Nhật chủ là Thất Sát, nghĩa là \"áp lực và thử thách\". Bạn sớm gặp áp lực, và nhờ vậy rèn được bản lĩnh. Điều nên làm: nhìn lại những gì mình đã vượt qua như một nguồn sức mạnh. Đây là gợi ý để tham khảo.",
+   "summary": "Theo truyền thống, dấu này gắn với áp lực và bản lĩnh.",
+   "detail": "Trụ năm nói về gốc gác, những năm đầu đời và cách xã hội rộng nhìn bạn. Chữ can của trụ này so với Nhật chủ là Thất Sát, nghĩa là \"áp lực và thử thách\". Theo truyền thống, dấu này gắn với áp lực và bản lĩnh. Điều nên làm: nếu bạn từng vượt qua điều khó, hãy xem đó là một nguồn sức mạnh. Đây là gợi ý để tham khảo.",
    "tone": "supportive",
    "labels": [
     "steady",
@@ -986,8 +986,8 @@
    "id": "bazi.luck.ten_god.kiep_tai",
    "key": "bazi.luck.ten_god.kiep_tai",
    "title": "Đại vận: Kiếp Tài — người cạnh tranh",
-   "summary": "Mười năm này nhiều cạnh tranh; bạn tiến nhanh khi có mục tiêu rõ.",
-   "detail": "Mỗi mười năm, lá số Bát Tự đi qua một trụ mới gọi là Đại vận. So chữ can của trụ đó với Nhật chủ sẽ ra không khí chung của cả giai đoạn. Đại vận hiện tại là Kiếp Tài (người cạnh tranh). Mười năm này nhiều cạnh tranh; bạn tiến nhanh khi có mục tiêu rõ. Điều nên làm: rõ ràng ngay từ đầu khi cùng làm việc, kể cả với người thân quen. Đây là gợi ý để tham khảo.",
+   "summary": "Mười năm này gắn với sự cạnh tranh; hợp để đặt mục tiêu rõ.",
+   "detail": "Mỗi mười năm, lá số Bát Tự đi qua một trụ mới gọi là Đại vận. So chữ can của trụ đó với Nhật chủ sẽ ra không khí chung của cả giai đoạn. Đại vận hiện tại là Kiếp Tài (người cạnh tranh). Mười năm này gắn với sự cạnh tranh; hợp để đặt mục tiêu rõ. Điều nên làm: rõ ràng ngay từ đầu khi cùng làm việc, kể cả với người thân quen. Đây là gợi ý để tham khảo.",
    "tone": "challenge",
    "labels": [
     "ambitious"
@@ -1036,8 +1036,8 @@
    "id": "bazi.luck.ten_god.thien_tai",
    "key": "bazi.luck.ten_god.thien_tai",
    "title": "Đại vận: Thiên Tài — cơ hội linh hoạt",
-   "summary": "Mười năm này nhiều cơ hội linh hoạt và các mối quan hệ mới.",
-   "detail": "Mỗi mười năm, lá số Bát Tự đi qua một trụ mới gọi là Đại vận. So chữ can của trụ đó với Nhật chủ sẽ ra không khí chung của cả giai đoạn. Đại vận hiện tại là Thiên Tài (cơ hội linh hoạt). Mười năm này nhiều cơ hội linh hoạt và các mối quan hệ mới. Điều nên làm: chọn lọc cơ hội và giữ kỷ luật với lựa chọn của mình. Đây là gợi ý để tham khảo.",
+   "summary": "Mười năm này gắn với những cơ hội linh hoạt và các mối quan hệ mới.",
+   "detail": "Mỗi mười năm, lá số Bát Tự đi qua một trụ mới gọi là Đại vận. So chữ can của trụ đó với Nhật chủ sẽ ra không khí chung của cả giai đoạn. Đại vận hiện tại là Thiên Tài (cơ hội linh hoạt). Mười năm này gắn với những cơ hội linh hoạt và các mối quan hệ mới. Điều nên làm: chọn lọc cơ hội và giữ kỷ luật với lựa chọn của mình. Đây là gợi ý để tham khảo.",
    "tone": "supportive",
    "labels": [
     "adventurous",
@@ -1070,8 +1070,8 @@
    "id": "bazi.luck.ten_god.that_sat",
    "key": "bazi.luck.ten_god.that_sat",
    "title": "Đại vận: Thất Sát — áp lực và thử thách",
-   "summary": "Mười năm này nhiều áp lực, cũng là lúc bạn rèn bản lĩnh và tiến lên.",
-   "detail": "Mỗi mười năm, lá số Bát Tự đi qua một trụ mới gọi là Đại vận. So chữ can của trụ đó với Nhật chủ sẽ ra không khí chung của cả giai đoạn. Đại vận hiện tại là Thất Sát (áp lực và thử thách). Mười năm này nhiều áp lực, cũng là lúc bạn rèn bản lĩnh và tiến lên. Điều nên làm: chọn trận đáng đánh và nghỉ ngơi đúng lúc. Đây là gợi ý để tham khảo.",
+   "summary": "Mười năm này gắn với thử thách và việc rèn bản lĩnh.",
+   "detail": "Mỗi mười năm, lá số Bát Tự đi qua một trụ mới gọi là Đại vận. So chữ can của trụ đó với Nhật chủ sẽ ra không khí chung của cả giai đoạn. Đại vận hiện tại là Thất Sát (áp lực và thử thách). Mười năm này gắn với thử thách và việc rèn bản lĩnh. Điều nên làm: chọn trận đáng đánh và nghỉ ngơi đúng lúc. Đây là gợi ý để tham khảo.",
    "tone": "challenge",
    "labels": [
     "ambitious",
@@ -1121,8 +1121,8 @@
    "id": "bazi.luck.ten_god.chinh_an",
    "key": "bazi.luck.ten_god.chinh_an",
    "title": "Đại vận: Chính Ấn — sự nâng đỡ, học hỏi",
-   "summary": "Mười năm này được nâng đỡ, hợp để học hỏi và bồi đắp nội lực.",
-   "detail": "Mỗi mười năm, lá số Bát Tự đi qua một trụ mới gọi là Đại vận. So chữ can của trụ đó với Nhật chủ sẽ ra không khí chung của cả giai đoạn. Đại vận hiện tại là Chính Ấn (sự nâng đỡ, học hỏi). Mười năm này được nâng đỡ, hợp để học hỏi và bồi đắp nội lực. Điều nên làm: đón nhận sự giúp đỡ và chủ động đáp lại. Đây là gợi ý để tham khảo.",
+   "summary": "Mười năm này gắn với sự nâng đỡ, hợp để học hỏi và bồi đắp nội lực.",
+   "detail": "Mỗi mười năm, lá số Bát Tự đi qua một trụ mới gọi là Đại vận. So chữ can của trụ đó với Nhật chủ sẽ ra không khí chung của cả giai đoạn. Đại vận hiện tại là Chính Ấn (sự nâng đỡ, học hỏi). Mười năm này gắn với sự nâng đỡ, hợp để học hỏi và bồi đắp nội lực. Điều nên làm: đón nhận sự giúp đỡ và chủ động đáp lại. Đây là gợi ý để tham khảo.",
    "tone": "supportive",
    "labels": [
     "learning",

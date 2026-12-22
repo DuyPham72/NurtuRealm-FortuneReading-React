@@ -7,22 +7,29 @@ import { useCompute } from './services/useCompute';
 import { loadLast, saveLast, clearAll } from './services/storage';
 import { DrumMark } from './charts/DrumMark';
 import { TABS, type TabId } from './services/systems';
-import { t, t as tr, LANG, setLang, resumeAfterSwitch } from './services/i18n';
+import { t, t as tr, LANG, setLang, resumeAfterSwitch, inputError } from './services/i18n';
 
 type Route = 'app' | 'phuong-phap' | 'do-tin-cay';
 const routeOf = (p: string): Route => (p.startsWith('/phuong-phap') ? 'phuong-phap' : p.startsWith('/do-tin-cay') ? 'do-tin-cay' : 'app');
 
 export function App() {
   const [route, setRoute] = useState<Route>(routeOf(location.pathname));
-  const [input, setInput] = useState<BirthInput | null>(() => (resumeAfterSwitch() ? loadLast() : null));
+  const [input, setInput] = useState<BirthInput | null>(() => (resumeAfterSwitch() || history.state?.chart ? loadLast() : null));
   const [editing, setEditing] = useState(input === null);
   const [tab, setTabState] = useState<TabId>(() => { const t = new URLSearchParams(location.search).get('tab'); return (TABS.some((x) => x.id === t) ? t : 'tong-hop') as TabId; });
-  const setTab = (t: TabId) => { setTabState(t); const u = new URL(location.href); if (t === 'tong-hop') u.searchParams.delete('tab'); else u.searchParams.set('tab', t); history.replaceState(null, '', u); };
+  const setTab = (t: TabId) => { setTabState(t); const u = new URL(location.href); if (t === 'tong-hop') u.searchParams.delete('tab'); else u.searchParams.set('tab', t); history.replaceState(history.state, '', u); };
   const [opts, setOpts] = useState<ChartOptions>({ houseSystem: 'placidus', tuHoa: 'vietnam', khoiViet: 'verse', leapMonth: 'same', numLifePath: 'sum-all', numY: 'vowel', year: new Date().getFullYear() });
   const [formKey, setFormKey] = useState(0);
 
-  useEffect(() => { const f = () => setRoute(routeOf(location.pathname)); addEventListener('popstate', f); return () => removeEventListener('popstate', f); }, []);
-  const nav = (r: Route) => { history.pushState(null, '', r === 'app' ? '/' : `/${r}`); setRoute(r); scrollTo(0, 0); };
+  // An open chart is its own history entry ({ chart: true }), so Back returns to the form and a reload keeps the chart.
+  useEffect(() => {
+    if (!editing && !history.state?.chart) history.replaceState({ chart: true }, ''); // reopened after a language switch
+    const f = () => { const r = routeOf(location.pathname); setRoute(r); if (r === 'app') { setEditing(!history.state?.chart); if (history.state?.chart) setInput((i) => i ?? loadLast()); } };
+    addEventListener('popstate', f);
+    return () => removeEventListener('popstate', f);
+  }, []);
+  const edit = () => { history.pushState(null, ''); setEditing(true); };
+  const nav = (r: Route) => { history.pushState(r === 'app' && !editing ? { chart: true } : null, '', r === 'app' ? '/' : `/${r}`); setRoute(r); scrollTo(0, 0); };
 
   const req = useMemo(() => (input && !editing ? {
     input, forYear: opts.year, lang: LANG, western: { houseSystem: opts.houseSystem },
@@ -31,8 +38,13 @@ export function App() {
   } : null), [input, editing, opts]);
   const state = useCompute(req);
 
-  const submit = (i: BirthInput) => { saveLast(i); setInput(i); setEditing(false); scrollTo(0, 0); };
-  const clear = () => { clearAll(); setFormKey((k) => k + 1); setInput(null); setEditing(true); };
+  // The hour picked for Tử Vi and the year viewed belong to one person: another birth date starts afresh.
+  const freshOpts = () => setOpts(({ tuviHour: _hour, ...o }) => ({ ...o, year: new Date().getFullYear() }));
+  const submit = (i: BirthInput) => {
+    if (input && JSON.stringify([i.date, i.time]) !== JSON.stringify([input.date, input.time])) freshOpts();
+    saveLast(i); setInput(i); setEditing(false); history.pushState({ chart: true }, ''); scrollTo(0, 0);
+  };
+  const clear = () => { clearAll(); freshOpts(); if (route === 'app') history.replaceState(null, ''); setFormKey((k) => k + 1); setInput(null); setEditing(true); };
 
   const r = state.status === 'done' ? state.result : null;
   const m = r?.moment;
@@ -53,7 +65,7 @@ export function App() {
             </div>
           )}
           <div className="top-actions">
-            {route === 'app' && !editing && input && <button type="button" className="btn on-shell" onClick={() => setEditing(true)}>{t('Sửa thông tin', 'Edit')}</button>}
+            {route === 'app' && !editing && input && <button type="button" className="btn on-shell" onClick={edit}>{t('Sửa thông tin', 'Edit')}</button>}
             <button type="button" className="btn on-shell lang-btn" onClick={() => setLang(LANG === 'vi' ? 'en' : 'vi')} aria-label={t('Chuyển sang tiếng Anh', 'Switch to Vietnamese')} title={t('English', 'Tiếng Việt')}>{LANG === 'vi' ? 'EN' : 'VI'}</button>
             <ThemeToggle />
           </div>
@@ -63,8 +75,8 @@ export function App() {
       {route === 'do-tin-cay' && <ReliabilityPage />}
       {route === 'app' && (editing || !input
         ? <main className="page"><BirthForm key={formKey} initial={input ?? loadLast()} onSubmit={submit} onClear={clear} /></main>
-        : state.status === 'error' ? <main className="page"><div className="form-wrap"><h1>{t('Không lập được lá số', 'The chart could not be drawn')}</h1><p className="callout warn" role="alert">{state.error}</p><button className="btn primary" onClick={() => setEditing(true)}>{t('Sửa thông tin', 'Edit')}</button></div></main>
-        : r ? <Results result={r} tab={tab} onTab={setTab} opts={opts} onOpts={setOpts} onEdit={() => setEditing(true)} />
+        : state.status === 'error' ? <main className="page"><div className="form-wrap"><h1>{t('Không lập được lá số', 'The chart could not be drawn')}</h1><p className="callout warn" role="alert">{inputError(state.error)}</p><button className="btn primary" onClick={edit}>{t('Sửa thông tin', 'Edit')}</button></div></main>
+        : r ? <Results result={r} tab={tab} onTab={setTab} opts={opts} onOpts={setOpts} onEdit={edit} />
         : <ResultsSkeleton tab={tab} />)}
 
       <footer className="footer">

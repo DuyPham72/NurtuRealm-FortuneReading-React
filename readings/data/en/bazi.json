@@ -66,7 +66,7 @@
  },
  "bazi.annual.ten_god.kiep_tai": {
   "title": "This year: Rob Wealth (competition)",
-  "summary": "A year with a lot of competition; be clear when you work with others, especially about money.",
+  "summary": "A year linked to competition; be clear when you work with others, especially about money.",
   "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. This year is Rob Wealth, meaning “people who compete with you”. You may meet many people aiming for the same thing. Try this: agree on things clearly from the start, even with people you know well. This is a suggestion, not a fixed fate."
  },
  "bazi.annual.ten_god.thuc_than": {
@@ -81,7 +81,7 @@
  },
  "bazi.annual.ten_god.thien_tai": {
   "title": "This year: Indirect Wealth (surprise chances)",
-  "summary": "A year with many surprise chances and new people.",
+  "summary": "A year linked to surprise chances and new people.",
   "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. This year is Indirect Wealth, linked to chances that come fast and not as planned. You may meet many new people. Try this: think carefully before you say yes; you do not have to chase every chance. This is a suggestion, not a fixed fate."
  },
  "bazi.annual.ten_god.chinh_tai": {
@@ -91,7 +91,7 @@
  },
  "bazi.annual.ten_god.that_sat": {
   "title": "This year: Seven Killings (pressure that pushes you)",
-  "summary": "A year with pressure that makes you decide; break goals into small parts and rest enough.",
+  "summary": "A year linked to challenge and firm choices; break goals into small parts and rest enough.",
   "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. This year is Seven Killings, linked to challenges and pressure. This pressure can make you stronger. Try this: break goals into small parts, sleep enough and do not take on too much. This is a suggestion, not a fixed fate."
  },
  "bazi.annual.ten_god.chinh_quan": {
@@ -106,7 +106,7 @@
  },
  "bazi.annual.ten_god.chinh_an": {
   "title": "This year: Direct Resource (support)",
-  "summary": "This year support comes to you easily; a good year to study and settle down.",
+  "summary": "A year linked to support; good for studying and settling down.",
   "detail": "Each year has a first character (for 2026, “Yang Fire”). Comparing it with the character that stands for you gives one of ten kinds of relationship, called the ten gods. This year is Direct Resource, linked to support from parents, teachers or people with more experience. Try this: ask questions and learn from people who know more. This is a suggestion, not a fixed fate."
  },
  "bazi.element.lacking.moc": {
@@ -171,8 +171,8 @@
  },
  "bazi.pillar.year.that_sat": {
   "title": "Year pillar: Seven Killings (pressure and challenge)",
-  "summary": "You met pressure early, and it made you tough.",
-  "detail": "The year pillar is about your roots, your early years and how the wider world sees you. The first character of this pillar, compared with your day master, is Seven Killings, meaning “pressure and challenge”. You met pressure early, and it made you tough. Try this: see what you got through as a source of strength. This is a suggestion, not a fixed fate."
+  "summary": "By tradition this sign is linked to pressure and courage.",
+  "detail": "The year pillar is about your roots, your early years and how the wider world sees you. The first character of this pillar, compared with your day master, is Seven Killings, meaning “pressure and challenge”. By tradition this sign is linked to pressure and courage. Try this: if you have got through something hard, see it as a source of strength. This is a suggestion, not a fixed fate."
  },
  "bazi.pillar.year.chinh_quan": {
   "title": "Year pillar: Direct Officer (rules and responsibility)",
@@ -296,8 +296,8 @@
  },
  "bazi.luck.ten_god.kiep_tai": {
   "title": "10-year period: Rob Wealth (competition)",
-  "summary": "These ten years have a lot of competition; you move fast when your goal is clear.",
-  "detail": "Every ten years your BaZi chart moves to a new pillar, called a luck pillar. Comparing its first character with your day master gives the mood of the whole period. Your current period is Rob Wealth (competition). These ten years have a lot of competition; you move fast when your goal is clear. Try this: agree on things clearly from the start, even with people you know well. This is a suggestion, not a fixed fate."
+  "summary": "These ten years are linked to competition; good for setting a clear goal.",
+  "detail": "Every ten years your BaZi chart moves to a new pillar, called a luck pillar. Comparing its first character with your day master gives the mood of the whole period. Your current period is Rob Wealth (competition). These ten years are linked to competition; good for setting a clear goal. Try this: agree on things clearly from the start, even with people you know well. This is a suggestion, not a fixed fate."
  },
  "bazi.luck.ten_god.thuc_than": {
   "title": "10-year period: Eating God (easy talent)",
@@ -311,8 +311,8 @@
  },
  "bazi.luck.ten_god.thien_tai": {
   "title": "10-year period: Indirect Wealth (flexible chances)",
-  "summary": "These ten years bring flexible chances and new friends.",
-  "detail": "Every ten years your BaZi chart moves to a new pillar, called a luck pillar. Comparing its first character with your day master gives the mood of the whole period. Your current period is Indirect Wealth (flexible chances). These ten years bring flexible chances and new friends. Try this: choose your chances and stick to what you pick. This is a suggestion, not a fixed fate."
+  "summary": "These ten years are linked to flexible chances and new friends.",
+  "detail": "Every ten years your BaZi chart moves to a new pillar, called a luck pillar. Comparing its first character with your day master gives the mood of the whole period. Your current period is Indirect Wealth (flexible chances). These ten years are linked to flexible chances and new friends. Try this: choose your chances and stick to what you pick. This is a suggestion, not a fixed fate."
  },
  "bazi.luck.ten_god.chinh_tai": {
   "title": "10-year period: Direct Wealth (steady resources)",
@@ -321,8 +321,8 @@
  },
  "bazi.luck.ten_god.that_sat": {
   "title": "10-year period: Seven Killings (pressure and challenge)",
-  "summary": "These ten years bring pressure, and also the chance to grow strong and move ahead.",
-  "detail": "Every ten years your BaZi chart moves to a new pillar, called a luck pillar. Comparing its first character with your day master gives the mood of the whole period. Your current period is Seven Killings (pressure and challenge). These ten years bring pressure, and also the chance to grow strong and move ahead. Try this: pick the battles worth fighting and rest at the right time. This is a suggestion, not a fixed fate."
+  "summary": "These ten years are linked to challenge and to building courage.",
+  "detail": "Every ten years your BaZi chart moves to a new pillar, called a luck pillar. Comparing its first character with your day master gives the mood of the whole period. Your current period is Seven Killings (pressure and challenge). These ten years are linked to challenge and to building courage. Try this: pick the battles worth fighting and rest at the right time. This is a suggestion, not a fixed fate."
  },
  "bazi.luck.ten_god.chinh_quan": {
   "title": "10-year period: Direct Officer (rules and responsibility)",
@@ -336,7 +336,7 @@
  },
  "bazi.luck.ten_god.chinh_an": {
   "title": "10-year period: Direct Resource (support and learning)",
-  "summary": "These ten years bring support; good for learning and building inner strength.",
-  "detail": "Every ten years your BaZi chart moves to a new pillar, called a luck pillar. Comparing its first character with your day master gives the mood of the whole period. Your current period is Direct Resource (support and learning). These ten years bring support; good for learning and building inner strength. Try this: accept help and give something back. This is a suggestion, not a fixed fate."
+  "summary": "These ten years are linked to support; good for learning and building inner strength.",
+  "detail": "Every ten years your BaZi chart moves to a new pillar, called a luck pillar. Comparing its first character with your day master gives the mood of the whole period. Your current period is Direct Resource (support and learning). These ten years are linked to support; good for learning and building inner strength. Try this: accept help and give something back. This is a suggestion, not a fixed fate."
  }
 }

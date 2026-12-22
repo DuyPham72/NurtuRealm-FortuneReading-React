@@ -108,3 +108,12 @@ describe('analysis', () => {
   it('strength verdict follows the score', () => expect(r.strength.verdict).toBe(r.strength.score >= 0.5 ? 'vượng' : 'nhược'));
   it('lưu niên 2026 = Bính Ngọ', () => expect(r.annual?.name).toBe('Bính Ngọ'));
 });
+
+it('23:00–23:59 kept on the same day: the hour stem follows the next day (lunar-javascript sect 2)', () => {
+  for (const [y, m, d] of [[1998, 3, 21], [1985, 7, 2], [2001, 11, 30], [1973, 1, 9], [2010, 5, 5]] as const) {
+    const b = bazi(normalizeBirth({ date: { kind: 'solar', y, m, d }, time: { h: 23, mi: 30 }, gender: 'male', place: HANOI, options: { lateZiNextDay: false } }));
+    const e = lj.Solar.fromYmdHms(y, m, d, 23, 30, 0).getLunar().getEightChar();
+    e.setSect(2);
+    expect([b.pillars.day.han, b.pillars.hour!.han]).toEqual([e.getDay(), e.getTime()]);
+  }
+});

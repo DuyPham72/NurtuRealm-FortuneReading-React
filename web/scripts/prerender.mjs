@@ -22,6 +22,8 @@ try {
     const html = template
       .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
       .replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${description}" />`)
+      .replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${title}" />`)
+      .replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${description}" />`)
       .replace('<div id="root"></div>', `<div id="root">${renderToString(createElement(Page))}</div>`);
     // <page>.html is served at /<page> by Vercel (cleanUrls) and by vite preview.
     writeFileSync(join(dist, `${path}.html`), html);

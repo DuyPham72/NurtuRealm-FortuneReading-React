@@ -26,6 +26,13 @@ for (const [name, size, pad, detail] of [['icon-192.png', 192, 10, 'full'], ['ic
   await page.screenshot({ path: join(out, name), omitBackground: false });
   console.log('wrote', name);
 }
+// Link preview (Zalo, Facebook…): og:image in web/index.html
+await page.setViewportSize({ width: 1200, height: 630 });
+await page.setContent(`<html><body style="margin:0;background:${SHELL};display:flex;align-items:center;gap:64px;padding:0 80px;box-sizing:border-box;height:630px;font-family:'Be Vietnam Pro','Segoe UI',sans-serif;color:#fbf3e6">
+  <svg viewBox="0 0 200 200" width="400" height="400" style="flex:none">${drumMarkSvg('full', BRONZE)}</svg>
+  <div><div style="font-size:88px;font-weight:700">NurtuRealm</div><div style="font-size:36px;line-height:1.45;margin-top:20px">Tử Vi · Bản đồ sao · Bát Tự<br>Thần số học · Ma Trận Định Mệnh</div><div style="font-size:28px;margin-top:28px;color:#e6c48f">Miễn phí, chạy ngay trên máy của bạn</div></div></body></html>`);
+await page.screenshot({ path: join(out, 'og.png') });
+console.log('wrote og.png');
 // Android app (Capacitor) launcher icons: square and round legacy icons, plus the adaptive foreground
 // (transparent, mark inside the 66/108 safe zone; the shell colour comes from ic_launcher_background).
 const res = join(dirname(fileURLToPath(import.meta.url)), '../android/app/src/main/res');

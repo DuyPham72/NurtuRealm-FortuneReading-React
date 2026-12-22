@@ -182,3 +182,12 @@ const TEN_GOD_ABBR: Record<string, string> = {
 };
 /** The short form English BaZi readers use (IR for Indirect Resource), for the narrow hidden-stem cells. */
 export const tenGodShort = (vi: string) => t(vi, TEN_GOD_ABBR[vi] ?? vi);
+/** An engine refusal ("date: lunar day 30 does not exist in month 4/1990 (29 days)") as a sentence the reader can act on. */
+export const inputError = (e: string) => {
+  let m = e.match(/lunar month (\d+) \(nhuận\)\/(\d+) does not exist/);
+  if (m) return t(`Năm âm lịch ${m[2]} không có tháng ${m[1]} nhuận. Hãy bỏ chọn “Tháng nhuận” hoặc sửa tháng.`, `The lunar year ${m[2]} has no leap month ${m[1]}. Untick “Leap month” or change the month.`);
+  m = e.match(/lunar day \d+ does not exist in month (\d+)\/(\d+) \((\d+) days\)/);
+  if (m) return t(`Tháng ${m[1]} âm lịch năm ${m[2]} chỉ có ${m[3]} ngày. Hãy sửa ngày sinh.`, `Lunar month ${m[1]} of ${m[2]} has only ${m[3]} days. Please change the day.`);
+  if (/^\w+(\.\w+)*: /.test(e)) return t('Thông tin sinh có chỗ chưa hợp lệ. Hãy kiểm tra lại ngày, giờ và nơi sinh.', 'Some of the birth details are not valid. Please check the date, time and place.');
+  return e;
+};

@@ -10,7 +10,7 @@ const load = () =>
   (cache ??= Promise.all([import('./data/places-vn.json'), import('./data/places-world.json')]).then(([v, w]) => [
     ...(v.default as Row[]).map((row) => ({ row, vn: true })),
     ...(w.default as Row[]).map((row) => ({ row, vn: false })),
-  ]));
+  ], (e: unknown) => { cache = undefined; throw e; })); // a failed download must not block the next try
 
 const toPlace = ({ row, vn }: { row: Row; vn: boolean }): Place => ({
   name: row[0], label: row[4], lat: row[2], lon: row[3], country: vn ? 'VN' : 'other', ...(row[5] ? { zone: row[5] } : {}),
@@ -20,6 +20,12 @@ const toPlace = ({ row, vn }: { row: Row; vn: boolean }): Place => ({
 export async function searchPlaces(query: string, limit = 10): Promise<Place[]> {
   const q = fold(query);
   if (!q) return [];
+  const hits = await find(q, limit);
+  // "TP Hồ Chí Minh", "huyện Củ Chi": retry without the administrative word.
+  const bare = q.replace(/^(tp|thanh pho|tinh|huyen|quan|thi xa|tx|thi tran|tt) /, '');
+  return hits.length || bare === q ? hits : find(bare, limit);
+}
+async function find(q: string, limit: number): Promise<Place[]> {
   const scored: { s: number; e: { row: Row; vn: boolean } }[] = [];
   for (const e of await load()) {
     let best = 0;

@@ -3,6 +3,8 @@
 **Western natal chart**, **Thần số học** (Pythagorean numerology), **Ma Trận Định Mệnh** (Destiny Matrix) and
 **Bát Tự** from one birth form.
 
+**Try it / Dùng thử:** [nurturealm.vercel.app](https://nurturealm.vercel.app/)
+
 **Private by design**. Every calculation runs in the browser. There is no server, no database, no login and no
 analytics; the birth data never leaves the device. A **Tổng hợp** view shows where the five systems agree and where
 they disagree, with plain-language readings written for people who know nothing about astrology.
@@ -13,7 +15,7 @@ they disagree, with plain-language readings written for people who know nothing 
 
 1. **Five Systems, One Form** – Tử Vi, Western, Numerology, Destiny Matrix and Bát Tự.
 2. **Accurate Lunar Calendar** – Astronomical, with Vietnam's historical time zones.
-3. **A Reading for Every Case** – Over 1,600 results, each with its own text.
+3. **A Reading for Every Case** – 628 written texts cover all 1,675 possible results; none is left blank.
 4. **Beginner and Expert Views** – Guides for newcomers; full tables and options for experts.
 5. **Easy to Scan** – Plain-language headings, the technical name below, a tip, details on tap.
 6. **Where Systems Agree** – A drum shaded by agreement, every shared trait listed by theme.
@@ -77,7 +79,7 @@ chart has none of these.
 | No "accuracy" figures | There is no measurement behind such a number |
 | No remedies for sale | Announcing a danger and selling the cure is making money from fear |
 
-An automated test checks every reading, in both languages, against a list of banned words and fails if one appears.
+An automated test checks every reading, the matrix texts and the Tử Vi star explanations, in both languages, against a list of banned words and fails if one appears.
 
 ### This is not "ignore your problems"
 
@@ -130,14 +132,18 @@ fortunes made men take more risks with money [18].
 ```
 NurtuRealm-FortuneReading-React/
 ├── vercel.json                  # Vercel: build command, output folder, security headers (CSP), SPA rewrite
+├── codemagic.yaml               # Cloud build of the iOS app
 ├── package.json                 # npm workspaces + root scripts (dev, build, test, e2e, typecheck)
 │
 ├── web/                         # THE WEB APP (Vite + React)
 │   ├── index.html
-│   ├── public/                  # Service worker, manifest, icons, robots.txt
+│   ├── public/                  # Service worker, manifest, icons, link preview image, robots.txt
+│   ├── android/                 # Android app (Capacitor)
+│   ├── ios/                     # iOS app (Capacitor)
+│   ├── capacitor.config.json    # App name and id for both apps
 │   ├── scripts/
 │   │   ├── prerender.mjs        # Prerenders the two content pages for SEO
-│   │   └── make-icons.mjs       # Renders the app icons
+│   │   └── make-icons.mjs       # Renders the app icons and the link preview image
 │   └── src/
 │       ├── App.tsx              # Routing, header
 │       ├── main.tsx             # Entry point, service worker registration
@@ -218,9 +224,9 @@ Reference charts were fetched with made-up birth dates only (`tools/reference-ch
 
 | Check | Result |
 |---|---|
-| Unit, golden and property tests | 1,591 passing |
-| End-to-end tests (desktop + phone, real CSP, offline) | 39 passing |
-| Reading coverage | 1,675 / 1,675 possible results have their own text |
+| Unit, golden and property tests | 1,633 passing |
+| End-to-end tests (desktop + phone, real CSP, offline) | 49 passing |
+| Reading coverage | 628 texts cover 1,675 / 1,675 possible results, none by a placeholder |
 | Tử Vi vs tuvi.cohoc.net | 40 / 40 charts match on every star position |
 | Thần số học vs hand-worked worksheets | 3 / 3 people match on all 7 numbers |
 | Ma Trận Định Mệnh vs bandosao.me | 13 / 13 charts match on every point |

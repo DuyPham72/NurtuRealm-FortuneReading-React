@@ -1364,7 +1364,7 @@
    "key": "western.planet.jupiter.cancer",
    "title": "Sao Mộc ở Cự Giải",
    "summary": "Bạn nở rộ khi được chăm lo và mang lại sự ấm áp cho người khác.",
-   "detail": "Sao Mộc cho biết bạn mở rộng và gặp thuận lợi theo cách nào. Đây là cung Vượng của Sao Mộc: lòng tốt, gia đình và cảm giác thuộc về là nguồn thuận lợi lớn. Điều nên tập: chăm lo cho mình như cách bạn chăm lo người khác.",
+   "detail": "Sao Mộc cho biết bạn mở rộng và gặp thuận lợi theo cách nào. Đây là cung Vượng của Sao Mộc: lòng tốt, gia đình và cảm giác thuộc về là nơi bạn phát triển nhiều nhất. Điều nên tập: chăm lo cho mình như cách bạn chăm lo người khác.",
    "tone": "supportive",
    "labels": [
     "caring",
@@ -1416,7 +1416,7 @@
    "id": "western.planet.jupiter.libra",
    "key": "western.planet.jupiter.libra",
    "title": "Sao Mộc ở Thiên Bình",
-   "summary": "Thuận lợi của bạn đến qua các mối quan hệ và sự hợp tác.",
+   "summary": "Bạn phát triển qua các mối quan hệ và sự hợp tác.",
    "detail": "Sao Mộc cho biết bạn mở rộng và gặp thuận lợi theo cách nào. Bạn công bằng, tinh tế, có gu thẩm mỹ và giỏi kết nối mọi người. Điều nên tập: tự đưa ra quyết định thay vì chờ mọi người đồng thuận.",
    "tone": "supportive",
    "labels": [
@@ -1469,7 +1469,7 @@
    "id": "western.planet.jupiter.capricorn",
    "key": "western.planet.jupiter.capricorn",
    "title": "Sao Mộc ở Ma Kết",
-   "summary": "Bạn thành công chậm mà chắc nhờ kỷ luật và trách nhiệm.",
+   "summary": "Bạn tiến chậm mà chắc nhờ kỷ luật và trách nhiệm.",
    "detail": "Sao Mộc cho biết bạn mở rộng và gặp thuận lợi theo cách nào. Ở Ma Kết, Sao Mộc dè dặt hơn: cơ hội đến khi bạn kiên trì xây dựng có kế hoạch, thành quả thường đến muộn nhưng bền. Điều nên tập: cho phép mình vui và tin vào điều tốt đẹp.",
    "tone": "supportive",
    "labels": [
@@ -1488,7 +1488,7 @@
    "key": "western.planet.jupiter.aquarius",
    "title": "Sao Mộc ở Bảo Bình",
    "summary": "Bạn phát triển khi đóng góp cho cộng đồng và nghĩ khác lối mòn.",
-   "detail": "Sao Mộc cho biết bạn mở rộng và gặp thuận lợi theo cách nào. Thuận lợi đến từ ý tưởng đổi mới, tình bạn và những lý tưởng chung. Điều nên tập: đưa ý tưởng lớn về những bước cụ thể.",
+   "detail": "Sao Mộc cho biết bạn mở rộng và gặp thuận lợi theo cách nào. Sự phát triển đến từ ý tưởng đổi mới, tình bạn và những lý tưởng chung. Điều nên tập: đưa ý tưởng lớn về những bước cụ thể.",
    "tone": "supportive",
    "labels": [
     "free",
@@ -1505,7 +1505,7 @@
    "id": "western.planet.jupiter.pisces",
    "key": "western.planet.jupiter.pisces",
    "title": "Sao Mộc ở Song Ngư",
-   "summary": "Thuận lợi của bạn đến từ lòng trắc ẩn và trí tưởng tượng.",
+   "summary": "Bạn phát triển nhờ lòng trắc ẩn và trí tưởng tượng.",
    "detail": "Sao Mộc cho biết bạn mở rộng và gặp thuận lợi theo cách nào. Bạn giàu cảm thông, hợp nghệ thuật và đời sống tinh thần, giúp đỡ không tính toán. Điều nên tập: đặt ranh giới để lòng tốt không bị lợi dụng.",
    "tone": "supportive",
    "labels": [

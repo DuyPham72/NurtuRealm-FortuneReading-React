@@ -646,7 +646,7 @@
    "id": "tuvi.annual.tieu_han.tat_ach",
    "key": "tuvi.annual.tieu_han.tat_ach",
    "title": "Năm {year}: chú ý cung Tật ách",
-   "summary": "Năm {year}, chuyện thể trạng (theo truyền thống) được chú ý nhiều hơn.",
+   "summary": "Tiểu hạn năm {year} ở cung Tật ách; NurtuRealm không luận giải cung này.",
    "detail": "Mỗi năm, lá số Tử Vi chỉ ra một cung được chú ý nhiều nhất, gọi là \"tiểu hạn\". Năm {year} là cung Tật ách, nói về thể trạng (theo truyền thống). NurtuRealm không luận giải cung này, vì Tử Vi không phải là căn cứ về sức khỏe. Nếu có điều gì lo lắng, hãy hỏi người có chuyên môn.",
    "tone": "neutral",
    "labels": []
